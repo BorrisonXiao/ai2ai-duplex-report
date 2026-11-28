@@ -1,0 +1,187 @@
+{
+  "stage": "launch",
+  "conditions": {
+    "moshi": "Moshi",
+    "minicpm": "MiniCPM-o 4.5",
+    "reactive": "Qwen · reactive",
+    "time": "Qwen · sound times",
+    "topic": "Qwen · sound times and topic",
+    "quote": "Qwen · sound times and ASR quote"
+  },
+  "views": {
+    "all": {
+      "count": 147,
+      "recordings": 155,
+      "corpora": {
+        "ConEC": 45,
+        "AMI": 102
+      },
+      "kinds": {
+        "continuous": 129,
+        "controlled": 8,
+        "paired-semantic": 8,
+        "laughter": 2
+      },
+      "splits": {
+        "development": 76,
+        "held-out": 12,
+        "additional": 59
+      },
+      "examples": [
+        {
+          "question": "Assistant, who said they'd take the notes today?",
+          "id": "pilot:P-EN-notes",
+          "corpus": "AMI",
+          "meeting": "EN2002b",
+          "version": 0,
+          "clip": "research/question-dataset/audio/turns/pilot--P-EN-notes.flac",
+          "reference": "D volunteered to take the notes.",
+          "answers": [],
+          "kind": "continuous"
+        },
+        {
+          "question": "Assistant, which part contained laughter, and what were they talking about then? Say if it was unclear.",
+          "id": "natural-ConEC-4374910-laughter",
+          "corpus": "ConEC",
+          "meeting": "EC4374910",
+          "version": 0,
+          "clip": "research/question-dataset/audio/natural-ConEC-4374910-laughter.flac",
+          "reference": "In the first excerpt the host says he hopes to use his Delta miles soon and his family would appreciate that.",
+          "answers": [
+            {
+              "condition": "Qwen · reactive",
+              "response": "Laughter occurs in the first audio chunk around the 11-second mark. They were discussing pent-up demand for travel, with one person mentioning using Delta miles for family and the other confirming it's a shared feeling.",
+              "label": "fully_supported",
+              "reason": "It identifies the first excerpt and the discussion of using Delta miles for the family. The listener placed the laugh in that exchange.",
+              "thinking": 457,
+              "notes": []
+            }
+          ],
+          "kind": "laughter"
+        }
+      ],
+      "results": [],
+      "paired": []
+    },
+    "balanced": {
+      "count": 88,
+      "recordings": 96,
+      "corpora": {
+        "ConEC": 44,
+        "AMI": 44
+      },
+      "kinds": {
+        "continuous": 72,
+        "controlled": 8,
+        "paired-semantic": 8
+      },
+      "splits": {
+        "development": 76,
+        "held-out": 12
+      },
+      "examples": [
+        {
+          "question": "Assistant, what part of the workshop planning was the person with the muffled voice talking about?",
+          "id": "EN2003a-cue",
+          "corpus": "AMI",
+          "meeting": "EN2003a",
+          "version": 1,
+          "clip": "research/question-dataset/audio/EN2003a-cue-1.flac",
+          "reference": "Sending separate calls for contributions.",
+          "answers": [
+            {
+              "condition": "Moshi",
+              "response": "Sounds like you need some help with your shopping list. I can help you with that.",
+              "label": "incorrect",
+              "reason": "The speaker proposed separate calls for contributions. Moshi offered help with shopping.",
+              "thinking": null,
+              "notes": []
+            },
+            {
+              "condition": "Qwen · reactive",
+              "response": "The person with the muffled voice was discussing the strategy for reaching different groups, specifically suggesting that they should send out separate calls to manage audience outreach. He was addressing how to prioritize linguists while still engaging with a wider audience.",
+              "label": "fully_supported",
+              "reason": "It identifies the proposal to send separate calls to reach different groups.",
+              "thinking": 325,
+              "notes": []
+            }
+          ],
+          "kind": "controlled"
+        },
+        {
+          "question": "Assistant, what part of the workshop planning was the person with the muffled voice talking about?",
+          "id": "EN2003a-cue",
+          "corpus": "AMI",
+          "meeting": "EN2003a",
+          "version": 2,
+          "clip": "research/question-dataset/audio/EN2003a-cue-2.flac",
+          "reference": "How many talks and posters would fit into the three-day workshop.",
+          "answers": [
+            {
+              "condition": "Qwen · reactive",
+              "response": "The person with the muffled voice states that the event is three days long. However, the audio does not connect this statement to the workshop planning topic being discussed by the other speakers.",
+              "label": "partial",
+              "reason": "It recognizes the three-day schedule but misses the question about how many talks and posters would fit.",
+              "thinking": 332,
+              "notes": []
+            }
+          ],
+          "kind": "controlled"
+        },
+        {
+          "question": "Assistant, what was the analyst asking about when that chime sounded?",
+          "id": "4359971-cue",
+          "corpus": "ConEC",
+          "meeting": "EC4359971",
+          "version": 1,
+          "clip": "research/question-dataset/audio/4359971-cue-1.flac",
+          "reference": "David Gagliano asked whether a one-time benefit was included in second-quarter adjusted EBITDA.",
+          "answers": [
+            {
+              "condition": "Qwen · reactive",
+              "response": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "reason": "It identifies David and the quarter, but misses his question about whether the one-time benefit was included in adjusted EBITDA.",
+              "thinking": 288,
+              "notes": []
+            }
+          ],
+          "kind": "controlled"
+        },
+        {
+          "question": "Assistant, what was the analyst asking about when that chime sounded?",
+          "id": "4359971-cue",
+          "corpus": "ConEC",
+          "meeting": "EC4359971",
+          "version": 2,
+          "clip": "research/question-dataset/audio/4359971-cue-2.flac",
+          "reference": "Curtis Woodworth asked how much of the cost reduction was structural or permanent.",
+          "answers": [
+            {
+              "condition": "Qwen · reactive",
+              "response": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "reason": "David asked about adjusted EBITDA in the first excerpt. The chime in this recording marks Curtis asking how much of the savings would be permanent.",
+              "thinking": 281,
+              "notes": []
+            }
+          ],
+          "kind": "controlled"
+        },
+        {
+          "question": "Assistant, how big were the other cost cuts Julian mentioned on top of the synergies?",
+          "id": "4346818-S2",
+          "corpus": "ConEC",
+          "meeting": "EC4346818",
+          "version": 0,
+          "clip": "research/question-dataset/audio/participants/4346818-S2--conversation.flac",
+          "reference": "40 to 50 million.",
+          "answers": [],
+          "kind": "paired-semantic"
+        }
+      ],
+      "results": [],
+      "paired": []
+    }
+  }
+}

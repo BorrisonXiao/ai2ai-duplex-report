@@ -22,7 +22,7 @@ REVIEW_KEYS = {
     'full-duplex-bench-v2.html': 'fdb2', 'full-duplex-bench.html': 'fdb',
 }
 EXPERIMENT_KEYS = {
-    'index.html': 'overview', 'duplexomni.html': 'duplex',
+    'index.html': 'overview', 'duplexomni.html': 'duplex', 'reviewed-benchmark.html': 'reviewed',
     'answering-results.html': 'answering', 'structured-notes.html': 'notes', 'full-answering-results.html': 'full-answering',
     'note-functions.html': 'note-functions', 'cue-notes.html': 'cue-notes', 'question-dataset.html': 'dataset', 'recording-review.html': 'dataset',
     'single-request.html': 'basic', 's1-investigation.html': 'basic',
@@ -82,6 +82,7 @@ def build_collections():
     collection('experiments/index.html', 'experiments', 'Experiments',
         'Speech-model tests, meeting questions and early work on reasoning during conversation.',
         section('Project progress', 'The project plan and daily work record.', [
+            ('AMI and ConEC benchmark', 'Six audio conditions on 147 questions, with a balanced comparison on 88 of them.', 'reviewed-benchmark.html'),
             ('Saving sound cues before a question', 'How sound timing and topic notes affect answers on AMI and ConEC.', 'cue-notes.html'),
             ('Latest S2 results', 'Start here: full-set text and audio results, thinking cost, methods and an answer browser.', 'note-functions.html'),
             ('Full 105-question evaluation', 'Saved S1 and S2 runs, reference checks and measured post-request latency.', 'full-answering-results.html'),

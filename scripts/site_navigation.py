@@ -70,6 +70,7 @@ def experiment_subtabs(current):
     parent = 'ami-library' if current in {'ami-library','ami-audio'} else ('ami' if ami else ('answering' if current in {'notes','full-answering','note-functions'} else 'overview'if current=='prethinking'else current))
     overview_pages = [
         ('overview', 'Study index', 'index.html'),
+        ('reviewed', 'AMI and ConEC benchmark', 'reviewed-benchmark.html'),
         ('dataset', 'Question dataset', 'question-dataset.html'),
         ('cue-notes', 'Sound-cue results', 'cue-notes.html'),
     ]
