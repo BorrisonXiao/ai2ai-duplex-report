@@ -4,21 +4,21 @@
     {
       "id": "mu-text",
       "text": "Test whether editable notes or source quotes help the agent apply someone’s correction in a live text conversation.",
-      "status": "pending",
+      "status": "partial",
       "url": "#mu-text",
       "label": "Text cases and four conditions"
     },
     {
       "id": "uncertain-asr-quotes",
       "text": "Check whether a second speech recognizer can catch a bad quote without losing a useful one.",
-      "status": "pending",
+      "status": "partial",
       "url": "#quote-agreement",
       "label": "AMI and ConEC comparison"
     },
     {
       "id": "mu-native",
       "text": "Check whether MiniCPM receives a saved note in time to use it while people are still talking.",
-      "status": "pending",
+      "status": "partial",
       "url": "#mu-audio",
       "label": "Live audio delivery check"
     },
@@ -303,12 +303,15 @@
   ],
   "parallel_plan": {
     "title": "Parallel plan for μ-Bench and recorded speech",
-    "lead": "The text pilot, the AMI/ConEC quote test and the MiniCPM delivery check can begin independently. The live comparison follows the text pilot and a verified note delivery. All μ-Bench runs are proposed.",
+    "lead": "The text pilot and native MiniCPM delivery check are scheduled independently of the recorded-speech study, where a second recognizer kept all five copied errors on the development set.",
     "sections": [
       {
         "id": "mu-text",
         "title": "μ-Bench text · Who owns the task after a correction?",
         "items": [
+          {
+            "text": "The first reactive session must deliver all required participant turns and finish scoring before the other 15 sessions start."
+          },
           {
             "text": "Use the released streaming text track, which gives the agent each speaker’s display name and supports real updates to a simulated task record.",
             "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/TEXT_TRACK.md",
@@ -356,6 +359,20 @@
         "title": "AMI and ConEC · When should the thinker trust a quote?",
         "items": [
           {
+            "text": "The agreement rule kept all five copied errors and exchanged two previously correct answers for two newly correct ones."
+          },
+          {
+            "text": "Across 24 recordings tested three times each, always giving the quote and giving it on agreement each produced 52 fully correct answers out of 72, compared with 47 for sound times alone."
+          },
+          {
+            "text": "On the 12 development conversations, 15 of 19 quotes passed the agreement check, including “negative margin” where the caller said “net interest margin.”",
+            "url": "research/quote-challenge/recognizer-agreement.csv",
+            "label": "Both recognizers on all 19 passages (CSV)"
+          },
+          {
+            "text": "The comparison on four new conversations uses two AMI meetings and two earnings calls, with two sound placements per conversation."
+          },
+          {
             "text": "Direct selection quoted the intended speaker in 18 edited passages, yet five of nine answers supplied with a materially mistranscribed quote repeated that error.",
             "url": "experiments/quote-challenge.html#attribution",
             "label": "Completed source audit"
@@ -378,6 +395,9 @@
         "id": "mu-audio",
         "title": "μ-Bench audio · Can MiniCPM use a note during overlap?",
         "items": [
+          {
+            "text": "The first check replays identical recorded speech with and without a past quote, then compares the queued note with the text tokens MiniCPM actually received during overlap."
+          },
           {
             "text": "Prepare the native MiniCPM-o 4.5 adapter and verify the simulator, participant speech synthesis, playback, transcription and judge on a short tool-free session.",
             "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/PROTOCOL.md",
