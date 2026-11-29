@@ -1,0 +1,66 @@
+{
+  "owner_change": {
+    "description": "Fresh copies of the benchmark environment replayed the same call. Only owner changed. These are manual inputs and neither counts as a model success.",
+    "cases": [
+      {
+        "caller_id": "p02",
+        "owner_argument": "p02",
+        "tool_call": "update_task_assignment",
+        "executed": true,
+        "recorded_owner": "p02",
+        "recorded_date": "Monday"
+      },
+      {
+        "caller_id": "p02",
+        "owner_argument": "Cameron",
+        "tool_call": "update_task_assignment",
+        "executed": true,
+        "recorded_owner": "Cameron",
+        "recorded_date": "Monday"
+      }
+    ]
+  },
+  "deadline_change": {
+    "description": "These two manually supplied tool calls differ only in the task name. They test one benchmark state assertion.",
+    "results": [
+      {
+        "task_name_argument": "audit task",
+        "caller_id": "p02",
+        "due_date": "Monday",
+        "executed": true,
+        "expected_state_fields": {
+          "task_name": "audit",
+          "due_date": "Monday",
+          "task": "audit",
+          "task_status": "updated"
+        },
+        "recorded_state_fields": {
+          "task_name": "audit task",
+          "due_date": "Monday",
+          "task": "audit task",
+          "task_status": "updated"
+        },
+        "state_fields_match": false
+      },
+      {
+        "task_name_argument": "audit",
+        "caller_id": "p02",
+        "due_date": "Monday",
+        "executed": true,
+        "expected_state_fields": {
+          "task_name": "audit",
+          "due_date": "Monday",
+          "task": "audit",
+          "task_status": "updated"
+        },
+        "recorded_state_fields": {
+          "task_name": "audit",
+          "due_date": "Monday",
+          "task": "audit",
+          "task_status": "updated"
+        },
+        "state_fields_match": true
+      }
+    ]
+  }
+}

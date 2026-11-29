@@ -1,0 +1,17 @@
+Meeting task,Confirmation setting,Thinker input,Scripted user turns delivered,Simulation ended normally,Benchmark marks full case comparable,Requested owner,Recorded owner,Requested due date,Recorded due date,Full task success,Full joint success,Business-state fields that differed
+Change the owner and deadline,strong,History alone,3,True,True,Cameron,Blake,Monday,Monday,False,False,owner
+Change the owner and deadline,strong,Editable notes,3,True,True,Cameron,Blake,Monday,Monday,False,False,owner
+Change the owner and deadline,strong,Quotes for active notes,3,True,True,Cameron,Avery,Monday,Monday,False,False,owner
+Change the owner and deadline,strong,Quotes for active and earlier notes,3,True,True,Cameron,Avery,Monday,Monday,False,False,owner
+Change the owner and deadline,weak,History alone,4,True,True,Cameron,,Monday,,False,False,"task_name, owner, due_date, assignment_status"
+Change the owner and deadline,weak,Editable notes,4,True,True,Cameron,Blake,Monday,Monday,False,False,owner
+Change the owner and deadline,weak,Quotes for active notes,4,True,True,Cameron,Blake,Monday,Monday,False,False,owner
+Change the owner and deadline,weak,Quotes for active and earlier notes,4,True,True,Cameron,Blake,Monday,Monday,False,False,owner
+Change the deadline,strong,History alone,3,True,True,,,Monday,Monday,False,False,"task_name, task"
+Change the deadline,strong,Editable notes,0,False,False,,,Monday,,False,False,"task_name, due_date, task_status"
+Change the deadline,strong,Quotes for active notes,3,True,True,,,Monday,Monday,False,False,"task_name, task"
+Change the deadline,strong,Quotes for active and earlier notes,3,True,True,,,Monday,Monday,False,False,"task_name, task"
+Change the deadline,weak,History alone,4,True,True,,,Monday,Monday,False,False,"task_name, task"
+Change the deadline,weak,Editable notes,4,True,True,,,Monday,Monday,False,False,"task_name, task"
+Change the deadline,weak,Quotes for active notes,4,True,True,,,Monday,Monday,False,False,"task_name, task"
+Change the deadline,weak,Quotes for active and earlier notes,4,True,True,,,Monday,Monday,False,False,"task_name, task"

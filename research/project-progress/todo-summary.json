@@ -3,10 +3,10 @@
   "now": [
     {
       "id": "mu-text",
-      "text": "Verify that simulated participants preserve the requested change before comparing the four note methods.",
-      "status": "partial",
+      "text": "Compare four note methods on the two meeting tasks and review how often the requested owner and date reach the task record.",
+      "status": "complete",
       "url": "#mu-text",
-      "label": "16 scores and a reviewed exchange"
+      "label": "Original and scripted comparisons"
     },
     {
       "id": "uncertain-asr-quotes",
@@ -303,30 +303,41 @@
   ],
   "parallel_plan": {
     "title": "Parallel plan for μ-Bench and recorded speech",
-    "lead": "The recorded-speech experiments and the first 16 text conversations are scored. Reliable simulated replies are the next requirement for comparing note methods on the text tasks.",
+    "lead": "The original and scripted text comparisons are scored separately. The scripted comparison checks how the note methods handle the same spoken correction in each meeting setting.",
     "sections": [
       {
         "id": "mu-text",
         "title": "μ-Bench text · Who owns the task after a correction?",
         "items": [
           {
-            "text": "Qwen3-30B-A3B-Thinking received speaker-labelled text in two meeting tasks, each with two confirmation settings and four note conditions.",
+            "text": "Qwen3-30B-A3B-Thinking handled two meeting tasks under two confirmation settings; each setting used all four note methods.",
+            "url": "experiments/note-functions.html",
+            "label": "History alone, editable notes and the two quote conditions"
+          },
+          {
+            "text": "In the original 16 conversations, six ended normally and none met every task requirement; ten stopped during participant simulation.",
             "url": "research/mu-meetings/session-scores.csv",
             "label": "All 16 scores and recorded task fields"
           },
           {
-            "text": "The four conditions used history alone, editable notes, quotes supporting current notes, or those quotes plus earlier evidence for the same notes.",
-            "url": "experiments/note-functions.html",
-            "label": "Note methods"
+            "text": "With four participant turns scripted from earlier speech, 15 of 16 conversations ended normally and 0 of those met every task requirement.",
+            "url": "research/mu-meetings/scripted-scores.csv",
+            "label": "Separate scripted diagnostic scores"
           },
           {
-            "text": "Six conversations ended normally, and none met all task requirements; the participant simulator stopped early in the other ten."
+            "text": "None of the eight scripted owner-change runs recorded Cameron; all seven completed deadline-only runs recorded Monday but used “audit task” where the benchmark expects “audit”.",
+            "url": "research/mu-meetings/scripted-exchange.json",
+            "label": "Owner-change transcripts and model replies"
           },
           {
-            "text": "In the three completed owner changes, Blake requested Cameron for Monday; history alone and editable notes recorded Blake, while current quotes recorded Avery."
+            "text": "All four methods received identical scripted utterances at 11 of 14 turn positions; one session stopped before Blake’s initial correction.",
+            "url": "research/mu-meetings/scripted-comparison.json",
+            "label": "Results by note method and input coverage"
           },
           {
-            "text": "All three completed deadline changes recorded Monday, but the tool stored “audit task” where the reference requires “audit”."
+            "text": "In manual tool calls, the system accepted “Cameron” as owner and stored Monday for both audit names; only “audit” passed the reference state check.",
+            "url": "research/mu-meetings/tool-input-checks.json",
+            "label": "Tool inputs, saved results and reference fields"
           },
           {
             "text": "Selecting exact transcript sentences recovered the six missing scores; all six baseline score fields stayed the same, but the two caller judgments disagreed on all three individual calls.",
@@ -339,14 +350,9 @@
             "label": "Simulated replies checked against earlier speech"
           },
           {
-            "text": "A separate comparison fixes four participant turns from speech already heard; changing the spoken owner or date changed the scripted reply in all 45 available turn histories.",
+            "text": "Next, repeat the owner cases with a tool description that distinguishes the requester’s registered ID from the new owner’s name, then check which value the thinker writes.",
             "url": "research/mu-meetings/scripted-examples.json",
-            "label": "Heard corrections and scripted replies"
-          },
-          {
-            "text": "The text benchmark supplies speaker identities and lets the thinker make real changes to a simulated meeting record.",
-            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/TEXT_TRACK.md",
-            "label": "Benchmark protocol"
+            "label": "Human corrections and scripted replies"
           }
         ]
       },

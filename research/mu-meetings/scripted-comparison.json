@@ -1,0 +1,52 @@
+{
+  "definition": "Each method was tested on the same four meeting settings. Owner and date counts use the scored sessions that ended normally.",
+  "methods": [
+    {
+      "method": "History alone",
+      "scheduled": 4,
+      "completed_and_comparable": 4,
+      "joint_success": 0,
+      "task_success": 0,
+      "owner_matches": 0,
+      "owner_cases": 2,
+      "due_date_matches": 3,
+      "due_date_cases": 4
+    },
+    {
+      "method": "Editable notes",
+      "scheduled": 4,
+      "completed_and_comparable": 3,
+      "joint_success": 0,
+      "task_success": 0,
+      "owner_matches": 0,
+      "owner_cases": 2,
+      "due_date_matches": 3,
+      "due_date_cases": 3
+    },
+    {
+      "method": "Quotes for active notes",
+      "scheduled": 4,
+      "completed_and_comparable": 4,
+      "joint_success": 0,
+      "task_success": 0,
+      "owner_matches": 0,
+      "owner_cases": 2,
+      "due_date_matches": 4,
+      "due_date_cases": 4
+    },
+    {
+      "method": "Quotes for active and earlier notes",
+      "scheduled": 4,
+      "completed_and_comparable": 4,
+      "joint_success": 0,
+      "task_success": 0,
+      "owner_matches": 0,
+      "owner_cases": 2,
+      "due_date_matches": 4,
+      "due_date_cases": 4
+    }
+  ],
+  "shared_turns": 11,
+  "expected_shared_turns": 14,
+  "matching_rule": "A turn matches only when the same user utterance was delivered in all four note conditions in that meeting setting. Other participant turns and assistant replies can differ."
+}
