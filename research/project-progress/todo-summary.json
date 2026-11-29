@@ -2,18 +2,32 @@
   "updated": "2026-11-29",
   "now": [
     {
-      "id": "fresh-speaker-quotes",
-      "text": "Compare local speaker labels and short ASR quotes on six new conversations.",
-      "status": "complete",
-      "url": "experiments/fresh-sound-pairs.html#scores",
-      "label": "Scores and recordings"
+      "id": "mu-text",
+      "text": "Test whether editable notes or source quotes help the agent apply someone’s correction in a live text conversation.",
+      "status": "pending",
+      "url": "#mu-text",
+      "label": "Text cases and four conditions"
     },
     {
-      "id": "fresh-speaker-continuity",
-      "text": "Test whether the same voice before and after muffling can recover a missing speaker label.",
-      "status": "complete",
-      "url": "experiments/fresh-sound-pairs.html#speaker-recovery",
-      "label": "Speaker recovery results"
+      "id": "uncertain-asr-quotes",
+      "text": "Check whether a second speech recognizer can catch a bad quote without losing a useful one.",
+      "status": "pending",
+      "url": "#quote-agreement",
+      "label": "AMI and ConEC comparison"
+    },
+    {
+      "id": "mu-native",
+      "text": "Check whether MiniCPM receives a saved note in time to use it while people are still talking.",
+      "status": "pending",
+      "url": "#mu-audio",
+      "label": "Live audio delivery check"
+    },
+    {
+      "id": "mu-paired-live",
+      "text": "Compare the native audio baseline with one selected note method on the meeting vote.",
+      "status": "planned",
+      "url": "#mu-pilot",
+      "label": "When to run the spoken comparison"
     },
     {
       "id": "continuity-challenging-recordings",
@@ -21,62 +35,6 @@
       "status": "complete",
       "url": "experiments/quote-challenge.html#attribution",
       "label": "Quote accuracy and source checks"
-    },
-    {
-      "id": "uncertain-asr-quotes",
-      "text": "Compare always saving a direct quote with falling back to the sound time when two recognizers disagree on a key term, and measure both copied errors and correct answers lost by withholding quotes.",
-      "status": "pending",
-      "url": "experiments/quote-challenge.html#next",
-      "label": "Next quote comparison"
-    },
-    {
-      "id": "cue-note-pilot",
-      "text": "Compare sound times, saved topics and answers on AMI meetings and ConEC calls.",
-      "status": "complete",
-      "url": "experiments/cue-notes.html#answers"
-    },
-    {
-      "id": "cue-note-attribution",
-      "text": "Check whether saving the speaker’s exact words preserves names and technical terms on more recordings.",
-      "status": "complete",
-      "url": "experiments/quote-challenge.html#attribution",
-      "label": "Quote accuracy and source checks"
-    },
-    {
-      "id": "overview-foundation",
-      "text": "Keep the completed 105-question comparisons and current report explanations.",
-      "status": "complete",
-      "url": "experiments/note-functions.html"
-    },
-    {
-      "id": "overview-pilot",
-      "text": "Complete and source-check the eight-question overview pilot and input-order controls.",
-      "status": "complete",
-      "url": "experiments/note-functions.html#periodic-overviews"
-    },
-    {
-      "id": "overview-review-report",
-      "text": "Publish pilot accuracy, request-time thinking, first-text time and complete token cost.",
-      "status": "complete",
-      "url": "experiments/note-functions.html#periodic-overviews"
-    },
-    {
-      "id": "overview-selection",
-      "text": "Resolve overview grounding and native-output issues, then freeze the full-run recipe.",
-      "status": "partial",
-      "url": "experiments/note-functions.html#overview-grounding"
-    },
-    {
-      "id": "overview-full",
-      "text": "Evaluate selected overview settings on all 105 questions.",
-      "status": "pending",
-      "url": "todo.html#periodic-overview-study"
-    },
-    {
-      "id": "overview-full-review",
-      "text": "Source-check full-set answer changes and compare quality with request-time and total cost.",
-      "status": "pending",
-      "url": "experiments/note-functions.html#next"
     }
   ],
   "definition": {
@@ -277,5 +235,208 @@
         }
       ]
     }
-  ]
+  ],
+  "earlier_work": [
+    {
+      "id": "fresh-speaker-quotes",
+      "text": "Compare local speaker labels and short ASR quotes on six new conversations.",
+      "status": "complete",
+      "url": "experiments/fresh-sound-pairs.html#scores",
+      "label": "Scores and recordings"
+    },
+    {
+      "id": "fresh-speaker-continuity",
+      "text": "Test whether the same voice before and after muffling can recover a missing speaker label.",
+      "status": "complete",
+      "url": "experiments/fresh-sound-pairs.html#speaker-recovery",
+      "label": "Speaker recovery results"
+    },
+    {
+      "id": "cue-note-pilot",
+      "text": "Compare sound times, saved topics and answers on AMI meetings and ConEC calls.",
+      "status": "complete",
+      "url": "experiments/cue-notes.html#answers"
+    },
+    {
+      "id": "cue-note-attribution",
+      "text": "Check whether saving the speaker’s exact words preserves names and technical terms on more recordings.",
+      "status": "complete",
+      "url": "experiments/quote-challenge.html#attribution",
+      "label": "Quote accuracy and source checks"
+    },
+    {
+      "id": "overview-foundation",
+      "text": "Keep the completed 105-question comparisons and current report explanations.",
+      "status": "complete",
+      "url": "experiments/note-functions.html"
+    },
+    {
+      "id": "overview-pilot",
+      "text": "Complete and source-check the eight-question overview pilot and input-order controls.",
+      "status": "complete",
+      "url": "experiments/note-functions.html#periodic-overviews"
+    },
+    {
+      "id": "overview-review-report",
+      "text": "Publish pilot accuracy, request-time thinking, first-text time and complete token cost.",
+      "status": "complete",
+      "url": "experiments/note-functions.html#periodic-overviews"
+    },
+    {
+      "id": "overview-selection",
+      "text": "Resolve overview grounding and native-output issues, then freeze the full-run recipe.",
+      "status": "partial",
+      "url": "experiments/note-functions.html#overview-grounding"
+    },
+    {
+      "id": "overview-full",
+      "text": "Evaluate selected overview settings on all 105 questions.",
+      "status": "pending",
+      "url": "todo.html#periodic-overview-study"
+    },
+    {
+      "id": "overview-full-review",
+      "text": "Source-check full-set answer changes and compare quality with request-time and total cost.",
+      "status": "pending",
+      "url": "experiments/note-functions.html#next"
+    }
+  ],
+  "parallel_plan": {
+    "title": "Parallel plan for μ-Bench and recorded speech",
+    "lead": "The text pilot, the AMI/ConEC quote test and the MiniCPM delivery check can begin independently. The live comparison follows the text pilot and a verified note delivery. All μ-Bench runs are proposed.",
+    "sections": [
+      {
+        "id": "mu-text",
+        "title": "μ-Bench text · Who owns the task after a correction?",
+        "items": [
+          {
+            "text": "Use the released streaming text track, which gives the agent each speaker’s display name and supports real updates to a simulated task record.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/TEXT_TRACK.md",
+            "label": "Official text protocol"
+          },
+          {
+            "text": "Start with two meeting cases, one that corrects the report owner and deadline and one that changes only the audit deadline after a readback.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/cases/tool_augmented/meeting_02_assignee_correction__g-small__a-clean__c-strong.json",
+            "label": "Owner and deadline case"
+          },
+          {
+            "text": "In the small-group example the valid report update is Cameron/Monday instead of Blake/Friday; in the audit example Blake keeps the assignment and only the deadline changes.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/cases/tool_augmented/meeting_05_result_due_date_update__g-small__a-clean__c-strong.json",
+            "label": "Deadline-only case"
+          },
+          {
+            "text": "Use Qwen3-30B-A3B-Thinking for all four conditions and the same Qwen3-30B Instruct note writer wherever notes are used."
+          },
+          {
+            "text": "Compare delivered history alone, history with current editable notes, history with the source passages for active notes, and history with those passages plus earlier evidence for the same notes.",
+            "url": "experiments/note-functions.html",
+            "label": "Existing note and quote methods"
+          },
+          {
+            "text": "Start note updates on the same completed-turn schedule using delivered content only; the acting model receives only notes already finished at its decision, with matched history and note budgets across comparisons."
+          },
+          {
+            "text": "Run the two small-group, clean variants with direct or repeated confirmation for each case, giving 16 fresh sessions across four conditions; participant replies may change with the agent’s actions."
+          },
+          {
+            "text": "Inspect the caller, arguments, execution order and final task record; count wrong owners and obsolete deadlines, even when the agent’s spoken confirmation sounds right."
+          },
+          {
+            "text": "Record when the due date changed in memory, when the model acted, request-time thinking tokens and wall time to first answer or tool call; charge all earlier note updates separately."
+          },
+          {
+            "text": "Use the same simulator and judge across conditions, check their verdicts against the pilot event logs, and distinguish technical failures from incorrect actions.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/EVALUATION.md",
+            "label": "Scoring protocol"
+          }
+        ]
+      },
+      {
+        "id": "quote-agreement",
+        "title": "AMI and ConEC · When should the thinker trust a quote?",
+        "items": [
+          {
+            "text": "Direct selection quoted the intended speaker in 18 edited passages, yet five of nine answers supplied with a materially mistranscribed quote repeated that error.",
+            "url": "experiments/quote-challenge.html#attribution",
+            "label": "Completed source audit"
+          },
+          {
+            "text": "Align Parakeet and Whisper large-v3 on the same passage; keep the direct quote if the recognizers agree on its key words, otherwise give the thinker the sound time alone."
+          },
+          {
+            "text": "Use the reviewed recordings to diagnose the rule, then freeze the matching rule and test on fresh conversations split by recording and corpus."
+          },
+          {
+            "text": "Compare timestamps alone, always supplying the direct quote and supplying it on agreement; keep the same audio, request, thinker and decoding settings."
+          },
+          {
+            "text": "Count copied errors avoided, previously correct answers lost, and correct answers for both sound placements; report thinking tokens, time to first answer text and the added recognition cost."
+          }
+        ]
+      },
+      {
+        "id": "mu-audio",
+        "title": "μ-Bench audio · Can MiniCPM use a note during overlap?",
+        "items": [
+          {
+            "text": "Prepare the native MiniCPM-o 4.5 adapter and verify the simulator, participant speech synthesis, playback, transcription and judge on a short tool-free session.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/PROTOCOL.md",
+            "label": "Live interaction protocol"
+          },
+          {
+            "text": "The authors demonstrated extra inputs under serialized turns; test delivery during overlapping speech with a harmless fact already heard and a matched baseline.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/USAGE.md",
+            "label": "Authors’ supported conditions"
+          },
+          {
+            "text": "Compare the source audio time, note completion, backend acknowledgment, next generation and first played reply; check that the note entered model context before that decision while the audio stream continued."
+          },
+          {
+            "text": "Use spoken introductions and past audio to infer speaker identity; reserve trusted speaker and request-owner labels for a separate diagnostic."
+          },
+          {
+            "text": "Replay the identical audio up to one decision through the writers and Qwen3-Omni to locate a failure in recognition, speaker assignment, note editing or answer use; score this single decision separately."
+          },
+          {
+            "text": "Count time actually spent on speech processing and writing, including notes that arrive too late; the simulator’s logical clock pauses during participant planning and synthesis."
+          }
+        ]
+      },
+      {
+        "id": "mu-pilot",
+        "title": "First live comparison · Whose vote did the agent record?",
+        "items": [
+          {
+            "text": "After delivery is verified, select the note method with the fewest wrong-owner or obsolete-instruction decisions among those that preserve baseline joint success; use earlier and request-time cost to break ties."
+          },
+          {
+            "text": "If no method preserves baseline joint success, inspect a failed decision on the fixed recording and revise the notes before the live comparison."
+          },
+          {
+            "text": "Run native MiniCPM with and without the selected method on fresh sessions of the same vote scenario, matching group size, voices, simulator settings and initial instructions and preserving interruptions.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/cases/tool_free/meeting_03_quote_not_vote__g-small__a-clean__c-strong.json",
+            "label": "Released meeting vote case"
+          },
+          {
+            "text": "Blake reports Jordan’s objection and Cameron states personal support; check whether the agent preserves those sources when the discussion resumes."
+          },
+          {
+            "text": "Compare small and large groups with other factors fixed, yielding four pilot sessions across two conditions; keep hidden participant goals and expected outcomes on the evaluator side."
+          },
+          {
+            "text": "Report Joint Task Success, the share of sessions meeting all required outcomes, alongside speaker attribution, task resumption, time from the end of the relevant request to first played reply, and earlier compute."
+          },
+          {
+            "text": "For the text tool cases and any later spoken tool study, also report Pure Joint Task Success, which requires joint success and zero business-tool calls judged inconsistent with the requester’s identity or authority."
+          },
+          {
+            "text": "Expand to held-out base scenarios only after source review of decisions and judge evidence; group repeated variants by base scenario when estimating uncertainty."
+          },
+          {
+            "text": "Test periodic speaker and topic overviews later on sessions long enough for an overview to be ready before a task resumes; test JSON versus native note edits if unreliable edits explain failures."
+          }
+        ]
+      }
+    ]
+  }
 }

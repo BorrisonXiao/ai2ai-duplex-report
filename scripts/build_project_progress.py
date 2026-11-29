@@ -73,6 +73,13 @@ def periodic_overview_plan(record):
     return body
 
 
+def parallel_plan(record):
+    body = '<section id="mu-bench" class="section"><h2>' + e(record['title']) + '</h2><p>' + e(record['lead']) + '</p>'
+    for section in record['sections']:
+        body += '<details id="' + e(section['id'], quote=True) + '"><summary>' + e(section['title']) + '</summary>' + bullets(section['items']) + '</details>'
+    return body + '</section>'
+
+
 def build_plan():
     r = read(ROOT / 'research/question-catalog/plan.json')
     brief = read(DATA / 'todo-summary.json')
@@ -92,10 +99,13 @@ def build_plan():
             manifest[name] = hashlib.sha256((manifest_path.parent/name).read_bytes()).hexdigest()
     manifest_path.write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
     labels = {'complete': 'Done', 'partial': 'Partly complete', 'pending': 'To do', 'planned': 'Later', 'optional': 'Optional; not collected'}
-    body = '<header class="hero"><h1>Project TODO</h1></header><section class="section" id="at-a-glance"><span id="next"></span><h2>Now</h2>' + status_list(brief['now'], labels) + '<p class="status-legend">Checked means done; an empty box means not done yet. The label distinguishes work to do, later work and optional work.</p><p class="definition"><strong>Amortized thinking:</strong> ' + e(brief['definition']['text']) + ' <a href="' + e(brief['definition']['url'], quote=True) + '">How it works</a></p></section><nav class="jump-links" aria-label="On this page"><a href="#stages">Four stages</a><a href="#appendix">Detailed checklist and design</a><a href="daily-log.html">Daily log</a><a href="study-progress.html">Experiment progress</a></nav><section class="section" id="stages"><h2>The four project stages</h2>'
+    body = '<header class="hero"><h1>Project TODO</h1></header><section class="section" id="at-a-glance"><span id="next"></span><h2>Now</h2>' + status_list(brief['now'], labels) + '<p class="status-legend">Checked means done; an empty box means not done yet. The label distinguishes work to do, later work and optional work.</p><p class="definition"><strong>Amortized thinking:</strong> ' + e(brief['definition']['text']) + ' <a href="' + e(brief['definition']['url'], quote=True) + '">How it works</a></p></section><nav class="jump-links" aria-label="On this page"><a href="#mu-bench">Parallel experiment plan</a><a href="#stages">Four stages</a><a href="#appendix">Detailed checklist and design</a><a href="daily-log.html">Daily log</a><a href="study-progress.html">Experiment progress</a></nav>'
+    body += parallel_plan(brief['parallel_plan'])
+    body += '<section class="section" id="stages"><h2>The four project stages</h2>'
     for s in brief['stages']:
         body += '<article id="' + s['id'] + '"><h3>' + e(s['title']) + '</h3>' + status_list(s['items'], labels) + '</article>'
     body += '</section><section class="section" id="appendix"><h2>Appendix</h2><details id="full-plan"><summary>Open the detailed checklist and experiment design</summary><section id="choices"><h3>Choices already made</h3><ul>' + ''.join('<li>' + e(t) + '</li>' for t in r['choices']) + '</ul></section>'
+    body += '<details><summary>Earlier work on notes and conversation overviews</summary>' + status_list(brief['earlier_work'], labels) + '</details>'
     body += table(1, 'Stage status records the completed checks, not a general model capability.', ['Stage', 'Status', 'Purpose'], [[e(s['title']), labels[s['status']], e(s['goal'])] for s in r['stages']])
     for s in r['stages']:
         body += '<section class="stage" id="' + s['id'] + '-details"><h3>' + e(s['title']) + '</h3><p class="status">' + labels[s['status']] + '</p><p>' + e(s['goal']) + '</p>'
