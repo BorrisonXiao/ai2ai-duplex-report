@@ -10,6 +10,7 @@
 
 | Topic | Page |
 |---|---|
+| Speaker roles and task updates | [AMI and ConEC questions and μ-Bench tool decisions](experiments/speaker-roles.html) |
 | Current question dataset | [AMI and ConEC counts, question timing and audio demos](experiments/question-dataset.html) |
 | Sound cues, notes and answer quality | [AMI and ConEC experiment](experiments/cue-notes.html) |
 | Current text/audio S2 comparison | [Latest S2 results](experiments/note-functions.html) |

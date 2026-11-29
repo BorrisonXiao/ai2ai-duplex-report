@@ -3,10 +3,10 @@
   "now": [
     {
       "id": "mu-text",
-      "text": "Compare four note methods on the two meeting tasks and review how often the requested owner and date reach the task record.",
+      "text": "Compare the original and revised owner descriptions in simulated meetings and review speaker roles on AMI and ConEC.",
       "status": "complete",
-      "url": "#mu-text",
-      "label": "Original and scripted comparisons"
+      "url": "experiments/speaker-roles.html",
+      "label": "Speaker roles and task updates"
     },
     {
       "id": "uncertain-asr-quotes",
@@ -303,14 +303,14 @@
   ],
   "parallel_plan": {
     "title": "Parallel plan for μ-Bench and recorded speech",
-    "lead": "The original and scripted text comparisons are scored separately. The scripted comparison checks how the note methods handle the same spoken correction in each meeting setting.",
+    "lead": "The meeting experiments now cover questions on real recordings, controlled tool decisions and complete simulated conversations.",
     "sections": [
       {
         "id": "mu-text",
         "title": "μ-Bench text · Who owns the task after a correction?",
         "items": [
           {
-            "text": "Qwen3-30B-A3B-Thinking handled two meeting tasks under two confirmation settings; each setting used all four note methods.",
+            "text": "Qwen3-30B-A3B-Thinking handled two meeting tasks with four note methods under two participant settings, including one that asks for a plain-language restatement.",
             "url": "experiments/note-functions.html",
             "label": "History alone, editable notes and the two quote conditions"
           },
@@ -350,9 +350,19 @@
             "label": "Simulated replies checked against earlier speech"
           },
           {
-            "text": "Next, repeat the owner cases with a tool description that distinguishes the requester’s registered ID from the new owner’s name, then check which value the thinker writes.",
-            "url": "research/mu-meetings/scripted-examples.json",
-            "label": "Human corrections and scripted replies"
+            "text": "On identical μ-Bench histories, clarifying the owner field changed the number of correct assignment calls from 2/8 to 8/8.",
+            "url": "experiments/speaker-roles.html#replay",
+            "label": "Paired tool calls"
+          },
+          {
+            "text": "The transcript thinker answered 7/8 speaker-role questions fully and the audio thinker answered 2/8 on the same AMI and ConEC exchanges.",
+            "url": "experiments/speaker-roles.html#recordings",
+            "label": "Real conversation inputs and answers"
+          },
+          {
+            "text": "Next, test whether tying each proposed action to the speaker and exact request prevents unauthorized writes, and whether the same notes help recover addressees on fresh recordings.",
+            "url": "experiments/speaker-roles.html#sessions",
+            "label": "Completed conversation results"
           }
         ]
       },
