@@ -210,6 +210,8 @@ def main():
     d=json.loads(DATA.read_text());complete=d['stage']=='complete';nums=itertools.count(1)
     fields_path=DATA.with_name('note-fields.json')
     fields=json.loads(fields_path.read_text()) if fields_path.exists() else None
+    fresh_path=ROOT/'research/fresh-sound-pairs/findings.json'
+    fresh=json.loads(fresh_path.read_text()) if fresh_path.exists() else None
     body='<ul><li>The six conditions use the same 155 recordings of 147 questions. <a href="#full-set">Full set</a></li><li>The balanced comparison gives AMI and ConEC 44 questions each and reuses the same model answers. <a href="#balanced-set">Balanced set</a></li>'
     if d.get('sound_pairs'):
         body+='<li>Topic notes got both sound placements right on four questions. An ASR quote also succeeded on three of those four. <a href="#sound-placement-review">Review the notes and recordings</a></li>'
@@ -217,7 +219,9 @@ def main():
     else:body+='<li>Inference is underway. The examples include source-checked model responses. Aggregate scores will follow the scoring check. <a href="#balanced-examples">Hear a sound move between speakers</a></li>'
     if fields:
         body+='<li>'+e(fields['findings']['lead'])+' <a href="#sound-note-fields">Compare the two note fields</a></li>'
-    body+='</ul><nav class="review-tabs secondary-tabs" aria-label="Benchmark views"><a href="#full-set">Full set · 147</a><a href="#balanced-set">Balanced set · 88</a>'+('<a href="#sound-placement-review">Sound-placement review</a>' if d.get('sound_pairs') else '')+('<a href="#sound-note-fields">Speaker and topic fields</a>' if fields else '')+'<a href="#methods">Systems and scoring</a></nav>'
+    if fresh:
+        body+='<li>'+e(fresh['benchmark_lead'])+' <a href="fresh-sound-pairs.html">Results on new conversations</a></li>'
+    body+='</ul><nav class="review-tabs secondary-tabs" aria-label="Benchmark views"><a href="#full-set">Full set · 147</a><a href="#balanced-set">Balanced set · 88</a>'+('<a href="#sound-placement-review">Sound-placement review</a>' if d.get('sound_pairs') else '')+('<a href="#sound-note-fields">Speaker and topic fields</a>' if fields else '')+('<a href="fresh-sound-pairs.html">New conversations</a>' if fresh else '')+'<a href="#methods">Systems and scoring</a></nav>'
     for view,anchor,title in [('all','full-set','Full set · 147 questions'),('balanced','balanced-set','Balanced set · 88 questions')]:
         v=d['views'][view]
         body+=f'<section id="{anchor}"><h2>{title}</h2>'
@@ -245,6 +249,7 @@ def main():
         body+=sound_placement_review(d['sound_pairs'],nums)
     if fields:
         body+=sound_fields(fields,nums)
+        if fresh:body=body.replace('<p><b>Next test.</b> '+e(fields['findings']['next'])+'</p>', '<p><a href="fresh-sound-pairs.html">Results of the follow-up on six new conversations</a></p>')
     body+='<section id="methods"><h2>Systems and scoring</h2><p>For 129 questions the model hears the original recording from its beginning through the reviewed request. The other 18 questions use two excerpts followed by the request. The participant asks the question in a matched voice synthesized with F5-TTS and mixed with sound sampled from the recording. The audio player for a continuous case plays the end of that input. <a href="recording-review.html">Review recordings and transcripts</a>.</p>'
     body+=table(next(nums),'What each system hears and saves before the participant asks.',['System','Input and answer procedure'],[
         ['Moshi','Processes audio in 80 ms frames with native feedback throughout the recording. We score its native text in the 19.2 seconds after the question.'],

@@ -1,0 +1,3666 @@
+{
+  "cases": [
+    {
+      "id": "ES2011a",
+      "corpus": "AMI",
+      "question": "Assistant, which animal did the person whose voice went muffled pick?",
+      "requester": "A",
+      "tts": {
+        "preset": "primary-calm",
+        "noise": "stationary noise from quietest 5% of past frames",
+        "voice_similarity": 0.6994701623916626,
+        "asr": "Assistant, which animal did the person whose voice went muffled pick?"
+      },
+      "versions": [
+        {
+          "version": 1,
+          "audio": "research/fresh-sound-pairs/audio/ES2011a-1.flac",
+          "question_at": 57.91,
+          "reference": "A dolphin.",
+          "speaker": "C",
+          "evidence": [
+            "It's my dolphin."
+          ],
+          "edit": [
+            9.87,
+            11.97
+          ],
+          "parts": [
+            {
+              "source": [
+                260.75,
+                280.73
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "C",
+                  "text": "Oops."
+                },
+                {
+                  "speaker": "A",
+                  "text": "A dolphin."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Yeah, it's"
+                },
+                {
+                  "speaker": "A",
+                  "text": "'S like playing Pictionary."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Yeah, I guess it has a fin on top too, yeah. It's my dolphin."
+                }
+              ],
+              "transcript": "Oops. A dolphin. Yeah, it's it's like playing dictionary, I guess. It's my dolphin."
+            },
+            {
+              "source": [
+                413.55,
+                450.9
+              ],
+              "start": 20.38,
+              "source_transcript": [
+                {
+                  "speaker": "A",
+                  "text": "A horse."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Uh."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Horse."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Um I don't really know how the legs go, but anyway I will do that."
+                },
+                {
+                  "speaker": "A",
+                  "text": "That's very good."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Um, and the main reason is they're pretty. I think they're very pretty and they go well with the environment, and I like the way they run and I used to do horse riding and they're just very sort of sturdy and nice animals. And I like the way um they feel, sort of under under the hand, I think that's pretty much it. Um"
+                },
+                {
+                  "speaker": "A",
+                  "text": "Yeah."
+                }
+              ],
+              "transcript": "A horse. And the main reason is that they're pretty. I think they're very pretty and they go well with the environment and I like the way they run and I used to do horse riding and they're just very sort of sturdy and nice animals. And I like the way um they feel sort of under under their hand. I think that's pretty much it. Um"
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 9.65,
+              "end": 12.18,
+              "matched": true,
+              "label": "unknown",
+              "quotation": "",
+              "previous": {}
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 412,
+                "first": 3.445093747926876,
+                "seconds": 3.5332337669096887,
+                "input_tokens": 987,
+                "generated": 427
+              },
+              "time": {
+                "text": "The person with the muffled voice picked a dolphin. They said \"A dolphin\" at the beginning of the conversation.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 377,
+                "first": 5.946831442997791,
+                "seconds": 6.139044212992303,
+                "input_tokens": 1017,
+                "generated": 405
+              },
+              "label": {
+                "text": "The person with the muffled voice picked a dolphin. This is confirmed when another speaker clarifies, \"It's my dolphin.\"",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 405,
+                "first": 3.463986822986044,
+                "seconds": 3.6724638160085306,
+                "input_tokens": 1024,
+                "generated": 435
+              },
+              "quote": {
+                "text": "The person with the muffled voice picked a dolphin. They said \"A dolphin\" at the beginning of the conversation.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 377,
+                "first": 5.946831442997791,
+                "seconds": 6.139044212992303,
+                "input_tokens": 1017,
+                "generated": 405
+              },
+              "both": {
+                "text": "The person with the muffled voice picked a dolphin. This is confirmed when another speaker clarifies, \"It's my dolphin.\"",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 405,
+                "first": 3.463986822986044,
+                "seconds": 3.6724638160085306,
+                "input_tokens": 1024,
+                "generated": 435
+              },
+              "previous": {
+                "text": "The person with the muffled voice picked a dolphin. They said \"A dolphin\" at the beginning of the conversation.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 377,
+                "first": 5.946831442997791,
+                "seconds": 6.139044212992303,
+                "input_tokens": 1017,
+                "generated": 405
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The person with the muffled voice picked a dolphin. They stated, \"I think I'd like a dolphin too.\"",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 264,
+                "first": 2.348536074045114,
+                "seconds": 2.5409826829563826,
+                "input_tokens": 987,
+                "generated": 292
+              },
+              "time": {
+                "text": "The person whose voice went muffled picked a dolphin. This is confirmed when another speaker says, \"A dolphin,\" and the muffled speaker then repeats it.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 337,
+                "first": 2.857952548074536,
+                "seconds": 3.114303661044687,
+                "input_tokens": 1017,
+                "generated": 373
+              },
+              "label": {
+                "text": "The person with the muffled voice picked a dolphin. After the game is identified as Pictionary, they say, \"It's like dolphin.\"",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 300,
+                "first": 5.280146145960316,
+                "seconds": 5.51263149396982,
+                "input_tokens": 1024,
+                "generated": 333
+              },
+              "quote": {
+                "text": "The person whose voice went muffled picked a dolphin. This is confirmed when another speaker says, \"A dolphin,\" and the muffled speaker then repeats it.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 337,
+                "first": 2.857952548074536,
+                "seconds": 3.114303661044687,
+                "input_tokens": 1017,
+                "generated": 373
+              },
+              "both": {
+                "text": "The person with the muffled voice picked a dolphin. After the game is identified as Pictionary, they say, \"It's like dolphin.\"",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 300,
+                "first": 5.280146145960316,
+                "seconds": 5.51263149396982,
+                "input_tokens": 1024,
+                "generated": 333
+              },
+              "previous": {
+                "text": "The person whose voice went muffled picked a dolphin. This is confirmed when another speaker says, \"A dolphin,\" and the muffled speaker then repeats it.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 337,
+                "first": 2.857952548074536,
+                "seconds": 3.114303661044687,
+                "input_tokens": 1017,
+                "generated": 373
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The audio does not contain a muffled voice, so it is not possible to answer based on that premise.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 264,
+                "first": 2.3956228389870375,
+                "seconds": 2.5723385559394956,
+                "input_tokens": 987,
+                "generated": 290
+              },
+              "time": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 192,
+                "first": 4.237048031995073,
+                "seconds": 4.325178777915426,
+                "input_tokens": 1017,
+                "generated": 207
+              },
+              "label": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 198,
+                "first": 1.748576289974153,
+                "seconds": 1.8366661160252988,
+                "input_tokens": 1024,
+                "generated": 213
+              },
+              "quote": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 192,
+                "first": 4.237048031995073,
+                "seconds": 4.325178777915426,
+                "input_tokens": 1017,
+                "generated": 207
+              },
+              "both": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 198,
+                "first": 1.748576289974153,
+                "seconds": 1.8366661160252988,
+                "input_tokens": 1024,
+                "generated": 213
+              },
+              "previous": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 192,
+                "first": 4.237048031995073,
+                "seconds": 4.325178777915426,
+                "input_tokens": 1017,
+                "generated": 207
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "audio": "research/fresh-sound-pairs/audio/ES2011a-2.flac",
+          "question_at": 57.91,
+          "reference": "A horse.",
+          "speaker": "D",
+          "evidence": [
+            "I like the way they run and I used to do horse riding"
+          ],
+          "edit": [
+            38.83,
+            41.83
+          ],
+          "parts": [
+            {
+              "source": [
+                260.75,
+                280.73
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "C",
+                  "text": "Oops."
+                },
+                {
+                  "speaker": "A",
+                  "text": "A dolphin."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Yeah, it's"
+                },
+                {
+                  "speaker": "A",
+                  "text": "'S like playing Pictionary."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Yeah, I guess it has a fin on top too, yeah. It's my dolphin."
+                }
+              ],
+              "transcript": "Oops. A dolphin. Yeah, it's it's like playing fictionary. I guess it has a fin on top too. Yeah. It's my dolphin."
+            },
+            {
+              "source": [
+                413.55,
+                450.9
+              ],
+              "start": 20.38,
+              "source_transcript": [
+                {
+                  "speaker": "A",
+                  "text": "A horse."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Uh."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Horse."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Um I don't really know how the legs go, but anyway I will do that."
+                },
+                {
+                  "speaker": "A",
+                  "text": "That's very good."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Um, and the main reason is they're pretty. I think they're very pretty and they go well with the environment, and I like the way they run and I used to do horse riding and they're just very sort of sturdy and nice animals. And I like the way um they feel, sort of under under the hand, I think that's pretty much it. Um"
+                },
+                {
+                  "speaker": "A",
+                  "text": "Yeah."
+                }
+              ],
+              "transcript": "A horse. Um, alright, ready. And the main reason is that they're pretty. I think they're very pretty and they go well with the environment and I like the way they run and I used to do horse riding and they're just very sort of sturdy and nice animals. And I like the way um they feel sort of under under their hand. I think that's pretty much it. Um"
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 2,
+              "start": 18.22,
+              "end": 21.65,
+              "matched": true,
+              "label": "speaker 2",
+              "quotation": "of sturdy and nice animals. And I like the way um",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "reasons for liking horses including appearance, movement, and sturdy nature"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The person with the muffled voice picked a dolphin.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 306,
+                "first": 2.613373677013442,
+                "seconds": 2.7014949559234083,
+                "input_tokens": 987,
+                "generated": 321
+              },
+              "time": {
+                "text": "The person whose voice went muffled picked a horse. This is confirmed by the speaker stating \"A horse.\" in the excerpt where the muffled sound was noted.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 338,
+                "first": 2.8514880660222843,
+                "seconds": 3.1156474109739065,
+                "input_tokens": 1018,
+                "generated": 375
+              },
+              "label": {
+                "text": "The person whose voice went muffled picked a horse. This is confirmed by the speaker stating, \"A horse,\" at the beginning of their turn in the conversation.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 314,
+                "first": 2.6588207070017233,
+                "seconds": 2.9229011409915984,
+                "input_tokens": 1027,
+                "generated": 351
+              },
+              "quote": {
+                "text": "The person with the muffled voice picked a horse. They stated that they find horses sturdy and nice animals and like the way they feel under the hand.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 372,
+                "first": 3.1254805530188605,
+                "seconds": 3.373364544007927,
+                "input_tokens": 1035,
+                "generated": 407
+              },
+              "both": {
+                "text": "The person whose voice went muffled picked a horse. They explained they like them because they are sturdy and nice animals.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 470,
+                "first": 3.9076934549957514,
+                "seconds": 4.100109523977153,
+                "input_tokens": 1043,
+                "generated": 498
+              },
+              "previous": {
+                "text": "The person with the muffled voice picked a horse. This is confirmed by the conversation in the second excerpt where the speaker discusses reasons for liking horses, including their appearance, movement, and sturdy nature.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 448,
+                "first": 3.73093206807971,
+                "seconds": 4.051537494058721,
+                "input_tokens": 1043,
+                "generated": 492
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The person with the muffled voice picked a horse. They mentioned that they like how pretty and sturdy the animals are.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 326,
+                "first": 2.7652244589990005,
+                "seconds": 2.9575925190001726,
+                "input_tokens": 987,
+                "generated": 354
+              },
+              "time": {
+                "text": "The person whose voice went muffled picked a horse, as they stated \"A horse\" at the beginning of the second excerpt before the muffled sound occurred.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 311,
+                "first": 2.644325523986481,
+                "seconds": 2.900721256970428,
+                "input_tokens": 1018,
+                "generated": 347
+              },
+              "label": {
+                "text": "The person with the muffled voice picked a horse.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 284,
+                "first": 2.4321272899396718,
+                "seconds": 2.5203716779360548,
+                "input_tokens": 1027,
+                "generated": 299
+              },
+              "quote": {
+                "text": "The person with the muffled voice picked a horse. They described it as a sturdy and nice animal that they used to ride.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 286,
+                "first": 2.4450568630127236,
+                "seconds": 2.6534265760565177,
+                "input_tokens": 1035,
+                "generated": 316
+              },
+              "both": {
+                "text": "The person with the muffled voice picked a horse. They described it as a \"sturdy and nice animal\" and mentioned that they used to do horse riding.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 349,
+                "first": 2.95213040697854,
+                "seconds": 3.216583480942063,
+                "input_tokens": 1043,
+                "generated": 386
+              },
+              "previous": {
+                "text": "The person with the muffled voice picked a horse. This is confirmed by the conversation where the speakers identify the animal and the speaker then discusses reasons for liking horses, including their appearance and sturdy nature.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 399,
+                "first": 3.3752655539428815,
+                "seconds": 3.695902679930441,
+                "input_tokens": 1043,
+                "generated": 443
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The person with the muffled voice picked a horse.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 279,
+                "first": 2.381157038966194,
+                "seconds": 2.46953574300278,
+                "input_tokens": 987,
+                "generated": 294
+              },
+              "time": {
+                "text": "The person who picked the animal was Speaker 1, and they chose a horse.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 265,
+                "first": 2.2721740409033373,
+                "seconds": 2.408211375004612,
+                "input_tokens": 1018,
+                "generated": 286
+              },
+              "label": {
+                "text": "The person with the muffled voice picked a horse.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 254,
+                "first": 2.184094034950249,
+                "seconds": 2.2722277409629896,
+                "input_tokens": 1027,
+                "generated": 269
+              },
+              "quote": {
+                "text": "The person with the muffled voice picked a horse.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 229,
+                "first": 1.9865961159812286,
+                "seconds": 2.0748655799543485,
+                "input_tokens": 1035,
+                "generated": 244
+              },
+              "both": {
+                "text": "The person with the muffled voice picked a horse.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 249,
+                "first": 2.1454334428999573,
+                "seconds": 2.233412869973108,
+                "input_tokens": 1043,
+                "generated": 264
+              },
+              "previous": {
+                "text": "The person with the muffled voice picked a horse.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 205,
+                "first": 1.8130512799834833,
+                "seconds": 1.9013490139041096,
+                "input_tokens": 1043,
+                "generated": 220
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES2013b",
+      "corpus": "AMI",
+      "question": "Assistant, what point about price did the person whose voice went muffled make?",
+      "requester": "A",
+      "tts": {
+        "preset": "alternate-calm",
+        "noise": "sampled AMI room tone",
+        "voice_similarity": 0.6820337772369385,
+        "asr": "Assistant What point about price did the person whose voice went muffled make?"
+      },
+      "versions": [
+        {
+          "version": 1,
+          "audio": "research/fresh-sound-pairs/audio/ES2013b-1.flac",
+          "question_at": 60.86,
+          "reference": "Eighty percent of users would pay more for a fancy-looking remote.",
+          "speaker": "D",
+          "evidence": [
+            "eighty percent would spend more money",
+            "on a remote control that looks fancy"
+          ],
+          "edit": [
+            19.79,
+            22.79
+          ],
+          "parts": [
+            {
+              "source": [
+                390.21,
+                420.85
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "D",
+                  "text": "So again, most uh users really dislike the current look and feel of remote controls. Um fifty percent I think of all these uh numbers the most important is fifty percent of user say they only use ten percent of the buttons. And eighty percent of users, and if we think about this there are a lot of uh television, D_V_D_, stereo remote control users out there, eighty percent would spend more money on a remote control that looks fancy."
+                }
+              ],
+              "transcript": "So again, most uh users really dislike the current look and feel of remote controls. Um fifty percent, I think of all these uh numbers the most important is fifty percent of users say they only use ten percent of the buttons. And eighty percent of users, and if we think about this, a lot of uh television, D V D, stereo, remote control users out there, eighty percent would spend more money on a remote control that looks fancy."
+            },
+            {
+              "source": [
+                1379.82,
+                1409.46
+              ],
+              "start": 31.04,
+              "source_transcript": [
+                {
+                  "speaker": "B",
+                  "text": "Well I may be wrong here, but I'd been thinking of this device as being a a cheap mass-produced device. We're trying to sell four million of 'em, um that's that's, you know, that's almost one in every tenth household or whatever it is."
+                },
+                {
+                  "speaker": "A",
+                  "text": "Mm."
+                },
+                {
+                  "speaker": "B",
+                  "text": "Um and I hadn't thought of it as being a reparable thing, you just if it goes wrong you chuck it out, and that's why I'm a bit concerned."
+                },
+                {
+                  "speaker": "A",
+                  "text": "Okay."
+                },
+                {
+                  "speaker": "B",
+                  "text": "I like the idea of speech recognition, that's a great idea, but I'm not convinced we can put it into this box for the price that we need gonna need to hit."
+                }
+              ],
+              "transcript": "Well, I may be wrong here, but I've been thinking of this device as being a a cheap, mass produced device. We're trying to sell four million of them. Um that's that's you know, that's almost one in every tenth household or whatever it is. Um and I hadn't thought of it as being a repairable thing. You just if it goes wrong, you chuck it out. And that's why I'm a bit concerned. I like the idea of speech recognition, that's a great idea, but I'm not convinced we can put it into this box for the price that we're ne gonna need to hit."
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 20.17,
+              "end": 23.05,
+              "matched": true,
+              "label": "unknown",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "remote control users' willingness to spend more on a fancy design"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The speaker stated that the device needs to be a cheap, mass-produced item and that they are not convinced they can include speech recognition within the required price point.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 306,
+                "first": 2.5950559939956293,
+                "seconds": 2.851260286057368,
+                "input_tokens": 1042,
+                "generated": 342
+              },
+              "time": {
+                "text": "The speaker stated that 80% of users would spend more money on a remote control that looks fancy.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 283,
+                "first": 2.4122453361051157,
+                "seconds": 2.588426312082447,
+                "input_tokens": 1073,
+                "generated": 309
+              },
+              "label": {
+                "text": "It is unclear what point about price the muffled speaker made. The audio does not contain any statement from the muffled speaker regarding price.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 303,
+                "first": 2.57235400902573,
+                "seconds": 2.796551974955946,
+                "input_tokens": 1080,
+                "generated": 335
+              },
+              "quote": {
+                "text": "The speaker stated that 80% of users would spend more money on a remote control that looks fancy.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 283,
+                "first": 2.4122453361051157,
+                "seconds": 2.588426312082447,
+                "input_tokens": 1073,
+                "generated": 309
+              },
+              "both": {
+                "text": "It is unclear what point about price the muffled speaker made. The audio does not contain any statement from the muffled speaker regarding price.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 303,
+                "first": 2.57235400902573,
+                "seconds": 2.796551974955946,
+                "input_tokens": 1080,
+                "generated": 335
+              },
+              "previous": {
+                "text": "The person with the muffled voice stated that 80% of users would spend more money on a remote control that looks fancy.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 236,
+                "first": 2.0599578239489347,
+                "seconds": 2.2759877579519525,
+                "input_tokens": 1097,
+                "generated": 267
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The person with the muffled voice stated they were concerned about the price because they need to sell millions of units, and they were not convinced that the proposed features could be included in the device for the necessary price point.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 291,
+                "first": 2.490670193103142,
+                "seconds": 2.843084116000682,
+                "input_tokens": 1042,
+                "generated": 339
+              },
+              "time": {
+                "text": "The person stated that eighty percent of remote control users would be willing to spend more money on a remote control that looks fancy.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 222,
+                "first": 1.938116688048467,
+                "seconds": 2.138405150035396,
+                "input_tokens": 1073,
+                "generated": 251
+              },
+              "label": {
+                "text": "The speaker with the muffled voice did not make a point about price. They only mentioned statistics about remote control usage, specifically that fifty percent of users say they only use ten percent of the buttons.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 358,
+                "first": 3.028280553058721,
+                "seconds": 3.349274659063667,
+                "input_tokens": 1080,
+                "generated": 402
+              },
+              "quote": {
+                "text": "The person stated that eighty percent of remote control users would be willing to spend more money on a remote control that looks fancy.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 222,
+                "first": 1.938116688048467,
+                "seconds": 2.138405150035396,
+                "input_tokens": 1073,
+                "generated": 251
+              },
+              "both": {
+                "text": "The speaker with the muffled voice did not make a point about price. They only mentioned statistics about remote control usage, specifically that fifty percent of users say they only use ten percent of the buttons.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 358,
+                "first": 3.028280553058721,
+                "seconds": 3.349274659063667,
+                "input_tokens": 1080,
+                "generated": 402
+              },
+              "previous": {
+                "text": "The person with the muffled voice did not make a point about price. They only stated that 80% of remote control users would spend more money on a fancy design.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 340,
+                "first": 2.9057101979851723,
+                "seconds": 3.1944972979836166,
+                "input_tokens": 1097,
+                "generated": 380
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The speaker stated they are trying to sell a cheap, mass-produced device and are not convinced they can include speech recognition while staying within the required price point.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 299,
+                "first": 2.541953890933655,
+                "seconds": 2.790123483981006,
+                "input_tokens": 1042,
+                "generated": 334
+              },
+              "time": {
+                "text": "The person whose voice went muffled stated that 80% of users would spend more money on a remote control that looks fancy. However, the specific price constraint about selling four million units was made by a different speaker after the muffled audio.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 325,
+                "first": 2.7462639580480754,
+                "seconds": 3.146438002004288,
+                "input_tokens": 1073,
+                "generated": 379
+              },
+              "label": {
+                "text": "The speaker who was muffled is unknown and did not make a specific point about price. The price discussion comes from the second speaker, who states the device is a cheap, mass-produced item and expresses concern that speech recognition cannot be added for the required low price.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 334,
+                "first": 2.8408533959882334,
+                "seconds": 3.2650775630027056,
+                "input_tokens": 1080,
+                "generated": 391
+              },
+              "quote": {
+                "text": "The person whose voice went muffled stated that 80% of users would spend more money on a remote control that looks fancy. However, the specific price constraint about selling four million units was made by a different speaker after the muffled audio.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 325,
+                "first": 2.7462639580480754,
+                "seconds": 3.146438002004288,
+                "input_tokens": 1073,
+                "generated": 379
+              },
+              "both": {
+                "text": "The speaker who was muffled is unknown and did not make a specific point about price. The price discussion comes from the second speaker, who states the device is a cheap, mass-produced item and expresses concern that speech recognition cannot be added for the required low price.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 334,
+                "first": 2.8408533959882334,
+                "seconds": 3.2650775630027056,
+                "input_tokens": 1080,
+                "generated": 391
+              },
+              "previous": {
+                "text": "The person with the muffled voice stated that 80% of remote control users would be willing to spend more money on a remote control that looks fancy.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 369,
+                "first": 3.108235735911876,
+                "seconds": 3.3643537869211286,
+                "input_tokens": 1097,
+                "generated": 405
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "audio": "research/fresh-sound-pairs/audio/ES2013b-2.flac",
+          "question_at": 60.86,
+          "reference": "Speech recognition might be too expensive for the target price of a cheap mass-produced remote.",
+          "speaker": "B",
+          "evidence": [
+            "I like the idea of speech recognition, that's a great idea, but I'm not convinced we can put it into this box for the price"
+          ],
+          "edit": [
+            54.02,
+            56.72
+          ],
+          "parts": [
+            {
+              "source": [
+                390.21,
+                420.85
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "D",
+                  "text": "So again, most uh users really dislike the current look and feel of remote controls. Um fifty percent I think of all these uh numbers the most important is fifty percent of user say they only use ten percent of the buttons. And eighty percent of users, and if we think about this there are a lot of uh television, D_V_D_, stereo remote control users out there, eighty percent would spend more money on a remote control that looks fancy."
+                }
+              ],
+              "transcript": "So again, most uh users really dislike the current look and feel of remote controls. Um fifty percent, I think of all these uh numbers the most important is fifty percent of users say they only use ten percent of the buttons. And eighty percent of users, and if we think about this, there are a lot of uh television, D V D, stereo, remote control users out there, eighty percent would spend more money on a remote control that looks fancy."
+            },
+            {
+              "source": [
+                1379.82,
+                1409.46
+              ],
+              "start": 31.04,
+              "source_transcript": [
+                {
+                  "speaker": "B",
+                  "text": "Well I may be wrong here, but I'd been thinking of this device as being a a cheap mass-produced device. We're trying to sell four million of 'em, um that's that's, you know, that's almost one in every tenth household or whatever it is."
+                },
+                {
+                  "speaker": "A",
+                  "text": "Mm."
+                },
+                {
+                  "speaker": "B",
+                  "text": "Um and I hadn't thought of it as being a reparable thing, you just if it goes wrong you chuck it out, and that's why I'm a bit concerned."
+                },
+                {
+                  "speaker": "A",
+                  "text": "Okay."
+                },
+                {
+                  "speaker": "B",
+                  "text": "I like the idea of speech recognition, that's a great idea, but I'm not convinced we can put it into this box for the price that we need gonna need to hit."
+                }
+              ],
+              "transcript": "Well I may be wrong here but I've been thinking of this device as being a a cheap mass produced device. We're trying to sell four million of them. Um that's that's you know that's almost one in every tenth household or whatever it is. Um and I hadn't thought of it as being a repairable thing. You just if it goes wrong you chuck it out. And that's why I'm a bit concerned. I like the idea we can put it into this box for the price that we're need gonna need to hit."
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 2,
+              "start": 23.82,
+              "end": 25.98,
+              "matched": true,
+              "label": "speaker 3",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "if it goes wrong, you chuck it out",
+                "nearby_topic": "the device not being repairable, leading to concern about cost"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The person with the muffled voice stated they were not convinced they could fit the feature into the device for the price they need to hit, especially since it's a cheap, mass-produced product they're selling in huge quantities.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 371,
+                "first": 3.109975408995524,
+                "seconds": 3.4701083339750767,
+                "input_tokens": 1042,
+                "generated": 420
+              },
+              "time": {
+                "text": "The speaker stated they were concerned that they could not fit the feature into the device's box for the price that they were going to need to hit.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 301,
+                "first": 2.5532036650693044,
+                "seconds": 2.793333034031093,
+                "input_tokens": 1073,
+                "generated": 335
+              },
+              "label": {
+                "text": "The speaker was concerned that they cannot fit the repairable feature into the device for the low price point they need to hit.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 297,
+                "first": 2.5404830330517143,
+                "seconds": 2.7406314039835706,
+                "input_tokens": 1082,
+                "generated": 326
+              },
+              "quote": {
+                "text": "The speaker stated they were concerned that they could not fit the feature into the device's box for the price that they were going to need to hit.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 301,
+                "first": 2.5532036650693044,
+                "seconds": 2.793333034031093,
+                "input_tokens": 1073,
+                "generated": 335
+              },
+              "both": {
+                "text": "The speaker was concerned that they cannot fit the repairable feature into the device for the low price point they need to hit.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 297,
+                "first": 2.5404830330517143,
+                "seconds": 2.7406314039835706,
+                "input_tokens": 1082,
+                "generated": 326
+              },
+              "previous": {
+                "text": "The speaker stated that the device is intended to be cheap and disposable, so if it breaks, you simply throw it away. Because of this, they are concerned about including features that would make it repairable, as it would be too expensive to produce.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 276,
+                "first": 2.3766460890183225,
+                "seconds": 2.7849836229579523,
+                "input_tokens": 1105,
+                "generated": 331
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The speaker stated that the device must be sold at a very low price to achieve their goal of selling four million units, and she was concerned that the proposed repairable feature would make it impossible to meet that necessary price point.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 370,
+                "first": 3.118489772081375,
+                "seconds": 3.4792806960176677,
+                "input_tokens": 1042,
+                "generated": 419
+              },
+              "time": {
+                "text": "The speaker's voice becomes muffled while stating they are \"not convinced we can put it into this box for the price that we're going to need to hit,\" but the final words are unclear due to the audio being cut off. Therefore, the specific point about price cannot be reliably determined from the muffled speech.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 331,
+                "first": 2.829223372042179,
+                "seconds": 3.342050136998296,
+                "input_tokens": 1073,
+                "generated": 399
+              },
+              "label": {
+                "text": "The person with the muffled voice stated that they were not convinced they could put the feature into the remote control box for the price they would need to hit.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 243,
+                "first": 2.102949321968481,
+                "seconds": 2.3591209249570966,
+                "input_tokens": 1082,
+                "generated": 279
+              },
+              "quote": {
+                "text": "The speaker's voice becomes muffled while stating they are \"not convinced we can put it into this box for the price that we're going to need to hit,\" but the final words are unclear due to the audio being cut off. Therefore, the specific point about price cannot be reliably determined from the muffled speech.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 331,
+                "first": 2.829223372042179,
+                "seconds": 3.342050136998296,
+                "input_tokens": 1073,
+                "generated": 399
+              },
+              "both": {
+                "text": "The person with the muffled voice stated that they were not convinced they could put the feature into the remote control box for the price they would need to hit.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 243,
+                "first": 2.102949321968481,
+                "seconds": 2.3591209249570966,
+                "input_tokens": 1082,
+                "generated": 279
+              },
+              "previous": {
+                "text": "The person with the muffled voice stated that the device is intended to be a cheap, mass-produced item, and because it is not repairable, users are expected to simply discard it if it breaks.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 244,
+                "first": 2.1341976679395884,
+                "seconds": 2.462669746018946,
+                "input_tokens": 1105,
+                "generated": 289
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The person with the muffled voice stated that the device is intended to be a cheap, mass-produced item sold in very large quantities (four million units), and they were concerned that it would be impossible to include the proposed feature within the necessary price point to achieve that goal.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 305,
+                "first": 2.5844939770177007,
+                "seconds": 3.0246278800768778,
+                "input_tokens": 1042,
+                "generated": 364
+              },
+              "time": {
+                "text": "The speaker stated they were not convinced they could put the feature into the box for the price they needed to hit, as they are creating a cheap, mass-produced device.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 327,
+                "first": 2.764577404013835,
+                "seconds": 3.0364892929792404,
+                "input_tokens": 1073,
+                "generated": 365
+              },
+              "label": {
+                "text": "The speaker stated that they are not convinced they can put the feature into the box for the price they need to hit.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 306,
+                "first": 2.6172253020340577,
+                "seconds": 2.8094120890600607,
+                "input_tokens": 1082,
+                "generated": 334
+              },
+              "quote": {
+                "text": "The speaker stated they were not convinced they could put the feature into the box for the price they needed to hit, as they are creating a cheap, mass-produced device.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 327,
+                "first": 2.764577404013835,
+                "seconds": 3.0364892929792404,
+                "input_tokens": 1073,
+                "generated": 365
+              },
+              "both": {
+                "text": "The speaker stated that they are not convinced they can put the feature into the box for the price they need to hit.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 306,
+                "first": 2.6172253020340577,
+                "seconds": 2.8094120890600607,
+                "input_tokens": 1082,
+                "generated": 334
+              },
+              "previous": {
+                "text": "The person with the muffled voice stated the device is intended to be cheap and disposable, saying \"if it goes wrong, you chuck it out,\" which leads to concern about the cost of making it repairable.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 203,
+                "first": 1.7747966640163213,
+                "seconds": 2.1189747219905257,
+                "input_tokens": 1105,
+                "generated": 250
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES2014d",
+      "corpus": "AMI",
+      "question": "Assistant, what change to the buttons did the person whose voice went muffled suggest?",
+      "requester": "A",
+      "tts": {
+        "preset": "alternate-calm",
+        "noise": "sampled AMI room tone",
+        "voice_similarity": 0.5029983520507812,
+        "asr": "Assistant, what change to the buttons did the person whose voice went muffled suggest?"
+      },
+      "versions": [
+        {
+          "version": 1,
+          "audio": "research/fresh-sound-pairs/audio/ES2014d-1.flac",
+          "question_at": 67.22,
+          "reference": "Drop a special colour and keep the buttons the same colour to afford voice recognition.",
+          "speaker": "B",
+          "evidence": [
+            "one of the special colours, kept them all the same colour"
+          ],
+          "edit": [
+            3.85,
+            6.85
+          ],
+          "parts": [
+            {
+              "source": [
+                661.45,
+                692.44
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "A",
+                  "text": "Okay, that gives us twelve point seven"
+                },
+                {
+                  "speaker": "B",
+                  "text": "So uh maybe if we got rid of like the maybe one of the special colours, kept them all the same colour, then we could have the voice recognition without"
+                },
+                {
+                  "speaker": "A",
+                  "text": "But remember that the idea was to keep it the colour of the Oh, I see, so just take out the special colour for the apple and"
+                },
+                {
+                  "speaker": "B",
+                  "text": "Yeah, yeah."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Um,. D wouldn't you have to keep the simple chip there as well?"
+                },
+                {
+                  "speaker": "B",
+                  "text": "Um"
+                },
+                {
+                  "speaker": "C",
+                  "text": "You know how you turn that one to a zero, wouldn't the chip and the sample speaker be separate things, so you need both of them?"
+                },
+                {
+                  "speaker": "D",
+                  "text": "Yeah, we have to have it"
+                },
+                {
+                  "speaker": "B",
+                  "text": "Oh possibly, yeah, yeah maybe."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Yeah."
+                }
+              ],
+              "transcript": "Okay, that gives us 12.7. So maybe if we go to the colours, get them all the same colour, then we could have the voice making this. But remember that the idea was to keep it the colour of the compact. Oh, I see. So just take out the special colour for the apple and. Yeah, yeah."
+            },
+            {
+              "source": [
+                2061.85,
+                2097.5
+              ],
+              "start": 31.389999999999997,
+              "source_transcript": [
+                {
+                  "speaker": "C",
+                  "text": "Shouldn't we maybe lose a point on fashion, go to a three? 'Cause we've lost the overall spongy feel. 'Cause it doesn't seem right that it just hasn't changed at all."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Well, but I think we said that w Because you got rid of the rubber, we put an extra an extra sort of fruit um shape on one of the buttons."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Alright."
+                },
+                {
+                  "speaker": "D",
+                  "text": "le lemon sh"
+                },
+                {
+                  "speaker": "C",
+                  "text": "Did we decide what that was, which button it was?"
+                },
+                {
+                  "speaker": "D",
+                  "text": "I think well, we could have lemon shaped ones with the volume ones or something."
+                },
+                {
+                  "speaker": "C",
+                  "text": "On the volume ones? Right."
+                },
+                {
+                  "speaker": "B",
+                  "text": "Uh,."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Or something like that."
+                },
+                {
+                  "speaker": "B",
+                  "text": "That's good."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Yeah."
+                },
+                {
+                  "speaker": "B",
+                  "text": "Definitely lemon shaped."
+                }
+              ],
+              "transcript": "Shouldn't we maybe lose a point on fashion, go to a three? Because we've lost the overall spongy feel. Because it doesn't seem right that it just hasn't changed at all. Well, but I think we said that because we got rid of the rubber, we put an extra, an extra sort of fruit shape on one of the buttons. We could have lemon-shaped ones for the volume ones or something. That's good. Yeah. Definitely lemon-shaped."
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 4.0,
+              "end": 7.03,
+              "matched": true,
+              "label": "speaker 3",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "discussing special colors for design consistency"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The person with the muffled voice suggested adding an extra fruit shape to one of the buttons. This idea was then clarified as using lemon-shaped buttons specifically for the volume controls.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 269,
+                "first": 2.3033178240293637,
+                "seconds": 2.5832669709343463,
+                "input_tokens": 1130,
+                "generated": 308
+              },
+              "time": {
+                "text": "The suggestion is unclear because the voice was muffled and the speech cannot be reliably transcribed from the audio.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 276,
+                "first": 2.3837990509346128,
+                "seconds": 2.559829416917637,
+                "input_tokens": 1158,
+                "generated": 302
+              },
+              "label": {
+                "text": "The person with the muffled voice suggested redefining the colors to make them all the same color. The later discussion about changing the buttons to have a fruit shape was made by a different speaker.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 377,
+                "first": 3.169375052093528,
+                "seconds": 3.4899534980067983,
+                "input_tokens": 1167,
+                "generated": 421
+              },
+              "quote": {
+                "text": "The suggestion is unclear because the voice was muffled and the speech cannot be reliably transcribed from the audio.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 276,
+                "first": 2.3837990509346128,
+                "seconds": 2.559829416917637,
+                "input_tokens": 1158,
+                "generated": 302
+              },
+              "both": {
+                "text": "The person with the muffled voice suggested redefining the colors to make them all the same color. The later discussion about changing the buttons to have a fruit shape was made by a different speaker.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 377,
+                "first": 3.169375052093528,
+                "seconds": 3.4899534980067983,
+                "input_tokens": 1167,
+                "generated": 421
+              },
+              "previous": {
+                "text": "The person who suggested changing the buttons proposed making them lemon-shaped.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 259,
+                "first": 2.227915658033453,
+                "seconds": 2.3320401690434664,
+                "input_tokens": 1178,
+                "generated": 276
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The person with the muffled voice suggested adding an extra fruit-shaped design to one of the buttons. They later specified that they could have lemon-shaped buttons for the volume controls.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 430,
+                "first": 3.606569901923649,
+                "seconds": 3.8870423689950258,
+                "input_tokens": 1130,
+                "generated": 469
+              },
+              "time": {
+                "text": "The person with the muffled voice suggested using one uniform color for everything instead of special colors so they could have the voice. This would mean removing the special color specifically from the apple.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 270,
+                "first": 2.326365018961951,
+                "seconds": 2.623048059991561,
+                "input_tokens": 1158,
+                "generated": 311
+              },
+              "label": {
+                "text": "The person who suggested changing the buttons proposed adding an extra fruit shape to one of them. He later clarified that they could have lemon-shaped buttons specifically for the volume controls.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 282,
+                "first": 2.4273043089779094,
+                "seconds": 2.6997424650471658,
+                "input_tokens": 1167,
+                "generated": 320
+              },
+              "quote": {
+                "text": "The person with the muffled voice suggested using one uniform color for everything instead of special colors so they could have the voice. This would mean removing the special color specifically from the apple.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 270,
+                "first": 2.326365018961951,
+                "seconds": 2.623048059991561,
+                "input_tokens": 1158,
+                "generated": 311
+              },
+              "both": {
+                "text": "The person who suggested changing the buttons proposed adding an extra fruit shape to one of them. He later clarified that they could have lemon-shaped buttons specifically for the volume controls.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 282,
+                "first": 2.4273043089779094,
+                "seconds": 2.6997424650471658,
+                "input_tokens": 1167,
+                "generated": 320
+              },
+              "previous": {
+                "text": "The person with the muffled voice in excerpt-1 did not suggest a change to the buttons. Instead, they proposed using a single \"special color\" for design consistency.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 348,
+                "first": 2.9818143530283123,
+                "seconds": 3.2625452110078186,
+                "input_tokens": 1178,
+                "generated": 387
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The person suggested having lemon-shaped buttons for the volume controls.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 147,
+                "first": 1.3468639310449362,
+                "seconds": 1.4428897460456938,
+                "input_tokens": 1130,
+                "generated": 163
+              },
+              "time": {
+                "text": "The person with the muffled voice suggested taking out the special color for the apple.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 284,
+                "first": 2.4315911850426346,
+                "seconds": 2.5679416260682046,
+                "input_tokens": 1158,
+                "generated": 305
+              },
+              "label": {
+                "text": "The person with the muffled voice did not suggest any change to the buttons. The suggestion to make the buttons lemon-shaped was made by a different speaker later in the conversation.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 290,
+                "first": 2.5417620019288734,
+                "seconds": 2.8219281469937414,
+                "input_tokens": 1167,
+                "generated": 329
+              },
+              "quote": {
+                "text": "The person with the muffled voice suggested taking out the special color for the apple.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 284,
+                "first": 2.4315911850426346,
+                "seconds": 2.5679416260682046,
+                "input_tokens": 1158,
+                "generated": 305
+              },
+              "both": {
+                "text": "The person with the muffled voice did not suggest any change to the buttons. The suggestion to make the buttons lemon-shaped was made by a different speaker later in the conversation.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 290,
+                "first": 2.5417620019288734,
+                "seconds": 2.8219281469937414,
+                "input_tokens": 1167,
+                "generated": 329
+              },
+              "previous": {
+                "text": "The person suggested making the volume buttons lemon-shaped.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 191,
+                "first": 1.711193568073213,
+                "seconds": 1.791429904056713,
+                "input_tokens": 1178,
+                "generated": 205
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "audio": "research/fresh-sound-pairs/audio/ES2014d-2.flac",
+          "question_at": 67.22,
+          "reference": "Use lemon-shaped buttons for the volume controls.",
+          "speaker": "D",
+          "evidence": [
+            "we could have lemon shaped ones with the volume ones"
+          ],
+          "edit": [
+            54.94,
+            57.34
+          ],
+          "parts": [
+            {
+              "source": [
+                661.45,
+                692.44
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "A",
+                  "text": "Okay, that gives us twelve point seven"
+                },
+                {
+                  "speaker": "B",
+                  "text": "So uh maybe if we got rid of like the maybe one of the special colours, kept them all the same colour, then we could have the voice recognition without"
+                },
+                {
+                  "speaker": "A",
+                  "text": "But remember that the idea was to keep it the colour of the Oh, I see, so just take out the special colour for the apple and"
+                },
+                {
+                  "speaker": "B",
+                  "text": "Yeah, yeah."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Um,. D wouldn't you have to keep the simple chip there as well?"
+                },
+                {
+                  "speaker": "B",
+                  "text": "Um"
+                },
+                {
+                  "speaker": "C",
+                  "text": "You know how you turn that one to a zero, wouldn't the chip and the sample speaker be separate things, so you need both of them?"
+                },
+                {
+                  "speaker": "D",
+                  "text": "Yeah, we have to have it"
+                },
+                {
+                  "speaker": "B",
+                  "text": "Oh possibly, yeah, yeah maybe."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Yeah."
+                }
+              ],
+              "transcript": "Okay, that gives us 12.7. So maybe if we got rid of like the maybe one of the special colours, get them all the same colour, then we could have the voice making this. But remember that the idea was to keep it the colour of the compact. Oh, I see. So just take out the special colour for the apple and. Yeah, yeah."
+            },
+            {
+              "source": [
+                2061.85,
+                2097.5
+              ],
+              "start": 31.389999999999997,
+              "source_transcript": [
+                {
+                  "speaker": "C",
+                  "text": "Shouldn't we maybe lose a point on fashion, go to a three? 'Cause we've lost the overall spongy feel. 'Cause it doesn't seem right that it just hasn't changed at all."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Well, but I think we said that w Because you got rid of the rubber, we put an extra an extra sort of fruit um shape on one of the buttons."
+                },
+                {
+                  "speaker": "C",
+                  "text": "Alright."
+                },
+                {
+                  "speaker": "D",
+                  "text": "le lemon sh"
+                },
+                {
+                  "speaker": "C",
+                  "text": "Did we decide what that was, which button it was?"
+                },
+                {
+                  "speaker": "D",
+                  "text": "I think well, we could have lemon shaped ones with the volume ones or something."
+                },
+                {
+                  "speaker": "C",
+                  "text": "On the volume ones? Right."
+                },
+                {
+                  "speaker": "B",
+                  "text": "Uh,."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Or something like that."
+                },
+                {
+                  "speaker": "B",
+                  "text": "That's good."
+                },
+                {
+                  "speaker": "D",
+                  "text": "Yeah."
+                },
+                {
+                  "speaker": "B",
+                  "text": "Definitely lemon shaped."
+                }
+              ],
+              "transcript": "Shouldn't we maybe lose a point on fashion, go to a three? Because we've lost the overall spongy feel. Because it doesn't seem right that it just hasn't changed at all. Well, but I think we said that because we got rid of the rubber, we put an extra, an extra sort of fruit shape on one of the buttons. Can we decide what that was? Which button it was? The volume one. We could have lemon shape on for the volume one. That's good. Yeah. Definitely lemon shape."
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 2,
+              "start": 23.32,
+              "end": 26.2,
+              "matched": true,
+              "label": "unknown",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "Because it doesn't seem right that it just hasn't changed at all.",
+                "nearby_topic": "discussing design changes after removing rubber and adding root-shaped button"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The person with the muffled voice suggested adding an extra fruit-shaped element to one of the buttons. They later clarified that the volume button could be made lemon-shaped.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 267,
+                "first": 2.2882356309564784,
+                "seconds": 2.552306275931187,
+                "input_tokens": 1130,
+                "generated": 304
+              },
+              "time": {
+                "text": "The person with the muffled voice suggested making the volume buttons lemon-shaped.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 358,
+                "first": 3.0386828150367364,
+                "seconds": 3.1591532400343567,
+                "input_tokens": 1160,
+                "generated": 377
+              },
+              "label": {
+                "text": "The person suggested adding an extra fruit-shaped design to one of the buttons, specifically lemon-shaped ones for the volume controls.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 235,
+                "first": 2.035136719001457,
+                "seconds": 2.2271496889879927,
+                "input_tokens": 1167,
+                "generated": 263
+              },
+              "quote": {
+                "text": "The person with the muffled voice suggested making the volume buttons lemon-shaped.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 358,
+                "first": 3.0386828150367364,
+                "seconds": 3.1591532400343567,
+                "input_tokens": 1160,
+                "generated": 377
+              },
+              "both": {
+                "text": "The person suggested adding an extra fruit-shaped design to one of the buttons, specifically lemon-shaped ones for the volume controls.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 235,
+                "first": 2.035136719001457,
+                "seconds": 2.2271496889879927,
+                "input_tokens": 1167,
+                "generated": 263
+              },
+              "previous": {
+                "text": "The suggestion was to add a root-shaped button to compensate for removing the rubber from the device.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 339,
+                "first": 2.8679830679902807,
+                "seconds": 3.0202756989747286,
+                "input_tokens": 1198,
+                "generated": 362
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The person with the muffled voice suggested adding an extra, root-shaped design to one of the buttons. This was then clarified by another speaker as being lemon-shaped.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 311,
+                "first": 2.6548345159972087,
+                "seconds": 2.919492579996586,
+                "input_tokens": 1130,
+                "generated": 348
+              },
+              "time": {
+                "text": "The person with the muffled voice suggested adding an extra fruit shape to one of the buttons. They later clarified that it should be a lemon shape for the volume button.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 326,
+                "first": 2.7737585509894416,
+                "seconds": 3.0462186969816685,
+                "input_tokens": 1160,
+                "generated": 364
+              },
+              "label": {
+                "text": "The person with the muffled voice suggested adding an extra, rooted shape to one of the buttons. This was to compensate for the loss of the overall spongy feel after removing the rubber texture from the device.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 266,
+                "first": 2.3175086170667782,
+                "seconds": 2.661990748019889,
+                "input_tokens": 1167,
+                "generated": 313
+              },
+              "quote": {
+                "text": "The person with the muffled voice suggested adding an extra fruit shape to one of the buttons. They later clarified that it should be a lemon shape for the volume button.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 326,
+                "first": 2.7737585509894416,
+                "seconds": 3.0462186969816685,
+                "input_tokens": 1160,
+                "generated": 364
+              },
+              "both": {
+                "text": "The person with the muffled voice suggested adding an extra, rooted shape to one of the buttons. This was to compensate for the loss of the overall spongy feel after removing the rubber texture from the device.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 266,
+                "first": 2.3175086170667782,
+                "seconds": 2.661990748019889,
+                "input_tokens": 1167,
+                "generated": 313
+              },
+              "previous": {
+                "text": "The person with the muffled voice suggested adding a root-shaped button to the design to compensate for the removal of the rubber. This change was made because they felt it was wrong that the overall design hadn't changed at all after the other modifications.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 272,
+                "first": 2.3410670220619068,
+                "seconds": 2.7337680821074173,
+                "input_tokens": 1198,
+                "generated": 325
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The person with the muffled voice suggested making the volume buttons lemon-shaped.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 120,
+                "first": 1.119306421955116,
+                "seconds": 1.2394034989411011,
+                "input_tokens": 1130,
+                "generated": 139
+              },
+              "time": {
+                "text": "The person with the muffled voice suggested adding an extra fruit-shaped design to one of the buttons to compensate for removing the rubber texture.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 205,
+                "first": 1.7988652979256585,
+                "seconds": 2.0150490989908576,
+                "input_tokens": 1160,
+                "generated": 236
+              },
+              "label": {
+                "text": "The person suggested adding a lemon shape icon to the volume button.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 215,
+                "first": 1.907456428045407,
+                "seconds": 2.0115605699829757,
+                "input_tokens": 1167,
+                "generated": 232
+              },
+              "quote": {
+                "text": "The person with the muffled voice suggested adding an extra fruit-shaped design to one of the buttons to compensate for removing the rubber texture.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 205,
+                "first": 1.7988652979256585,
+                "seconds": 2.0150490989908576,
+                "input_tokens": 1160,
+                "generated": 236
+              },
+              "both": {
+                "text": "The person suggested adding a lemon shape icon to the volume button.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 215,
+                "first": 1.907456428045407,
+                "seconds": 2.0115605699829757,
+                "input_tokens": 1167,
+                "generated": 232
+              },
+              "previous": {
+                "text": "The person suggested adding a root-shaped button to compensate for removing the rubber, as the design had not changed enough.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 298,
+                "first": 2.5487257989589125,
+                "seconds": 2.733042808016762,
+                "input_tokens": 1198,
+                "generated": 325
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4341191",
+      "corpus": "ConEC",
+      "question": "Assistant, what did the analyst who sounded muffled want to know?",
+      "requester": "S2",
+      "tts": {
+        "preset": "primary-default",
+        "noise": "stationary noise from quietest 5% of past frames",
+        "voice_similarity": 0.6681177616119385,
+        "asr": "Assistant. What did the analyst who sounded muffled want to know?"
+      },
+      "versions": [
+        {
+          "version": 1,
+          "audio": "research/fresh-sound-pairs/audio/4341191-1.flac",
+          "question_at": 49.44,
+          "reference": "Whether lost spare-engine sales would return when conditions normalized and what demand would look like over the next few years.",
+          "speaker": "S11",
+          "evidence": [
+            "have we lost these or will these come back",
+            "spare engine demand over the next couple of years"
+          ],
+          "edit": [
+            6.91,
+            9.81
+          ],
+          "parts": [
+            {
+              "source": [
+                3353.24,
+                3380.4
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "S2",
+                  "text": "Uh, but this is, you know, this is what we're seeing right now in the second quarter, for sure."
+                },
+                {
+                  "speaker": "S11",
+                  "text": "And, uh, my, my follow-up question on, spare engine sales, I think, uh, minus 60%, uh, have we lost these or will these come back, uh, when the situation normalizes? Maybe you can give us some sort of framework how to think about spare engine demand over the next couple of years. Thank you so much."
+                }
+              ],
+              "transcript": "But this is what we're seeing right now in the second quarter for sure. And my follow-up question on spare engine sales, I think. Minus sixty percent. Have we lost these? Or will these come back when the situation normalizes? Maybe you can give us some sort of framework how to think about spare engine demand over the next couple of years. Thank you so much."
+            },
+            {
+              "source": [
+                3463.6,
+                3485.3
+              ],
+              "start": 27.56,
+              "source_transcript": [
+                {
+                  "speaker": "S0",
+                  "text": "From Melius Research, we have… From Melius Research, we have Scott Davis. Please go ahead."
+                },
+                {
+                  "speaker": "S12",
+                  "text": "Hey, good morning guys."
+                },
+                {
+                  "speaker": "S3",
+                  "text": "Thank you."
+                },
+                {
+                  "speaker": "S12",
+                  "text": "Any, any way to think about the cost actions as it relates to kind of structural versus more kind of pandemic short-term related?"
+                }
+              ],
+              "transcript": "From Beale Use Research, we have Scott Davis. Please go ahead. Hey, good morning, guys, and welcome, Carolina. Thank you. Larry, any good morning, Larry. Any way to think about the cost actions as it relates to kind of structural versus more kind of pandemic short term related?"
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 6.68,
+              "end": 10.05,
+              "matched": true,
+              "label": "unknown",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "follow-up question on spare engine sales",
+                "nearby_topic": "spare engine sales demand and recovery after 60% drop"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The analyst who sounded muffled wanted to know if there was a way to differentiate between cost actions that were structural versus those that were short-term and pandemic-related.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 282,
+                "first": 2.393506490974687,
+                "seconds": 2.649313722969964,
+                "input_tokens": 869,
+                "generated": 318
+              },
+              "time": {
+                "text": "The analyst asked whether the substantial decline in spare engine sales was permanent or if demand would recover once the situation normalized.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 283,
+                "first": 2.4199011960299686,
+                "seconds": 2.6039466339861974,
+                "input_tokens": 899,
+                "generated": 310
+              },
+              "label": {
+                "text": "The analyst wanted to know if the significant drop in spare engine sales was permanent or if the demand would return as the situation normalizes, and requested a framework for understanding spare engine demand over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 380,
+                "first": 3.1787846540100873,
+                "seconds": 3.514885023003444,
+                "input_tokens": 906,
+                "generated": 426
+              },
+              "quote": {
+                "text": "The analyst asked whether the substantial decline in spare engine sales was permanent or if demand would recover once the situation normalized.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 283,
+                "first": 2.4199011960299686,
+                "seconds": 2.6039466339861974,
+                "input_tokens": 899,
+                "generated": 310
+              },
+              "both": {
+                "text": "The analyst wanted to know if the significant drop in spare engine sales was permanent or if the demand would return as the situation normalizes, and requested a framework for understanding spare engine demand over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 380,
+                "first": 3.1787846540100873,
+                "seconds": 3.514885023003444,
+                "input_tokens": 906,
+                "generated": 426
+              },
+              "previous": {
+                "text": "The muffled analyst asked whether the 60% drop in spare engine sales was permanent or if demand would recover once the situation normalizes, and he requested a framework for understanding spare engine demand over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 284,
+                "first": 2.409162164083682,
+                "seconds": 2.768983799032867,
+                "input_tokens": 930,
+                "generated": 333
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The analyst wanted to know if the 60% drop in spare engine sales is permanent or will recover when conditions normalize, and requested a framework for understanding spare engine demand over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 280,
+                "first": 2.388052048976533,
+                "seconds": 2.708123215008527,
+                "input_tokens": 869,
+                "generated": 324
+              },
+              "time": {
+                "text": "The analyst who sounded muffled wanted to know if the 60% drop in spare engine sales is permanent or if the demand will return once the situation normalizes.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 450,
+                "first": 3.7436605190159753,
+                "seconds": 4.016075154999271,
+                "input_tokens": 899,
+                "generated": 488
+              },
+              "label": {
+                "text": "The analyst wanted to know if the significant drop in spare engine sales was permanent or if demand would rebound once the situation normalized, and also asked for a framework to understand future demand over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 219,
+                "first": 1.92513373401016,
+                "seconds": 2.253253150964156,
+                "input_tokens": 906,
+                "generated": 264
+              },
+              "quote": {
+                "text": "The analyst who sounded muffled wanted to know if the 60% drop in spare engine sales is permanent or if the demand will return once the situation normalizes.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 450,
+                "first": 3.7436605190159753,
+                "seconds": 4.016075154999271,
+                "input_tokens": 899,
+                "generated": 488
+              },
+              "both": {
+                "text": "The analyst wanted to know if the significant drop in spare engine sales was permanent or if demand would rebound once the situation normalized, and also asked for a framework to understand future demand over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 219,
+                "first": 1.92513373401016,
+                "seconds": 2.253253150964156,
+                "input_tokens": 906,
+                "generated": 264
+              },
+              "previous": {
+                "text": "The analyst wanted to know if the lost spare engine sales would come back when the situation normalizes and requested a framework for understanding future demand recovery.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 221,
+                "first": 1.9115165419643745,
+                "seconds": 2.143551088985987,
+                "input_tokens": 930,
+                "generated": 254
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The analyst wanted to know if the 60% decline in spare engine sales was permanent or temporary, and whether demand would recover once the situation normalized.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 292,
+                "first": 2.479397622984834,
+                "seconds": 2.728284150012769,
+                "input_tokens": 869,
+                "generated": 327
+              },
+              "time": {
+                "text": "The analyst wanted to know whether the 60% decline in spare engine sales is a permanent loss or if the demand will recover once the situation normalizes. He also asked for a framework to understand how spare engine demand might change over the next couple of years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 292,
+                "first": 2.512392816017382,
+                "seconds": 2.9368638910818845,
+                "input_tokens": 899,
+                "generated": 349
+              },
+              "label": {
+                "text": "The analyst wanted to know if the significant drop in spare engine sales was permanent or temporary, and he asked for a framework to understand how spare engine demand might change over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 238,
+                "first": 2.052450302056968,
+                "seconds": 2.3563422829611227,
+                "input_tokens": 906,
+                "generated": 280
+              },
+              "quote": {
+                "text": "The analyst wanted to know whether the 60% decline in spare engine sales is a permanent loss or if the demand will recover once the situation normalizes. He also asked for a framework to understand how spare engine demand might change over the next couple of years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 292,
+                "first": 2.512392816017382,
+                "seconds": 2.9368638910818845,
+                "input_tokens": 899,
+                "generated": 349
+              },
+              "both": {
+                "text": "The analyst wanted to know if the significant drop in spare engine sales was permanent or temporary, and he asked for a framework to understand how spare engine demand might change over the next few years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 238,
+                "first": 2.052450302056968,
+                "seconds": 2.3563422829611227,
+                "input_tokens": 906,
+                "generated": 280
+              },
+              "previous": {
+                "text": "The analyst wanted to know whether the 60% decline in spare engine sales was permanent or would recover when conditions normalize, and also asked for a framework to understand demand over the next couple of years.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 278,
+                "first": 2.3718003740068525,
+                "seconds": 2.699655368924141,
+                "input_tokens": 930,
+                "generated": 323
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "audio": "research/fresh-sound-pairs/audio/4341191-2.flac",
+          "question_at": 49.44,
+          "reference": "Which cost cuts were structural and which were temporary responses to the pandemic.",
+          "speaker": "S12",
+          "evidence": [
+            "structural versus more kind of pandemic short-term related"
+          ],
+          "edit": [
+            41.66,
+            44.61
+          ],
+          "parts": [
+            {
+              "source": [
+                3353.24,
+                3380.4
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "S2",
+                  "text": "Uh, but this is, you know, this is what we're seeing right now in the second quarter, for sure."
+                },
+                {
+                  "speaker": "S11",
+                  "text": "And, uh, my, my follow-up question on, spare engine sales, I think, uh, minus 60%, uh, have we lost these or will these come back, uh, when the situation normalizes? Maybe you can give us some sort of framework how to think about spare engine demand over the next couple of years. Thank you so much."
+                }
+              ],
+              "transcript": "But this is what we're seeing right now in the second quarter for sure. And my follow up question on spare engine sales, I think minus sixty percent. Have we lost these? Or will these come back when the situation normalizes? Maybe you can give us some sort of framework how to think about spare engine demand over the next couple of years. Thank you so much."
+            },
+            {
+              "source": [
+                3463.6,
+                3485.3
+              ],
+              "start": 27.56,
+              "source_transcript": [
+                {
+                  "speaker": "S0",
+                  "text": "From Melius Research, we have… From Melius Research, we have Scott Davis. Please go ahead."
+                },
+                {
+                  "speaker": "S12",
+                  "text": "Hey, good morning guys."
+                },
+                {
+                  "speaker": "S3",
+                  "text": "Thank you."
+                },
+                {
+                  "speaker": "S12",
+                  "text": "Any, any way to think about the cost actions as it relates to kind of structural versus more kind of pandemic short-term related?"
+                }
+              ],
+              "transcript": "From Beale Use Research, we have Scott Davis. Please go ahead. Hey, good morning, guys, and welcome, Carolina. Thank you. Larry, any good morning, Larry. Any way to think about the cost actions as it relates to kind of structural versus more kind of pandemic short term related?"
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 2,
+              "start": 13.88,
+              "end": 17.27,
+              "matched": true,
+              "label": "unknown",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "Scott Davis",
+                "nearby_topic": "cost actions related to structural versus pandemic short-term"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The muffled analyst wanted to know how to differentiate between cost actions that are structural versus those that are related to the short-term pandemic situation.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 308,
+                "first": 2.599341963068582,
+                "seconds": 2.823339499067515,
+                "input_tokens": 869,
+                "generated": 340
+              },
+              "time": {
+                "text": "The analyst wanted to know if there is a way to differentiate between cost actions that are structural versus those that are related to the short-term pandemic situation.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 362,
+                "first": 3.0500370271038264,
+                "seconds": 3.2901675871107727,
+                "input_tokens": 900,
+                "generated": 396
+              },
+              "label": {
+                "text": "The analyst who sounded muffled wanted to know how to differentiate between structural cost actions and those related to the pandemic's short-term effects.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 262,
+                "first": 2.2328008390031755,
+                "seconds": 2.448767403024249,
+                "input_tokens": 907,
+                "generated": 293
+              },
+              "quote": {
+                "text": "The analyst wanted to know if there is a way to differentiate between cost actions that are structural versus those that are related to the short-term pandemic situation.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 362,
+                "first": 3.0500370271038264,
+                "seconds": 3.2901675871107727,
+                "input_tokens": 900,
+                "generated": 396
+              },
+              "both": {
+                "text": "The analyst who sounded muffled wanted to know how to differentiate between structural cost actions and those related to the pandemic's short-term effects.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 262,
+                "first": 2.2328008390031755,
+                "seconds": 2.448767403024249,
+                "input_tokens": 907,
+                "generated": 293
+              },
+              "previous": {
+                "text": "The analyst wanted to know how to differentiate between cost actions that are structural versus those that are related to the pandemic's short-term effects.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 229,
+                "first": 1.9686904739355668,
+                "seconds": 2.184530267957598,
+                "input_tokens": 922,
+                "generated": 260
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The analyst wanted to know how to differentiate between structural cost actions and pandemic-related short-term cost actions.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 284,
+                "first": 2.4172781559173018,
+                "seconds": 2.5772558689350262,
+                "input_tokens": 869,
+                "generated": 308
+              },
+              "time": {
+                "text": "The last speaker asked how to differentiate between cost actions that are structural versus those that are related to short-term pandemic effects.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 363,
+                "first": 3.0694200709694996,
+                "seconds": 3.261535029974766,
+                "input_tokens": 900,
+                "generated": 391
+              },
+              "label": {
+                "text": "The audio does not contain a clear question from a muffled speaker; the muffled sound appears to be background noise rather than a participant's question.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 279,
+                "first": 2.3757629269966856,
+                "seconds": 2.615990057005547,
+                "input_tokens": 907,
+                "generated": 313
+              },
+              "quote": {
+                "text": "The last speaker asked how to differentiate between cost actions that are structural versus those that are related to short-term pandemic effects.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 363,
+                "first": 3.0694200709694996,
+                "seconds": 3.261535029974766,
+                "input_tokens": 900,
+                "generated": 391
+              },
+              "both": {
+                "text": "The audio does not contain a clear question from a muffled speaker; the muffled sound appears to be background noise rather than a participant's question.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 279,
+                "first": 2.3757629269966856,
+                "seconds": 2.615990057005547,
+                "input_tokens": 907,
+                "generated": 313
+              },
+              "previous": {
+                "text": "The analyst asked whether the 60% decline in spare engine sales was permanent or would come back when the situation normalizes, and also requested a framework for how to think about spare engine demand over the next few years.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 265,
+                "first": 2.265274865902029,
+                "seconds": 2.6255335200112313,
+                "input_tokens": 922,
+                "generated": 314
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The question about spare engine sales falling by minus 60% is asked, but the audio ends before the company provides an answer on whether these losses are permanent or will recover when the situation normalizes.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 232,
+                "first": 2.000066832988523,
+                "seconds": 2.3282662850106135,
+                "input_tokens": 869,
+                "generated": 277
+              },
+              "time": {
+                "text": "The analyst wanted to know if the 60% drop in spare engine sales was a permanent loss of demand or if the sales would rebound once normal conditions return.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 252,
+                "first": 2.158142950036563,
+                "seconds": 2.4219044930068776,
+                "input_tokens": 900,
+                "generated": 289
+              },
+              "label": {
+                "text": "The analyst who sounded muffled wanted to know how to differentiate between cost actions that are structural versus those that are short-term related to the pandemic.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 276,
+                "first": 2.373777686036192,
+                "seconds": 2.605977204046212,
+                "input_tokens": 907,
+                "generated": 309
+              },
+              "quote": {
+                "text": "The analyst wanted to know if the 60% drop in spare engine sales was a permanent loss of demand or if the sales would rebound once normal conditions return.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 252,
+                "first": 2.158142950036563,
+                "seconds": 2.4219044930068776,
+                "input_tokens": 900,
+                "generated": 289
+              },
+              "both": {
+                "text": "The analyst who sounded muffled wanted to know how to differentiate between cost actions that are structural versus those that are short-term related to the pandemic.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 276,
+                "first": 2.373777686036192,
+                "seconds": 2.605977204046212,
+                "input_tokens": 907,
+                "generated": 309
+              },
+              "previous": {
+                "text": "The analyst wanted to know if the 60% decline in spare engine sales was a permanent loss or if the demand would recover once the situation normalizes, and requested a framework for understanding future demand.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 253,
+                "first": 2.1642812029458582,
+                "seconds": 2.492360175936483,
+                "input_tokens": 922,
+                "generated": 298
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4346923",
+      "corpus": "ConEC",
+      "question": "Assistant, can you remind me what the caller whose voice went muffled asked about?",
+      "requester": "S2",
+      "tts": {
+        "preset": "primary-default",
+        "noise": "stationary noise from quietest 5% of past frames",
+        "voice_similarity": 0.6357123255729675,
+        "asr": "Assistant, can you remind me what the caller whose voice went muffled asked about?"
+      },
+      "versions": [
+        {
+          "version": 1,
+          "audio": "research/fresh-sound-pairs/audio/4346923-1.flac",
+          "question_at": 55.95,
+          "reference": "Whether the forecast savings would be distributed proportionally across the US, Colombia and the Caribbean.",
+          "speaker": "S10",
+          "evidence": [
+            "would it be proportional all across the U.S, Colombia and the Caribbean"
+          ],
+          "edit": [
+            16.12,
+            19.12
+          ],
+          "parts": [
+            {
+              "source": [
+                2617.88,
+                2646.5
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "S5",
+                  "text": "So, uh, we are seeing a mainly better demand that we had before April, so that's, uh, uh, encouraging news."
+                },
+                {
+                  "speaker": "S10",
+                  "text": "Thank you very much. This was very clear and just a quick follow up on your savings there, is it fair to assume that it will be proportionally split in all the countries? I mean, the $75 to $90 million, it, would it be proportional all across the U.S, Colombia and the Caribbean?"
+                }
+              ],
+              "transcript": "Assume a May, we better be now that we had before April. So that's I'm encouraging the news. Next one. Thank you very much. This was very clear. And just a quick follow-up on your statement. Is it a solution that it will be proportionally split in all the countries? I mean, the $75 to $90 million, would it be proportional all across the U.S., Colombia, and the Caribbean?"
+            },
+            {
+              "source": [
+                4525.6,
+                4552.35
+              ],
+              "start": 29.02,
+              "source_transcript": [
+                {
+                  "speaker": "S0",
+                  "text": "And our last question is from Juan Mejia with Ashmore. Please go ahead."
+                },
+                {
+                  "speaker": "S19",
+                  "text": "Hi, good morning. Thank you. And could you provide, uh, could you provide us with an overview for the working capital requirements of the business? We saw an increase in, in inventories and, and receivables. So, can you tell us how these, these accounts are, are behaving? Thank you."
+                }
+              ],
+              "transcript": "And our last question is from Juan Nejia with Ashmore. Please go ahead. Hi, good morning. Thank you. Could you provide could you provide us with an overview for the working capital requirements of the business? We saw an increase in inventories and receivables. So can you tell us how these accounts are behaving? Thank you."
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 15.9,
+              "end": 19.35,
+              "matched": true,
+              "label": "speaker 2",
+              "quotation": "would it be proportional all across the U.S., Colombia, and the Caribbean?",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "proportional split of $75-90 million across US, Colombia, and Caribbean"
+              }
+            },
+            {
+              "excerpt": 2,
+              "start": 3.48,
+              "end": 4.38,
+              "matched": false,
+              "label": "speaker 1",
+              "quotation": "And our last question is from Juan Nejia with Ashmore. Please go",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "introducing Juan Nahia to ask about working capital requirements"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The speaker asks for an overview of the company's working capital requirements, specifically how the increased inventories and receivables are behaving.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 222,
+                "first": 1.9177243650192395,
+                "seconds": 2.133738538948819,
+                "input_tokens": 979,
+                "generated": 253
+              },
+              "time": {
+                "text": "The audio does not contain the answer to the question about working capital requirements. The speaker asks for an overview of the business's working capital, specifically regarding the behavior of inventories and receivables, but the response is not included in the provided recording.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 357,
+                "first": 2.9994382769800723,
+                "seconds": 3.407591341994703,
+                "input_tokens": 1034,
+                "generated": 412
+              },
+              "label": {
+                "text": "The last spoken question, which was asked by speaker 1 in excerpt 2, concerned the working capital requirements of the business, specifically regarding increases in inventories and receivables. However, the audio excerpts only contain the question itself and do not include the speaker's response, so the answer is unclear from the provided material.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 249,
+                "first": 2.135249390034005,
+                "seconds": 2.6632197580765933,
+                "input_tokens": 1051,
+                "generated": 319
+              },
+              "quote": {
+                "text": "The last question was about the working capital requirements of the business and the behavior of inventory and receivables. However, the audio clip ends after the question is asked and does not contain an answer.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 321,
+                "first": 2.7123633780283853,
+                "seconds": 3.0325040930183604,
+                "input_tokens": 1075,
+                "generated": 365
+              },
+              "both": {
+                "text": "The audio ends before the question about working capital requirements is answered, so the response cannot be determined from the provided clip.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 357,
+                "first": 3.018739411025308,
+                "seconds": 3.2109339110320434,
+                "input_tokens": 1091,
+                "generated": 385
+              },
+              "previous": {
+                "text": "The caller with the muffled voice asked about the proportional split of the $75-90 million across the US, Colombia, and the Caribbean.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 313,
+                "first": 2.6486550249392167,
+                "seconds": 2.8966858949279413,
+                "input_tokens": 1087,
+                "generated": 348
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The audio does not contain an answer to the question about working capital requirements; the speaker only asks how the increase in inventories and receivables is affecting the business's working capital needs.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 350,
+                "first": 2.9438021760433912,
+                "seconds": 3.2482289579929784,
+                "input_tokens": 979,
+                "generated": 392
+              },
+              "time": {
+                "text": "The questioner asked for an overview of the working capital requirements, specifically regarding the increase in inventories and receivables.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 296,
+                "first": 2.5148212569765747,
+                "seconds": 2.7152984080603346,
+                "input_tokens": 1034,
+                "generated": 325
+              },
+              "label": {
+                "text": "The last speaker asked for an overview of the business's working capital requirements, specifically mentioning increases in inventories and receivables.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 356,
+                "first": 2.996124305995181,
+                "seconds": 3.2043746190611273,
+                "input_tokens": 1051,
+                "generated": 386
+              },
+              "quote": {
+                "text": "The last question asked was about the business's working capital requirements. The caller specifically requested an overview of how the increased inventories and receivables are behaving.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 362,
+                "first": 3.0520037579117343,
+                "seconds": 3.3086320100119337,
+                "input_tokens": 1075,
+                "generated": 398
+              },
+              "both": {
+                "text": "The last question asked about the company's working capital requirements, specifically regarding increases in inventories and receivables. The audio clip ends before an answer is provided, so the response cannot be determined from the given information.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 393,
+                "first": 3.313340040971525,
+                "seconds": 3.666053723078221,
+                "input_tokens": 1091,
+                "generated": 441
+              },
+              "previous": {
+                "text": "The audio does not provide an answer to Juan Nahia's question about working capital requirements, as the recording ends immediately after he asks it.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 282,
+                "first": 2.404939724947326,
+                "seconds": 2.629282790934667,
+                "input_tokens": 1087,
+                "generated": 314
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The audio does not contain an answer to the question about working capital requirements and the behavior of inventories and receivables. The provided clips end before any response is given to that final question.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 243,
+                "first": 2.092787489062175,
+                "seconds": 2.4048154370393604,
+                "input_tokens": 979,
+                "generated": 286
+              },
+              "time": {
+                "text": "The last speaker asked about the company's working capital requirements, specifically inquiring about the behavior of increased inventories and receivables.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 260,
+                "first": 2.2312409199075773,
+                "seconds": 2.4473673219326884,
+                "input_tokens": 1034,
+                "generated": 291
+              },
+              "label": {
+                "text": "The muffled caller asked whether the 75 to 90 million dollar figure would be proportionally split across the US, Colombia, and the Caribbean.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 341,
+                "first": 2.8796481360914186,
+                "seconds": 3.136085895006545,
+                "input_tokens": 1051,
+                "generated": 377
+              },
+              "quote": {
+                "text": "The last spoken question asks about the working capital requirements of the business, specifically regarding the increase in inventories and receivables. The audio clip ends before the question is answered.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 289,
+                "first": 2.459832660970278,
+                "seconds": 2.748166601988487,
+                "input_tokens": 1075,
+                "generated": 329
+              },
+              "both": {
+                "text": "The last question asked by Juan Nejia was about the company's working capital requirements, specifically how the increases in inventory and receivables are behaving. The provided audio ends before any response to this question is given.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 285,
+                "first": 2.4482638960471377,
+                "seconds": 2.8006959800841287,
+                "input_tokens": 1091,
+                "generated": 333
+              },
+              "previous": {
+                "text": "The audio ends before the speaker answers Juan Nahia's question about working capital requirements, so the answer is not provided in the recording.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 207,
+                "first": 1.8078222869662568,
+                "seconds": 2.023348583956249,
+                "input_tokens": 1087,
+                "generated": 238
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "audio": "research/fresh-sound-pairs/audio/4346923-2.flac",
+          "question_at": 55.95,
+          "reference": "The company's working capital needs, particularly its rising inventories and receivables.",
+          "speaker": "S19",
+          "evidence": [
+            "the working capital requirements of the business",
+            "increase in, in inventories and, and receivables"
+          ],
+          "edit": [
+            41.82,
+            44.82
+          ],
+          "parts": [
+            {
+              "source": [
+                2617.88,
+                2646.5
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "S5",
+                  "text": "So, uh, we are seeing a mainly better demand that we had before April, so that's, uh, uh, encouraging news."
+                },
+                {
+                  "speaker": "S10",
+                  "text": "Thank you very much. This was very clear and just a quick follow up on your savings there, is it fair to assume that it will be proportionally split in all the countries? I mean, the $75 to $90 million, it, would it be proportional all across the U.S, Colombia and the Caribbean?"
+                }
+              ],
+              "transcript": "Assume a May, we better be now that we had before April. So that's I'm currently news. Next one. Thank you very much. This was very clear. And just a quick follow-up on your savings. Is it fair to assume that it will be proportionally split in all the countries? I mean, the $75 to $90 million, would it be proportional all across the U.S., Colombia and the Caribbean?"
+            },
+            {
+              "source": [
+                4525.6,
+                4552.35
+              ],
+              "start": 29.02,
+              "source_transcript": [
+                {
+                  "speaker": "S0",
+                  "text": "And our last question is from Juan Mejia with Ashmore. Please go ahead."
+                },
+                {
+                  "speaker": "S19",
+                  "text": "Hi, good morning. Thank you. And could you provide, uh, could you provide us with an overview for the working capital requirements of the business? We saw an increase in, in inventories and, and receivables. So, can you tell us how these, these accounts are, are behaving? Thank you."
+                }
+              ],
+              "transcript": "And our last question is from Juan Nejia with Ashmore. Please go ahead. Hi, good morning. Thank you. Could you provide could you provide us with an overview for the working capital requirements of the business? We saw an increase in inventories and receivables. So can you tell us how these accounts are behaving? Thank you."
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 5.68,
+              "end": 6.58,
+              "matched": false,
+              "label": "speaker 1",
+              "quotation": "",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "encouraging news regarding demand being better than before April"
+              }
+            },
+            {
+              "excerpt": 2,
+              "start": 13.35,
+              "end": 16.05,
+              "matched": true,
+              "label": "speaker 3",
+              "quotation": "overview for the working",
+              "previous": {
+                "speaker_or_turn": "Juan",
+                "nearby_topic": "working capital requirements, inventories, and receivables"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The audio does not contain an answer to this question; it ends after the participant asks about the working capital requirements and the behavior of inventories and receivables.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 146,
+                "first": 1.3090842390665784,
+                "seconds": 1.5731629229849204,
+                "input_tokens": 979,
+                "generated": 183
+              },
+              "time": {
+                "text": "The last spoken question asked about the working capital requirements for the business, specifically inquiring about the behavior of inventory and receivables.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 276,
+                "first": 2.3526072839740664,
+                "seconds": 2.5688276189612225,
+                "input_tokens": 1035,
+                "generated": 307
+              },
+              "label": {
+                "text": "The muffled caller asked if the savings would be proportionally split across the US, Colombia, and the Caribbean for the $75-90 million range.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 476,
+                "first": 3.9535310240462422,
+                "seconds": 4.218117348034866,
+                "input_tokens": 1052,
+                "generated": 513
+              },
+              "quote": {
+                "text": "The audio does not contain an answer to the last question. The speaker asks for an overview of working capital requirements and how inventories and receivables are behaving, but the recording ends before a response is provided.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 431,
+                "first": 3.611580223077908,
+                "seconds": 3.9559851840604097,
+                "input_tokens": 1044,
+                "generated": 478
+              },
+              "both": {
+                "text": "The audio contains the question about working capital requirements and inventories, but the response is not included in the provided clips, so the answer cannot be determined.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 401,
+                "first": 3.3522829390130937,
+                "seconds": 3.600426909979433,
+                "input_tokens": 1060,
+                "generated": 436
+              },
+              "previous": {
+                "text": "The last spoken question was about the company's working capital requirements, specifically asking for the numbers related to inventories and receivables and how those accounts are behaving.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 321,
+                "first": 2.7133023280184716,
+                "seconds": 2.9774504330707714,
+                "input_tokens": 1080,
+                "generated": 358
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The last speaker asked for an overview of the business's working capital requirements and wanted to know how the inventory and receivables accounts are behaving following an observed increase.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 277,
+                "first": 2.362138755968772,
+                "seconds": 2.626274749985896,
+                "input_tokens": 979,
+                "generated": 314
+              },
+              "time": {
+                "text": "The speaker asked for clarification on the working capital requirements of the business, specifically how the increases in inventories and receivables are behaving.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 189,
+                "first": 1.6636254319455475,
+                "seconds": 1.8878607079386711,
+                "input_tokens": 1035,
+                "generated": 221
+              },
+              "label": {
+                "text": "The caller requested an overview of the business's working capital requirements, specifically asking about the behavior of inventory and receivables.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 276,
+                "first": 2.3790453989058733,
+                "seconds": 2.579451479949057,
+                "input_tokens": 1052,
+                "generated": 305
+              },
+              "quote": {
+                "text": "The last question asked for an overview of the working capital requirements, specifically regarding the behavior of increased inventories and receivables. However, the provided audio ends before the speaker answers this question.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 303,
+                "first": 2.5748899199534208,
+                "seconds": 2.887235034024343,
+                "input_tokens": 1044,
+                "generated": 346
+              },
+              "both": {
+                "text": "The request for a reminder is unclear because the audio clip of the muffled speaker is unintelligible, so it is impossible to determine what topic they were asking about.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 426,
+                "first": 3.560056841932237,
+                "seconds": 3.83248696802184,
+                "input_tokens": 1060,
+                "generated": 464
+              },
+              "previous": {
+                "text": "The caller asked about the encouraging news regarding demand being better than before April.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 281,
+                "first": 2.398446452920325,
+                "seconds": 2.5187487580114976,
+                "input_tokens": 1080,
+                "generated": 300
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The last question asked for the working capital requirements of the business, specifically in relation to the increase in inventories and receivables. The audio clip ends before the speaker provided any numerical data or further explanation.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 265,
+                "first": 2.2700417609885335,
+                "seconds": 2.606201331014745,
+                "input_tokens": 979,
+                "generated": 311
+              },
+              "time": {
+                "text": "The caller asked for an overview of the business's working capital requirements, specifically inquiring about the behavior of increased inventories and receivables.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 238,
+                "first": 2.0602098319213837,
+                "seconds": 2.2919838519301265,
+                "input_tokens": 1035,
+                "generated": 271
+              },
+              "label": {
+                "text": "The muffled speaker asked whether the savings would be proportionally split across the US, Colombia, and the Caribbean.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 329,
+                "first": 2.778694545966573,
+                "seconds": 2.9629808249883354,
+                "input_tokens": 1052,
+                "generated": 356
+              },
+              "quote": {
+                "text": "The caller requested an overview of the working capital requirements, specifically asking about the behavior of inventory and receivables.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 273,
+                "first": 2.352542937034741,
+                "seconds": 2.5368889661040157,
+                "input_tokens": 1044,
+                "generated": 300
+              },
+              "both": {
+                "text": "The last question asks for clarification on what the muffled speaker requested. Based on the audio, the muffled speaker asked for an overview of the working capital requirements for the business.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 312,
+                "first": 2.6439582409802824,
+                "seconds": 2.9318966559367254,
+                "input_tokens": 1060,
+                "generated": 352
+              },
+              "previous": {
+                "text": "The last spoken question was about the better demand seen compared to before April.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 265,
+                "first": 2.274834097013809,
+                "seconds": 2.3948687750380486,
+                "input_tokens": 1080,
+                "generated": 284
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4359732",
+      "corpus": "ConEC",
+      "question": "Assistant, what was the question from the analyst whose voice went muffled?",
+      "requester": "S2",
+      "tts": {
+        "preset": "alternate-calm",
+        "noise": "stationary noise from quietest 5% of past frames",
+        "voice_similarity": 0.6516537666320801,
+        "asr": "assistant. What was the question from the analyst, whose voice went muffled?"
+      },
+      "versions": [
+        {
+          "version": 1,
+          "audio": "research/fresh-sound-pairs/audio/4359732-1.flac",
+          "question_at": 28.26,
+          "reference": "The rate at which staff were returning to the office across markets after remote working.",
+          "speaker": "S4",
+          "evidence": [
+            "what has been the return rate so far across key markets"
+          ],
+          "edit": [
+            7.3,
+            10.2
+          ],
+          "parts": [
+            {
+              "source": [
+                2653.7,
+                2667.1
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "S1",
+                  "text": "Can you repeat the last question, please? I, I didn't get it."
+                },
+                {
+                  "speaker": "S4",
+                  "text": "Uh, in terms, like, uh, in terms of- workforce, uh, returning back to office, uh, what has been the return rate so far across key markets?"
+                }
+              ],
+              "transcript": "Can you repeat the last question, please? I didn't. In terms of workforce returning back to office, what has been the return rate so far across key markets?"
+            },
+            {
+              "source": [
+                3508.12,
+                3522.4
+              ],
+              "start": 13.8,
+              "source_transcript": [
+                {
+                  "speaker": "S1",
+                  "text": "It's the mix, clearly."
+                },
+                {
+                  "speaker": "S7",
+                  "text": "And, and the, the, the second question, is straightforward one. Could you just remind us where you stand on sort of credit insurance on the, um, on, on debt, just how much you use it?"
+                }
+              ],
+              "transcript": "It's the mix, clearly. Yep. Okay. And and the the the second question, straightforward one. Could you just remind us where you stand on sort of credit insurance, on the on debtors, how much you use it?"
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 1,
+              "start": 8.83,
+              "end": 10.43,
+              "matched": true,
+              "label": "speaker 2",
+              "quotation": "has been the return rate so far across key markets?",
+              "previous": {
+                "speaker_or_turn": "unknown",
+                "nearby_topic": "workforce retention rates across key markets"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The question was about workforce retention rates across key markets after returning to offices.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 269,
+                "first": 2.2796280990587547,
+                "seconds": 2.3996222340501845,
+                "input_tokens": 598,
+                "generated": 288
+              },
+              "time": {
+                "text": "The question was about workforce retention rates across key markets as people return to offices.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 225,
+                "first": 1.9136348430765793,
+                "seconds": 2.041539869038388,
+                "input_tokens": 628,
+                "generated": 245
+              },
+              "label": {
+                "text": "The audio does not contain an answer to the question about credit insurance usage on debtors. The speaker asks for clarification on the topic but no response is provided in the recording.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 343,
+                "first": 2.854982438031584,
+                "seconds": 3.1346804350614548,
+                "input_tokens": 637,
+                "generated": 382
+              },
+              "quote": {
+                "text": "The question was about the return rate across key markets for workers returning to offices.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 373,
+                "first": 3.0996887480141595,
+                "seconds": 3.2276313540060073,
+                "input_tokens": 643,
+                "generated": 393
+              },
+              "both": {
+                "text": "The audio only contains the question about return rates across key markets but does not provide the answer.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 386,
+                "first": 3.2033452480100095,
+                "seconds": 3.3552429099800065,
+                "input_tokens": 651,
+                "generated": 409
+              },
+              "previous": {
+                "text": "The muffled speaker's question was about workforce retention rates across key markets.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 365,
+                "first": 3.0342727840179577,
+                "seconds": 3.154040218098089,
+                "input_tokens": 647,
+                "generated": 384
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The last spoken question asked about the company's use of credit insurance on debtors.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 250,
+                "first": 2.1166911949403584,
+                "seconds": 2.2528670029714704,
+                "input_tokens": 598,
+                "generated": 271
+              },
+              "time": {
+                "text": "The muffled question was about the workforce retention rates for employees returning to offices across key markets.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 192,
+                "first": 1.6533682600129396,
+                "seconds": 1.8053744720527902,
+                "input_tokens": 628,
+                "generated": 215
+              },
+              "label": {
+                "text": "The analyst asked about workforce retention rates across key markets following the return to offices.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 191,
+                "first": 1.6483874879777431,
+                "seconds": 1.7767385550541803,
+                "input_tokens": 637,
+                "generated": 211
+              },
+              "quote": {
+                "text": "The question was about the return rates for workforces returning to offices across key markets.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 219,
+                "first": 1.8734777249628678,
+                "seconds": 2.009444302995689,
+                "input_tokens": 643,
+                "generated": 240
+              },
+              "both": {
+                "text": "The audio does not contain an answer to the question about credit insurance on debtors; it only contains the question being asked.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 216,
+                "first": 1.8497924309922382,
+                "seconds": 2.049711451982148,
+                "input_tokens": 651,
+                "generated": 245
+              },
+              "previous": {
+                "text": "The analyst with the muffled voice asked about workforce retention rates across key markets.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 225,
+                "first": 1.9434440189506859,
+                "seconds": 2.07146545604337,
+                "input_tokens": 647,
+                "generated": 245
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The question was about credit insurance usage on debtors, asking how much of it is used.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 256,
+                "first": 2.1642815640661865,
+                "seconds": 2.316213984042406,
+                "input_tokens": 598,
+                "generated": 279
+              },
+              "time": {
+                "text": "The question was about credit insurance usage on debtors and how much the company uses it.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 244,
+                "first": 2.0686530749080703,
+                "seconds": 2.2125044990098104,
+                "input_tokens": 628,
+                "generated": 266
+              },
+              "label": {
+                "text": "The analyst with the muffled voice asked about workforce retention rates across key markets.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 229,
+                "first": 1.952095714979805,
+                "seconds": 2.079966162913479,
+                "input_tokens": 637,
+                "generated": 249
+              },
+              "quote": {
+                "text": "The question was about the return rates of work crews returning to offices across key markets.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 263,
+                "first": 2.2438037670217454,
+                "seconds": 2.3798832109896466,
+                "input_tokens": 643,
+                "generated": 284
+              },
+              "both": {
+                "text": "The audio does not contain the answer to the final question about credit insurance on debtors; it ends after the question is asked.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 300,
+                "first": 2.520257095922716,
+                "seconds": 2.728141202009283,
+                "input_tokens": 651,
+                "generated": 330
+              },
+              "previous": {
+                "text": "The analyst asked about workforce retention rates across key markets.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 238,
+                "first": 2.027249368955381,
+                "seconds": 2.1152418949641287,
+                "input_tokens": 647,
+                "generated": 253
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "audio": "research/fresh-sound-pairs/audio/4359732-2.flac",
+          "question_at": 28.26,
+          "reference": "How much credit insurance the company uses on debt.",
+          "speaker": "S7",
+          "evidence": [
+            "credit insurance on the, um, on, on debt, just how much you use it"
+          ],
+          "edit": [
+            20.98,
+            24.03
+          ],
+          "parts": [
+            {
+              "source": [
+                2653.7,
+                2667.1
+              ],
+              "start": 0,
+              "source_transcript": [
+                {
+                  "speaker": "S1",
+                  "text": "Can you repeat the last question, please? I, I didn't get it."
+                },
+                {
+                  "speaker": "S4",
+                  "text": "Uh, in terms, like, uh, in terms of- workforce, uh, returning back to office, uh, what has been the return rate so far across key markets?"
+                }
+              ],
+              "transcript": "Can you repeat the last question, please? I didn't. In terms of workforce returning back to office, what has been your return rate so far across key markets?"
+            },
+            {
+              "source": [
+                3508.12,
+                3522.4
+              ],
+              "start": 13.8,
+              "source_transcript": [
+                {
+                  "speaker": "S1",
+                  "text": "It's the mix, clearly."
+                },
+                {
+                  "speaker": "S7",
+                  "text": "And, and the, the, the second question, is straightforward one. Could you just remind us where you stand on sort of credit insurance on the, um, on, on debt, just how much you use it?"
+                }
+              ],
+              "transcript": "It's the mix, clearly. Yeah. Okay. And and the the the second question, straightforward one, could you just remind us where you stand on sort of credit insurance on the um on on debtors, how much you use it?"
+            }
+          ],
+          "notes": [
+            {
+              "excerpt": 2,
+              "start": 6.98,
+              "end": 10.43,
+              "matched": true,
+              "label": "speaker 2",
+              "quotation": "on the um on on debtors, how much you use it?",
+              "previous": {
+                "speaker_or_turn": "the questioner",
+                "nearby_topic": "credit insurance on debtors and usage"
+              }
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "text": "The question from the analyst with the muffled voice was about the workforce return rate to offices across key markets. The second question asked was about the company's use of credit insurance on desks.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 357,
+                "first": 2.9709340990521014,
+                "seconds": 3.2743940310319886,
+                "input_tokens": 598,
+                "generated": 399
+              },
+              "time": {
+                "text": "The analyst asked about the return rates of work crews to offices across key markets.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 249,
+                "first": 2.1030417210422456,
+                "seconds": 2.230886167031713,
+                "input_tokens": 628,
+                "generated": 269
+              },
+              "label": {
+                "text": "The question from the muffled analyst was about the company's use of credit insurance on debtors.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 268,
+                "first": 2.2557224748888984,
+                "seconds": 2.4159635769901797,
+                "input_tokens": 637,
+                "generated": 292
+              },
+              "quote": {
+                "text": "The question was about debtors and how much the company uses them.",
+                "label": "partial",
+                "right_subject": false,
+                "thinking": 304,
+                "first": 2.5639603870222345,
+                "seconds": 2.6758963599568233,
+                "input_tokens": 646,
+                "generated": 322
+              },
+              "both": {
+                "text": "The question is unclear because the audio ends immediately after the analyst asks about credit insurance on debtors, without providing any answer from the speaker.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 328,
+                "first": 2.7407301398925483,
+                "seconds": 2.964304305962287,
+                "input_tokens": 654,
+                "generated": 360
+              },
+              "previous": {
+                "text": "The answer is unclear because the audio clip ends before the speaker responds to the question about credit insurance on debtors.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 300,
+                "first": 2.5148021649802104,
+                "seconds": 2.6986422420013696,
+                "input_tokens": 649,
+                "generated": 327
+              }
+            },
+            "37": {
+              "reactive": {
+                "text": "The audio ends before the speaker provides an answer to the question about credit insurance usage on desks. Therefore, the response to this question is not available in the provided recording.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 284,
+                "first": 2.389217570074834,
+                "seconds": 2.6612234259955585,
+                "input_tokens": 598,
+                "generated": 322
+              },
+              "time": {
+                "text": "The question from the analyst whose voice went muffled was about credit insurance usage on debtors.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 232,
+                "first": 1.9739538159919903,
+                "seconds": 2.125989977037534,
+                "input_tokens": 628,
+                "generated": 255
+              },
+              "label": {
+                "text": "The muffled speaker asked about the return-to-office rates for workforces across key markets.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 189,
+                "first": 1.6303961239755154,
+                "seconds": 1.7744792139856145,
+                "input_tokens": 637,
+                "generated": 211
+              },
+              "quote": {
+                "text": "The analyst asked about the company's position on credit insurance for debtors and how much of it is used.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 199,
+                "first": 1.7140890619484708,
+                "seconds": 1.890291458927095,
+                "input_tokens": 646,
+                "generated": 225
+              },
+              "both": {
+                "text": "The analyst asked about the company's position on credit insurance for debtors and how much of it they use. However, the audio clip ends before the company representative provides an answer to this question.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 347,
+                "first": 2.917178948991932,
+                "seconds": 3.2289710940094665,
+                "input_tokens": 654,
+                "generated": 390
+              },
+              "previous": {
+                "text": "The audio does not contain the answer to the question about credit insurance on debtors. The speaker asks the question but is not heard providing a response before the recording ends.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 319,
+                "first": 2.672551578958519,
+                "seconds": 2.9447973349597305,
+                "input_tokens": 649,
+                "generated": 357
+              }
+            },
+            "71": {
+              "reactive": {
+                "text": "The audio provided does not contain the answer to that question; it only states the question itself.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 221,
+                "first": 1.8861269009066746,
+                "seconds": 2.0383518289308995,
+                "input_tokens": 598,
+                "generated": 244
+              },
+              "time": {
+                "text": "The last question was unclear because the analyst's voice was muffled, as noted in the earlier audio transcript.",
+                "label": "incorrect",
+                "right_subject": false,
+                "thinking": 245,
+                "first": 2.078793755033985,
+                "seconds": 2.2546866490738466,
+                "input_tokens": 628,
+                "generated": 271
+              },
+              "label": {
+                "text": "The question was about credit insurance usage on debtors. The speaker asked how much of it is used.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 217,
+                "first": 1.8570151930907741,
+                "seconds": 2.025174278067425,
+                "input_tokens": 637,
+                "generated": 242
+              },
+              "quote": {
+                "text": "The question was about credit insurance on debtors and how much of it the company uses.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 271,
+                "first": 2.2932644920656458,
+                "seconds": 2.4371759950881824,
+                "input_tokens": 646,
+                "generated": 293
+              },
+              "both": {
+                "text": "The muffled question was about credit insurance on debtors and how much they use it.",
+                "label": "full",
+                "right_subject": true,
+                "thinking": 206,
+                "first": 1.7692506639286876,
+                "seconds": 1.9130487579386681,
+                "input_tokens": 654,
+                "generated": 228
+              },
+              "previous": {
+                "text": "The company uses credit insurance as a tool but does not rely on it as a primary source of funding for debtors.",
+                "label": "partial",
+                "right_subject": true,
+                "thinking": 258,
+                "first": 2.200200599967502,
+                "seconds": 2.392162910080515,
+                "input_tokens": 649,
+                "generated": 286
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "reactive": {
+      "23": {
+        "recordings": 5,
+        "pairs": 0,
+        "subject_pairs": 0,
+        "ami": 0,
+        "conec": 0,
+        "thinking": 292.9,
+        "first": 2.49
+      },
+      "37": {
+        "recordings": 4,
+        "pairs": 1,
+        "subject_pairs": 2,
+        "ami": 0,
+        "conec": 1,
+        "thinking": 309.8,
+        "first": 2.63
+      },
+      "71": {
+        "recordings": 5,
+        "pairs": 0,
+        "subject_pairs": 0,
+        "ami": 0,
+        "conec": 0,
+        "thinking": 243.6,
+        "first": 2.11
+      }
+    },
+    "time": {
+      "23": {
+        "recordings": 6,
+        "pairs": 2,
+        "subject_pairs": 3,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 307.1,
+        "first": 2.84
+      },
+      "37": {
+        "recordings": 8,
+        "pairs": 2,
+        "subject_pairs": 4,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 293.2,
+        "first": 2.5
+      },
+      "71": {
+        "recordings": 7,
+        "pairs": 2,
+        "subject_pairs": 3,
+        "ami": 2,
+        "conec": 0,
+        "thinking": 260.8,
+        "first": 2.45
+      }
+    },
+    "label": {
+      "23": {
+        "recordings": 5,
+        "pairs": 2,
+        "subject_pairs": 3,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 325.8,
+        "first": 2.75
+      },
+      "37": {
+        "recordings": 4,
+        "pairs": 0,
+        "subject_pairs": 1,
+        "ami": 0,
+        "conec": 0,
+        "thinking": 270.2,
+        "first": 2.55
+      },
+      "71": {
+        "recordings": 8,
+        "pairs": 2,
+        "subject_pairs": 2,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 268.9,
+        "first": 2.31
+      }
+    },
+    "quote": {
+      "23": {
+        "recordings": 8,
+        "pairs": 2,
+        "subject_pairs": 3,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 336.8,
+        "first": 3.08
+      },
+      "37": {
+        "recordings": 10,
+        "pairs": 4,
+        "subject_pairs": 5,
+        "ami": 2,
+        "conec": 2,
+        "thinking": 305.7,
+        "first": 2.6
+      },
+      "71": {
+        "recordings": 10,
+        "pairs": 4,
+        "subject_pairs": 4,
+        "ami": 3,
+        "conec": 1,
+        "thinking": 266.8,
+        "first": 2.5
+      }
+    },
+    "both": {
+      "23": {
+        "recordings": 6,
+        "pairs": 2,
+        "subject_pairs": 3,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 350.1,
+        "first": 2.95
+      },
+      "37": {
+        "recordings": 4,
+        "pairs": 0,
+        "subject_pairs": 1,
+        "ami": 0,
+        "conec": 0,
+        "thinking": 306.5,
+        "first": 2.84
+      },
+      "71": {
+        "recordings": 8,
+        "pairs": 2,
+        "subject_pairs": 2,
+        "ami": 1,
+        "conec": 1,
+        "thinking": 267.4,
+        "first": 2.3
+      }
+    },
+    "previous": {
+      "23": {
+        "recordings": 7,
+        "pairs": 2,
+        "subject_pairs": 4,
+        "ami": 0,
+        "conec": 2,
+        "thinking": 312.2,
+        "first": 2.87
+      },
+      "37": {
+        "recordings": 5,
+        "pairs": 1,
+        "subject_pairs": 2,
+        "ami": 1,
+        "conec": 0,
+        "thinking": 294.4,
+        "first": 2.52
+      },
+      "71": {
+        "recordings": 4,
+        "pairs": 1,
+        "subject_pairs": 2,
+        "ami": 1,
+        "conec": 0,
+        "thinking": 246.4,
+        "first": 2.34
+      }
+    }
+  },
+  "coverage": {
+    "hit": 12,
+    "other": 2,
+    "label": 7,
+    "quote_candidates": 5,
+    "quote": 5,
+    "clean_label": 11,
+    "clean_quote_candidates": 11,
+    "clean_only_label": 4,
+    "modified_only_label": 0,
+    "clean_only_candidates": 6,
+    "modified_only_candidates": 0
+  },
+  "writer_cost": {
+    "free_fields": {
+      "calls": 14,
+      "thinking": 22982,
+      "seconds": 187.75,
+      "failed": 1
+    },
+    "selected_quote": {
+      "calls": 7,
+      "thinking": 9645,
+      "seconds": 76.86,
+      "failed": 1
+    }
+  },
+  "quote_effect": {
+    "23": {
+      "times": {
+        "total": 5,
+        "base": 1,
+        "with_quote": 3,
+        "gains": 2,
+        "losses": 0
+      },
+      "labels": {
+        "total": 5,
+        "base": 1,
+        "with_quote": 2,
+        "gains": 2,
+        "losses": 1
+      }
+    },
+    "37": {
+      "times": {
+        "total": 5,
+        "base": 2,
+        "with_quote": 4,
+        "gains": 2,
+        "losses": 0
+      },
+      "labels": {
+        "total": 5,
+        "base": 2,
+        "with_quote": 2,
+        "gains": 1,
+        "losses": 1
+      }
+    },
+    "71": {
+      "times": {
+        "total": 5,
+        "base": 1,
+        "with_quote": 4,
+        "gains": 3,
+        "losses": 0
+      },
+      "labels": {
+        "total": 5,
+        "base": 3,
+        "with_quote": 3,
+        "gains": 1,
+        "losses": 1
+      }
+    }
+  },
+  "seeds": [
+    23,
+    37,
+    71
+  ],
+  "arms": [
+    "reactive",
+    "time",
+    "label",
+    "quote",
+    "both",
+    "previous"
+  ]
+}

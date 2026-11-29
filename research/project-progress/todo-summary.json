@@ -1,6 +1,20 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-11-28",
   "now": [
+    {
+      "id": "fresh-speaker-quotes",
+      "text": "Compare local speaker labels and short ASR quotes on six new conversations.",
+      "status": "complete",
+      "url": "experiments/fresh-sound-pairs.html#scores",
+      "label": "Scores and recordings"
+    },
+    {
+      "id": "fresh-speaker-continuity",
+      "text": "Test whether the same voice before and after muffling can recover a missing speaker label.",
+      "status": "pending",
+      "url": "experiments/fresh-sound-pairs.html#coverage",
+      "label": "Where labels were lost"
+    },
     {
       "id": "cue-note-pilot",
       "text": "Compare sound times, saved topics and answers on AMI meetings and ConEC calls.",

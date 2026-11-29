@@ -22,7 +22,7 @@ REVIEW_KEYS = {
     'full-duplex-bench-v2.html': 'fdb2', 'full-duplex-bench.html': 'fdb',
 }
 EXPERIMENT_KEYS = {
-    'index.html': 'overview', 'duplexomni.html': 'duplex', 'reviewed-benchmark.html': 'reviewed',
+    'index.html': 'overview', 'duplexomni.html': 'duplex', 'reviewed-benchmark.html': 'reviewed', 'fresh-sound-pairs.html': 'reviewed',
     'answering-results.html': 'answering', 'structured-notes.html': 'notes', 'full-answering-results.html': 'full-answering',
     'note-functions.html': 'note-functions', 'cue-notes.html': 'cue-notes', 'question-dataset.html': 'dataset', 'recording-review.html': 'dataset',
     'single-request.html': 'basic', 's1-investigation.html': 'basic',
