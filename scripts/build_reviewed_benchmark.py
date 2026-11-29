@@ -151,22 +151,73 @@ def sound_placement_review(cases, numbers):
           '<h3>Recordings, supplied notes and model answers</h3><p>Open a question to hear both versions. The edit and transcript use the player clock. Times in a saved note start at the beginning of the named excerpt. A note can contain a speaker’s name, a greeting or a topic heard later in that same audio segment.</p>']
     for case in cases:
         body.extend(['<details class="sample" id="sound-'+e(case['id'])+'"><summary>'+e(case['corpus']+' · '+case['meeting']+' · '+case['title'])+'</summary>',
-                     '<p><b>Spoken request.</b> '+e(case['question'])+'</p><p>'+e(case['review'])+'</p>'])
+                     '<p id="audio-'+e(case['id'])+'"><b>Spoken request.</b> '+e(case['question'])+'</p><p>'+e(case['review'])+'</p>'])
         body.extend(placement_recording(case,v) for v in case['versions'])
         body.append('</details>')
     body.extend(['<h3>Two scoring corrections</h3><p>On ConEC 4330115, the timing-only answer said the question was unclear when Paul asked about Amazon sellers. Removing its full credit moves timing alone from two successful pairs to one. On ConEC 4346818, the ASR-quote answer correctly identified Andy’s question about April orders and power-tool customers. Restoring its credit changes that recording’s score. The other placement still fails, leaving the quote condition at three successful pairs. The main tables include both corrections.</p>',
-                 '<p>The topic and speaker description were supplied together. A matched replay that keeps the detected times fixed and gives the thinker a speaker description alone or a topic alone would test which field carries the gain.</p></section>'])
+                 '<p>The benchmark topic condition supplied both a speaker description and a nearby topic.</p></section>'])
+    return ''.join(body)
+
+
+FIELD_NAMES = {'reactive':'Audio alone','time':'Sound times','turn':'Times + speaker or turn','subject':'Times + topic','both':'Times + both fields'}
+
+def sound_fields(d,numbers):
+    stats=d['summary']
+    n=next(numbers)
+    body=['<section id="sound-note-fields"><h2>What did the speaker and topic fields contribute?</h2>',
+          '<p>Six questions refer to a speaker whose voice briefly sounds muffled. Each question has two edited recordings. To answer both correctly, Qwen3-Omni-30B-A3B-Thinking must change its answer when the muffling moves to the other speaker. Four questions come from the development set and two were held out.</p>',
+          '<p>We replayed the same audio excerpts and spoken request. In each note condition the thinker saw the same automatically detected sound, excerpt number and times. We kept either the original speaker-or-turn field, the original topic field, both fields or neither. The note writer heard the audio segment before the question. We kept its errors, including an empty description for one workshop recording.</p>',
+          '<p>'+e(d['findings']['accuracy'])+' '+e(d['findings']['held_out'])+'</p>',
+          f'<p>Table {n} counts individual recordings and questions answered correctly in both placements. Codex reviewed answers against the marked speaker’s actual remarks using the same subject-level criterion as the benchmark. The two repeats use different decoding seeds on the same six questions.</p>']
+    rows=[]
+    for arm in d['arms']:
+        row=[FIELD_NAMES[arm]]
+        for seed in d['seeds']:
+            a=stats[str(seed)][arm]
+            row.extend([str(a['individual'])+'/12',str(a['pairs'])+'/6'])
+        rows.append(row)
+    body.append(table(n,'Accuracy across three runs on the same audio. A pair earns credit only when both recordings receive a supported answer.',
+        ['Input to thinker','Original · recordings','Original · pairs','Repeat 1 · recordings','Repeat 1 · pairs','Repeat 2 · recordings','Repeat 2 · pairs'],rows))
+    n=next(numbers)
+    body.extend([f'<p>Table {n} gives the mean number of thinking tokens generated after the spoken request, across the same 12 recordings per run. '+e(d['findings']['tokens'])+' Seconds include audio processing and decoding through the first answer text on one A100 per run, with the model loaded and the request caches cleared. The field comparison reuses the original writer output. Removing a field at answer time saves none of the earlier work of generating that note.</p>',
+        table(n,'Mean thinking tokens and time to first answer text after the request. The original run and repeats use decoding seeds 23, 37 and 71.',
+              ['Input to thinker','Original · tokens','Repeat 1 · tokens','Repeat 2 · tokens','Original · seconds','Repeat 1 · seconds','Repeat 2 · seconds'],[[FIELD_NAMES[arm],*[f"{stats[str(s)][arm]['thinking']:.1f}" for s in d['seeds']],*[f"{stats[str(s)][arm]['first_text_seconds']:.2f}" for s in d['seeds']]] for arm in d['arms']]),
+        '<h3>What the fields actually said</h3><ul>'+''.join('<li>'+e(x)+'</li>' for x in d['findings']['examples'])+'</ul>',
+        '<p>Open a question for its original notes, reference answers and model outputs. Each recording includes the two repeats. <a href="../research/reviewed-benchmark/note-fields.json">Download all scores, outputs and token counts</a>.</p>'])
+    for c in d['cases']:
+        body.append('<details class="sample"><summary>'+e(c['corpus']+' · '+c['title'])+'</summary><p>'+e(c['question'])+'</p>')
+        body.append('<p><a href="#audio-'+e(c['id'])+'">Hear both recordings and read the speaker transcript</a></p>')
+        for v in c['versions']:
+            body.append('<section><h4>Muffling in excerpt '+str(v['version'])+'</h4><p><b>Reference answer.</b> '+e(v['reference'])+'</p><ul>')
+            for note in v['notes']:
+                who=note.get('speaker_or_turn','Field absent')
+                topic=note.get('nearby_topic','Field absent')
+                body.append('<li>'+e(f"{note['chunk']}, {note['start']:.2f}–{note['end']:.2f} s.")+' <b>Speaker or turn.</b> '+e(who)+' <b>Topic.</b> '+e(topic)+'</li>')
+            body.append('</ul>')
+            for seed,title in zip(d['seeds'],['Original run','Repeat 1','Repeat 2']):
+                body.append('<details><summary>'+title+' · answers for all five inputs</summary><dl>')
+                for arm in d['arms']:
+                    r=v['answers'][str(seed)][arm]
+                    body.append('<dt><b>'+e(FIELD_NAMES[arm])+'</b> · '+e(LABEL[r['label']])+' · '+str(r['thinking'])+' thinking tokens</dt><dd>'+e(r['answer'])+('<p><small>Score review. '+e(r['review'])+'</small></p>' if r.get('review') else '')+'</dd>')
+                body.append('</dl></details>')
+            body.append('</section>')
+        body.append('</details>')
+    body.append('<p><b>Next test.</b> '+e(d['findings']['next'])+'</p></section>')
     return ''.join(body)
 
 
 def main():
     d=json.loads(DATA.read_text());complete=d['stage']=='complete';nums=itertools.count(1)
+    fields_path=DATA.with_name('note-fields.json')
+    fields=json.loads(fields_path.read_text()) if fields_path.exists() else None
     body='<ul><li>The six conditions use the same 155 recordings of 147 questions. <a href="#full-set">Full set</a></li><li>The balanced comparison gives AMI and ConEC 44 questions each and reuses the same model answers. <a href="#balanced-set">Balanced set</a></li>'
     if d.get('sound_pairs'):
         body+='<li>Topic notes got both sound placements right on four questions. An ASR quote also succeeded on three of those four. <a href="#sound-placement-review">Review the notes and recordings</a></li>'
     elif complete:body+='<li>Paired results show how saved notes changed accuracy and post-request thinking. <a href="#balanced-set">Paired comparisons</a></li>'
     else:body+='<li>Inference is underway. The examples include source-checked model responses. Aggregate scores will follow the scoring check. <a href="#balanced-examples">Hear a sound move between speakers</a></li>'
-    body+='</ul><nav class="review-tabs secondary-tabs" aria-label="Benchmark views"><a href="#full-set">Full set · 147</a><a href="#balanced-set">Balanced set · 88</a>'+('<a href="#sound-placement-review">Sound-placement review</a>' if d.get('sound_pairs') else '')+'<a href="#methods">Systems and scoring</a></nav>'
+    if fields:
+        body+='<li>'+e(fields['findings']['lead'])+' <a href="#sound-note-fields">Compare the two note fields</a></li>'
+    body+='</ul><nav class="review-tabs secondary-tabs" aria-label="Benchmark views"><a href="#full-set">Full set · 147</a><a href="#balanced-set">Balanced set · 88</a>'+('<a href="#sound-placement-review">Sound-placement review</a>' if d.get('sound_pairs') else '')+('<a href="#sound-note-fields">Speaker and topic fields</a>' if fields else '')+'<a href="#methods">Systems and scoring</a></nav>'
     for view,anchor,title in [('all','full-set','Full set · 147 questions'),('balanced','balanced-set','Balanced set · 88 questions')]:
         v=d['views'][view]
         body+=f'<section id="{anchor}"><h2>{title}</h2>'
@@ -192,6 +243,8 @@ def main():
         body+=examples(v['examples'])+'</section>'
     if d.get('sound_pairs'):
         body+=sound_placement_review(d['sound_pairs'],nums)
+    if fields:
+        body+=sound_fields(fields,nums)
     body+='<section id="methods"><h2>Systems and scoring</h2><p>For 129 questions the model hears the original recording from its beginning through the reviewed request. The other 18 questions use two excerpts followed by the request. The participant asks the question in a matched voice synthesized with F5-TTS and mixed with sound sampled from the recording. The audio player for a continuous case plays the end of that input. <a href="recording-review.html">Review recordings and transcripts</a>.</p>'
     body+=table(next(nums),'What each system hears and saves before the participant asks.',['System','Input and answer procedure'],[
         ['Moshi','Processes audio in 80 ms frames with native feedback throughout the recording. We score its native text in the 19.2 seconds after the question.'],

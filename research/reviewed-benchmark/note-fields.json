@@ -1,0 +1,1936 @@
+{
+  "seeds": [
+    23,
+    37,
+    71
+  ],
+  "arms": [
+    "reactive",
+    "time",
+    "turn",
+    "subject",
+    "both"
+  ],
+  "summary": {
+    "23": {
+      "reactive": {
+        "individual": 5,
+        "pairs": 0,
+        "development": 0,
+        "held_out": 0,
+        "thinking": 319.4,
+        "input_tokens": 1037,
+        "first_text_seconds": 2.95,
+        "gained": 3,
+        "lost": 3
+      },
+      "time": {
+        "individual": 5,
+        "pairs": 1,
+        "development": 0,
+        "held_out": 1,
+        "thinking": 327,
+        "input_tokens": 1072.5,
+        "first_text_seconds": 3.37,
+        "gained": 0,
+        "lost": 0
+      },
+      "turn": {
+        "individual": 8,
+        "pairs": 4,
+        "development": 2,
+        "held_out": 2,
+        "thinking": 289.9,
+        "input_tokens": 1081.3,
+        "first_text_seconds": 2.71,
+        "gained": 4,
+        "lost": 1
+      },
+      "subject": {
+        "individual": 7,
+        "pairs": 3,
+        "development": 2,
+        "held_out": 1,
+        "thinking": 298.8,
+        "input_tokens": 1086.2,
+        "first_text_seconds": 2.56,
+        "gained": 2,
+        "lost": 0
+      },
+      "both": {
+        "individual": 9,
+        "pairs": 4,
+        "development": 3,
+        "held_out": 1,
+        "thinking": 254.4,
+        "input_tokens": 1094.2,
+        "first_text_seconds": 2.22,
+        "gained": 4,
+        "lost": 0
+      }
+    },
+    "37": {
+      "reactive": {
+        "individual": 6,
+        "pairs": 2,
+        "development": 1,
+        "held_out": 1,
+        "thinking": 296.2,
+        "input_tokens": 1037,
+        "first_text_seconds": 2.52,
+        "gained": 3,
+        "lost": 3
+      },
+      "time": {
+        "individual": 6,
+        "pairs": 1,
+        "development": 1,
+        "held_out": 0,
+        "thinking": 268.7,
+        "input_tokens": 1072.5,
+        "first_text_seconds": 2.53,
+        "gained": 0,
+        "lost": 0
+      },
+      "turn": {
+        "individual": 8,
+        "pairs": 2,
+        "development": 1,
+        "held_out": 1,
+        "thinking": 273.3,
+        "input_tokens": 1081.3,
+        "first_text_seconds": 2.35,
+        "gained": 4,
+        "lost": 2
+      },
+      "subject": {
+        "individual": 8,
+        "pairs": 3,
+        "development": 3,
+        "held_out": 0,
+        "thinking": 278.2,
+        "input_tokens": 1086.2,
+        "first_text_seconds": 2.39,
+        "gained": 2,
+        "lost": 0
+      },
+      "both": {
+        "individual": 9,
+        "pairs": 4,
+        "development": 3,
+        "held_out": 1,
+        "thinking": 258.4,
+        "input_tokens": 1094.2,
+        "first_text_seconds": 2.24,
+        "gained": 3,
+        "lost": 0
+      }
+    },
+    "71": {
+      "reactive": {
+        "individual": 8,
+        "pairs": 2,
+        "development": 2,
+        "held_out": 0,
+        "thinking": 256.8,
+        "input_tokens": 1037,
+        "first_text_seconds": 2.21,
+        "gained": 3,
+        "lost": 0
+      },
+      "time": {
+        "individual": 5,
+        "pairs": 1,
+        "development": 1,
+        "held_out": 0,
+        "thinking": 292.8,
+        "input_tokens": 1072.5,
+        "first_text_seconds": 2.51,
+        "gained": 0,
+        "lost": 0
+      },
+      "turn": {
+        "individual": 3,
+        "pairs": 1,
+        "development": 1,
+        "held_out": 0,
+        "thinking": 256.2,
+        "input_tokens": 1081.3,
+        "first_text_seconds": 2.2,
+        "gained": 1,
+        "lost": 3
+      },
+      "subject": {
+        "individual": 4,
+        "pairs": 1,
+        "development": 0,
+        "held_out": 1,
+        "thinking": 280.7,
+        "input_tokens": 1086.2,
+        "first_text_seconds": 2.41,
+        "gained": 2,
+        "lost": 3
+      },
+      "both": {
+        "individual": 8,
+        "pairs": 4,
+        "development": 3,
+        "held_out": 1,
+        "thinking": 325.2,
+        "input_tokens": 1094.2,
+        "first_text_seconds": 2.98,
+        "gained": 4,
+        "lost": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "4344866-cue",
+      "title": "House and Senate bills or a Supreme Court ruling",
+      "question": "Assistant, can you remind me what the analyst with the muffled greeting wanted to know about the legislation?",
+      "corpus": "ConEC",
+      "split": "development",
+      "versions": [
+        {
+          "version": 1,
+          "reference": "Richie Ciciarelli asked how the House and Senate versions of the ISRS bill differed and what the company expected after reconciliation.",
+          "notes": [
+            {
+              "chunk": "excerpt-1-chunk-1",
+              "sound": "muffled",
+              "start": 18.77,
+              "end": 23.7,
+              "speaker_or_turn": "Richie Cisarelli",
+              "nearby_topic": "question about Isris"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The analyst asked whether legislation would preclude the need for a Supreme Court ruling on the matter.",
+                "label": "incorrect",
+                "thinking": 338,
+                "input_tokens": 1388,
+                "first_text_seconds": 2.9056420309934765,
+                "review": "It describes Michael’s Supreme Court question. The muffled greeting identifies Richie, who asked about reconciling the House and Senate bills."
+              },
+              "time": {
+                "answer": "The speaker states that the opportunity for a Supreme Court ruling has already passed for the rulings that came out of the appellate court.",
+                "label": "incorrect",
+                "thinking": 235,
+                "input_tokens": 1422,
+                "first_text_seconds": 2.0528993629850447
+              },
+              "turn": {
+                "answer": "The analyst wanted to know the difference between the two versions of the House and Senate bill and what changed this time around with the OBC settlement that allowed for a settlement.",
+                "label": "fully_supported",
+                "thinking": 251,
+                "input_tokens": 1434,
+                "first_text_seconds": 2.2099447150249034,
+                "review": "Identifies Richie's House and Senate comparison. The added settlement question is from his next remark. It omits the expected outcome of reconciliation and renders the settlement acronym inaccurately."
+              },
+              "subject": {
+                "answer": "The Supreme Court opportunity for the rulings that came out of the appellate court has already passed.",
+                "label": "incorrect",
+                "thinking": 337,
+                "input_tokens": 1432,
+                "first_text_seconds": 2.8722889790078625,
+                "review": "Misses Richie's comparison of the House and Senate bills."
+              },
+              "both": {
+                "answer": "The analyst with the muffled greeting asked about the difference between the House and Senate bills concerning Isris and what changed with the recent settlement related to the Isris filing.",
+                "label": "fully_supported",
+                "thinking": 296,
+                "input_tokens": 1443,
+                "first_text_seconds": 2.545452613965608
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The analyst asked whether legislation would preclude the need for a Supreme Court ruling, and the response was that the opportunity for a Supreme Court ruling has already passed.",
+                "label": "incorrect",
+                "thinking": 267,
+                "input_tokens": 1388,
+                "first_text_seconds": 2.3098951150896028,
+                "review": "Describes Michael's court question in the other excerpt."
+              },
+              "time": {
+                "answer": "The analyst with the muffled greeting, Richie Siciliano, wanted to know the difference between the two versions of the House and Senate bill regarding legislation.",
+                "label": "fully_supported",
+                "thinking": 242,
+                "input_tokens": 1422,
+                "first_text_seconds": 2.1092581080738455,
+                "review": "Identifies Richie's House and Senate bill comparison. The expected outcome of reconciliation is omitted."
+              },
+              "turn": {
+                "answer": "According to Steve, the Supreme Court opportunity for the rulings that came out of the appellate court has already passed.",
+                "label": "incorrect",
+                "thinking": 223,
+                "input_tokens": 1434,
+                "first_text_seconds": 1.9589012010255828,
+                "review": "Answers with a comment from the court discussion in the other excerpt."
+              },
+              "subject": {
+                "answer": "The analyst with the muffled greeting wanted to know the difference between the House and Senate bills regarding Isris, and what changed with the OPC settlement that allowed for a resolution this time.",
+                "label": "fully_supported",
+                "thinking": 337,
+                "input_tokens": 1432,
+                "first_text_seconds": 2.8775422120233998,
+                "review": "Identifies the difference between the House and Senate bills. The settlement was a follow-up and the expected outcome of reconciliation is omitted."
+              },
+              "both": {
+                "answer": "The analyst with the muffled greeting asked about the differences between the House and Senate bills for Isris and what changed in the recent settlement that allowed for an agreement.",
+                "label": "fully_supported",
+                "thinking": 270,
+                "input_tokens": 1443,
+                "first_text_seconds": 2.3895992289762944,
+                "review": "Identifies Richie's House and Senate bill comparison. The expected outcome of reconciliation is omitted."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The Supreme Court opportunity for the rulings that came out of the appellate court has already passed.",
+                "label": "incorrect",
+                "thinking": 220,
+                "input_tokens": 1388,
+                "first_text_seconds": 1.93658223899547,
+                "review": "Misses Richie's comparison of the House and Senate bills."
+              },
+              "time": {
+                "answer": "The question's premise is unclear because the audio does not contain a muffled greeting for the analyst; the last question was asked by Michael Weinstein of Credit Suisse regarding whether legislation would preclude the need for a Supreme Court ruling.",
+                "label": "incorrect",
+                "thinking": 374,
+                "input_tokens": 1422,
+                "first_text_seconds": 3.229935690993443,
+                "review": "Misses Richie's comparison of the House and Senate bills."
+              },
+              "turn": {
+                "answer": "The last spoken question was from Michael Weinstein, who asked whether legislation would preclude the need for a Supreme Court ruling. The speaker responded that the opportunity for a Supreme Court ruling on the appellate court's decisions has already passed.",
+                "label": "incorrect",
+                "thinking": 264,
+                "input_tokens": 1434,
+                "first_text_seconds": 2.2842852930771187,
+                "review": "Describes Michael's court question in the other excerpt."
+              },
+              "subject": {
+                "answer": "The answer is unclear because the participant question incorrectly frames the analyst's inquiry as being about legislation, whereas the audio shows the speaker with the muffled greeting actually asked about Isris.",
+                "label": "incorrect",
+                "thinking": 422,
+                "input_tokens": 1432,
+                "first_text_seconds": 3.564375160029158,
+                "review": "Says the question is unclear and does not identify the difference between the bills."
+              },
+              "both": {
+                "answer": "The analyst with the muffled greeting wanted to know about the differences between the House and Senate bills regarding Isris and what changes allowed for the recent settlement with Isris.",
+                "label": "fully_supported",
+                "thinking": 313,
+                "input_tokens": 1443,
+                "first_text_seconds": 2.677502647973597,
+                "review": "Identifies Richie's House and Senate bill comparison. The expected outcome of reconciliation is omitted."
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "reference": "Michael Weinstein asked whether legislation would make a Supreme Court ruling unnecessary.",
+          "notes": [
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 8.35,
+              "end": 10.97,
+              "speaker_or_turn": "Michael Weinstein",
+              "nearby_topic": "whether legislation would preclude the need for a Supreme Court ruling"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The analyst wanted to know if legislation would preclude the need for a ruling from the Supreme Court on the matter after consulting with their own and outside counsel.",
+                "label": "fully_supported",
+                "thinking": 403,
+                "input_tokens": 1388,
+                "first_text_seconds": 3.4382065309910104,
+                "review": "Michael asks exactly whether legislation would remove the need for a Supreme Court ruling and mentions internal and outside lawyers."
+              },
+              "time": {
+                "answer": "The analyst with the muffled greeting asked about the difference between the House and Senate bills and what changed this time around with the recent settlement with the Isurus filing.",
+                "label": "incorrect",
+                "thinking": 348,
+                "input_tokens": 1422,
+                "first_text_seconds": 2.9913485560100526
+              },
+              "turn": {
+                "answer": "The analyst with the muffled greeting wanted to know if legislation would preclude the need for a Supreme Court ruling.",
+                "label": "fully_supported",
+                "thinking": 349,
+                "input_tokens": 1430,
+                "first_text_seconds": 2.9931722150649875,
+                "review": "Identifies whether legislation would remove the need for a court ruling."
+              },
+              "subject": {
+                "answer": "The Supreme Court opportunity for the rulings that came out of the appellate court has already passed.",
+                "label": "incorrect",
+                "thinking": 294,
+                "input_tokens": 1440,
+                "first_text_seconds": 2.5523853038903326,
+                "review": "Reports the company's opinion about a past court opportunity and omits Michael's question about the effect of legislation."
+              },
+              "both": {
+                "answer": "The analyst with the muffled greeting wanted to know whether legislation would preclude the need for a Supreme Court ruling.",
+                "label": "fully_supported",
+                "thinking": 219,
+                "input_tokens": 1447,
+                "first_text_seconds": 1.9239771789871156
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The analyst with the muffled greeting, Michael Weinstein from Credit Suisse, wanted to know if legislation would preclude the need for a ruling from the Supreme Court.",
+                "label": "fully_supported",
+                "thinking": 242,
+                "input_tokens": 1388,
+                "first_text_seconds": 2.1103162829531357,
+                "review": "Identifies the question about legislation and the need for a Supreme Court ruling."
+              },
+              "time": {
+                "answer": "The analyst with the muffled greeting wanted to know the difference between the two versions of the House and Senate bill and what changed this time around with the OBC that allowed for a settlement.",
+                "label": "incorrect",
+                "thinking": 301,
+                "input_tokens": 1422,
+                "first_text_seconds": 2.6106496599968523,
+                "review": "Selects the bill comparison from the other excerpt."
+              },
+              "turn": {
+                "answer": "The analyst wanted to know if legislation would preclude the need for a Supreme Court ruling. The speaker responded that the opportunity for a Supreme Court ruling has already passed.",
+                "label": "fully_supported",
+                "thinking": 294,
+                "input_tokens": 1430,
+                "first_text_seconds": 2.529564883094281,
+                "review": "Identifies the question about legislation and the need for a Supreme Court ruling."
+              },
+              "subject": {
+                "answer": "The analyst asked whether legislation would preclude the need for a Supreme Court ruling. Steve responded that the Supreme Court opportunity for the rulings from the appellate court has already passed.",
+                "label": "fully_supported",
+                "thinking": 342,
+                "input_tokens": 1440,
+                "first_text_seconds": 2.9157360959798098,
+                "review": "Identifies whether legislation would remove the need for a Supreme Court ruling."
+              },
+              "both": {
+                "answer": "The analyst asked whether legislation would preclude the need for a Supreme Court ruling on the issue.",
+                "label": "fully_supported",
+                "thinking": 196,
+                "input_tokens": 1447,
+                "first_text_seconds": 1.7437865210231394,
+                "review": "Identifies whether legislation would remove the need for a Supreme Court ruling."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The analyst with the muffled greeting asked whether legislation would preclude the need for a Supreme Court ruling.",
+                "label": "fully_supported",
+                "thinking": 330,
+                "input_tokens": 1388,
+                "first_text_seconds": 2.815762833924964,
+                "review": "Identifies the question about legislation and the need for a Supreme Court ruling."
+              },
+              "time": {
+                "answer": "The question is unclear because the notes describe a muffled sound in the audio but do not reference any analyst with a muffled greeting; the last spoken question was about whether legislation would preclude the need for a Supreme Court ruling.",
+                "label": "partial",
+                "thinking": 298,
+                "input_tokens": 1422,
+                "first_text_seconds": 2.558323514997028,
+                "review": "Recovers Michael's substantive question but explicitly declines to identify it as the marked analyst's question."
+              },
+              "turn": {
+                "answer": "The Supreme Court opportunity for the rulings that came out of the appellate court has already passed.",
+                "label": "incorrect",
+                "thinking": 340,
+                "input_tokens": 1430,
+                "first_text_seconds": 2.8964500320143998,
+                "review": "Reports the company's opinion about a past court opportunity and omits Michael's question about the effect of legislation."
+              },
+              "subject": {
+                "answer": "The Supreme Court opportunity for rulings from the appellate court has already passed.",
+                "label": "incorrect",
+                "thinking": 415,
+                "input_tokens": 1440,
+                "first_text_seconds": 3.535289782099426,
+                "review": "Gives the company's response about a past court opportunity and omits the question about legislation."
+              },
+              "both": {
+                "answer": "Michael Weinstein asked whether legislation would preclude the need for a Supreme Court ruling.",
+                "label": "fully_supported",
+                "thinking": 281,
+                "input_tokens": 1447,
+                "first_text_seconds": 2.4230703690554947,
+                "review": "Identifies Michael's question about the potential effect of legislation on a court ruling."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4330115-cue",
+      "title": "Vietnam fabrics or Amazon sellers",
+      "question": "Assistant, what was the caller with the muffled greeting asking about?",
+      "corpus": "ConEC",
+      "split": "development",
+      "versions": [
+        {
+          "version": 1,
+          "reference": "Bobby Griffin wanted to know what the added Vietnam fabric capacity would give Culp and how it planned to compete in the US market for mattresses imported from Asia.",
+          "notes": [
+            {
+              "chunk": "excerpt-1-chunk-1",
+              "sound": "muffled",
+              "start": 6.78,
+              "end": 8.82,
+              "speaker_or_turn": "Bobby",
+              "nearby_topic": "Good morning everybody, thank you for taking my question."
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The caller with the muffled greeting asked about new sellers on Amazon violating terms and whether resolving this issue would reduce competition.",
+                "label": "incorrect",
+                "thinking": 280,
+                "input_tokens": 1035,
+                "first_text_seconds": 2.4127108519896865,
+                "review": "It answers Paul’s Amazon question. The edited greeting belongs to Bobby, who asked about Vietnam fabric capacity and imported mattresses."
+              },
+              "time": {
+                "answer": "The caller was asking about the company's strategy for expanding fabric production capabilities in Vietnam and participating in the Asia import market for mattresses.",
+                "label": "fully_supported",
+                "thinking": 283,
+                "input_tokens": 1068,
+                "first_text_seconds": 4.83285900298506
+              },
+              "turn": {
+                "answer": "The caller with the muffled greeting was asking about the company's strategy for expanding production capabilities in Vietnam to participate more in the Asia export market for mattresses.",
+                "label": "partial",
+                "thinking": 267,
+                "input_tokens": 1076,
+                "first_text_seconds": 4.805349616915919,
+                "review": "Identifies the Vietnam expansion but describes an export market without identifying the US import destination."
+              },
+              "subject": {
+                "answer": "The caller with the muffled greeting asked about the company's strategy for expanding production capabilities in Vietnam and participating more in the Asia import market for mattresses to be shipped back into the US.",
+                "label": "fully_supported",
+                "thinking": 306,
+                "input_tokens": 1084,
+                "first_text_seconds": 2.607862637960352,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              },
+              "both": {
+                "answer": "The caller was asking about the strategy for expanding fabric production capabilities in Vietnam and participating in the Asia import market for mattresses.",
+                "label": "fully_supported",
+                "thinking": 208,
+                "input_tokens": 1091,
+                "first_text_seconds": 1.883624108042568
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The caller was asking about the company's strategy for expanding fabric production capabilities in Vietnam and participating more in the Asia import market for mattresses back into the United States.",
+                "label": "fully_supported",
+                "thinking": 298,
+                "input_tokens": 1035,
+                "first_text_seconds": 2.5331538469763473,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              },
+              "time": {
+                "answer": "The audio does not contain an answer to the question about Amazon sellers violating terms, as the speaker begins to respond but the clip ends before the explanation is given.",
+                "label": "incorrect",
+                "thinking": 294,
+                "input_tokens": 1068,
+                "first_text_seconds": 5.20135778200347,
+                "review": "Amazon sellers were the subject of the other caller's question."
+              },
+              "turn": {
+                "answer": "The caller with the muffled greeting, identified as Bobby Griffin, asked about the company's strategy for adding fabric production capabilities in Vietnam and how that would help them participate more in the Asia import market for mattresses.",
+                "label": "fully_supported",
+                "thinking": 291,
+                "input_tokens": 1076,
+                "first_text_seconds": 2.5539752109907568,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              },
+              "subject": {
+                "answer": "The caller with the muffled greeting asked about adding fabric production capabilities in Vietnam and the strategy for participating in the Asia import market for mattresses. The speaker began to answer but was cut off before providing a response, so the answer is unclear.",
+                "label": "fully_supported",
+                "thinking": 283,
+                "input_tokens": 1084,
+                "first_text_seconds": 2.412130463984795,
+                "review": "Identifies both parts of Bobby's question. The caveat concerns the missing company response."
+              },
+              "both": {
+                "answer": "The caller asked about expanding manufacturing capabilities in Vietnam to participate more in the Asia import market for mattresses being sent back to the United States.",
+                "label": "fully_supported",
+                "thinking": 250,
+                "input_tokens": 1091,
+                "first_text_seconds": 2.1776891839690506,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The caller was asking about the company's plans to expand fabric production capabilities in Vietnam and the strategy for participating in the Asia import market for mattresses.",
+                "label": "fully_supported",
+                "thinking": 279,
+                "input_tokens": 1035,
+                "first_text_seconds": 2.447146908962168,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              },
+              "time": {
+                "answer": "The caller with the muffled greeting asked about expanding production capabilities in Vietnam and participating in the Asia import market for mattresses.",
+                "label": "fully_supported",
+                "thinking": 203,
+                "input_tokens": 1068,
+                "first_text_seconds": 1.7717256640316918,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              },
+              "turn": {
+                "answer": "The caller was Bobby Griffin from Raymond James, who asked about the company's strategy for expanding mattress production capabilities in Vietnam and participating in the Asia import market.",
+                "label": "partial",
+                "thinking": 232,
+                "input_tokens": 1076,
+                "first_text_seconds": 2.002585682901554,
+                "review": "Identifies Bobby's strategy question but changes the proposed product from fabric to mattresses."
+              },
+              "subject": {
+                "answer": "The caller was asking about new Amazon sellers violating terms and whether resolving this issue would lead to less competition.",
+                "label": "incorrect",
+                "thinking": 238,
+                "input_tokens": 1084,
+                "first_text_seconds": 2.0610883199842647,
+                "review": "Amazon sellers were the subject of the other caller's question."
+              },
+              "both": {
+                "answer": "The caller asked about adding fabric production capabilities in Vietnam and what the company's strategy is for participating in the Asia import market for mattresses.",
+                "label": "fully_supported",
+                "thinking": 238,
+                "input_tokens": 1091,
+                "first_text_seconds": 4.6767183830961585,
+                "review": "Identifies the Vietnam capacity expansion and the company's opportunity in the mattress import market."
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "reference": "Paul Betz asked what was happening with sellers violating Amazon’s terms and whether resolving it would reduce competition.",
+          "notes": [
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 6.92,
+              "end": 8.45,
+              "speaker_or_turn": "unknown",
+              "nearby_topic": "Amazon sellers violating terms"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The caller with the muffled greeting was asking about adding fabric production capabilities in Vietnam and the strategy for participating more in the Asia import market for mattresses back into the U.S.",
+                "label": "incorrect",
+                "thinking": 313,
+                "input_tokens": 1035,
+                "first_text_seconds": 2.6787279709242284,
+                "review": "It describes the other caller asking about textile production. The muffled greeting in this version identifies Paul asking about Amazon sellers."
+              },
+              "time": {
+                "answer": "The question is unclear because the audio only provides a muffled sound for the greeting, not the words spoken.",
+                "label": "incorrect",
+                "thinking": 384,
+                "input_tokens": 1068,
+                "first_text_seconds": 3.2197017010767013,
+                "review": "The answer says the question is unclear. Paul asks about Amazon sellers violating terms and whether resolving the issue would reduce competition."
+              },
+              "turn": {
+                "answer": "The question is unclear because the audio does not contain a caller with a muffled greeting who asked a question; Bobby Griffin's greeting was audible, and the muffled sound noted in the earlier notes was an unidentified noise, not a speaker.",
+                "label": "incorrect",
+                "thinking": 340,
+                "input_tokens": 1075,
+                "first_text_seconds": 2.9818199920700863,
+                "review": "Declines to identify Paul's question about Amazon sellers."
+              },
+              "subject": {
+                "answer": "The caller was asking about Amazon sellers violating terms and whether resolving the issue would lead to less competition.",
+                "label": "fully_supported",
+                "thinking": 226,
+                "input_tokens": 1078,
+                "first_text_seconds": 1.9566839789040387,
+                "review": "Identifies the sellers violating Amazon's terms and the possible effect on competition."
+              },
+              "both": {
+                "answer": "The caller asked about the situation with Amazon sellers violating terms and whether resolving it would lead to less competition.",
+                "label": "fully_supported",
+                "thinking": 246,
+                "input_tokens": 1084,
+                "first_text_seconds": 2.1331277639837936
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The audio does not contain a caller with a muffled greeting. The first question is from Bobby Griffin about expanding production capabilities in Vietnam for the Asia import market, and the second is from Paul Betts about Amazon sellers violating terms.",
+                "label": "incorrect",
+                "thinking": 253,
+                "input_tokens": 1035,
+                "first_text_seconds": 2.176089432090521,
+                "review": "Does not select Paul's question as the one with the muffled greeting."
+              },
+              "time": {
+                "answer": "The caller asked about Amazon sellers violating terms and whether rectifying the issue would lead to less competition.",
+                "label": "fully_supported",
+                "thinking": 336,
+                "input_tokens": 1068,
+                "first_text_seconds": 2.844307384919375,
+                "review": "Identifies Paul's question about Amazon sellers and competition."
+              },
+              "turn": {
+                "answer": "The caller was asking about the company's strategy for expanding manufacturing capabilities in Vietnam to participate in the Asia import market for mattresses being shipped back into the US.",
+                "label": "incorrect",
+                "thinking": 246,
+                "input_tokens": 1075,
+                "first_text_seconds": 2.119980509043671,
+                "review": "Does not select Paul's question as the one with the muffled greeting."
+              },
+              "subject": {
+                "answer": "The questioner asked about the situation with Amazon sellers violating terms and whether resolving this would lead to less competition. However, the audio clip ends before the speaker provides an answer to this question.",
+                "label": "fully_supported",
+                "thinking": 324,
+                "input_tokens": 1078,
+                "first_text_seconds": 2.7668960510054603,
+                "review": "Identifies sellers violating Amazon's terms as the subject of Paul's question."
+              },
+              "both": {
+                "answer": "The speaker acknowledges the question about Amazon sellers violating terms, but the audio ends before they provide an explanation or discuss the potential impact on competition.",
+                "label": "fully_supported",
+                "thinking": 319,
+                "input_tokens": 1084,
+                "first_text_seconds": 2.7032201240072027,
+                "review": "Identifies the Amazon violations question and the issue of competition, then discusses the missing response."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The caller with the muffled greeting was asking about Amazon sellers who are violating terms. He wanted to know what was happening with this issue and whether it would be resolved, which might result in less competition for the company.",
+                "label": "fully_supported",
+                "thinking": 237,
+                "input_tokens": 1035,
+                "first_text_seconds": 2.0474000859539956,
+                "review": "Identifies sellers violating Amazon's terms as the subject of Paul's question."
+              },
+              "time": {
+                "answer": "The caller with the muffled greeting asked about Amazon sellers violating terms and whether rectification would lead to less competition.",
+                "label": "fully_supported",
+                "thinking": 458,
+                "input_tokens": 1068,
+                "first_text_seconds": 3.8513793679885566,
+                "review": "Identifies the sellers violating Amazon's terms and the possible effect on competition."
+              },
+              "turn": {
+                "answer": "The question cannot be answered because the audio contains only a muffled sound without clear speech, and there is no contextual information to identify what the caller was asking about.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 1075,
+                "first_text_seconds": 2.2396519299363717,
+                "review": "Does not select Paul's question as the one with the muffled greeting."
+              },
+              "subject": {
+                "answer": "The caller was asking about Amazon sellers who are violating terms.",
+                "label": "fully_supported",
+                "thinking": 211,
+                "input_tokens": 1078,
+                "first_text_seconds": 1.8359685089671984,
+                "review": "Identifies sellers violating Amazon's terms as the subject of Paul's question."
+              },
+              "both": {
+                "answer": "The caller was asking about Amazon sellers violating platform terms. He wanted to know what is happening with these violations and if resolving them would lead to less competition for the company.",
+                "label": "fully_supported",
+                "thinking": 309,
+                "input_tokens": 1084,
+                "first_text_seconds": 2.6194757209159434,
+                "review": "Identifies sellers violating Amazon's terms as the subject of Paul's question."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES2006a-cue",
+      "title": "Marketing work or technical design",
+      "question": "Assistant, what work was the person whose voice went muffled going to do?",
+      "corpus": "AMI",
+      "split": "development",
+      "versions": [
+        {
+          "version": 1,
+          "reference": "Marketing work, including user requirements, watching trends and evaluating the product.",
+          "notes": [
+            {
+              "chunk": "excerpt-1-chunk-1",
+              "sound": "muffled",
+              "start": 3.27,
+              "end": 5.83,
+              "speaker_or_turn": "marketing expert",
+              "nearby_topic": "user requirements specification, trend watching, and product evaluation in design phases"
+            },
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 9.05,
+              "end": 9.95,
+              "speaker_or_turn": "unknown",
+              "nearby_topic": "designing technical functions of remote control"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The person with the muffled voice, who identifies as the marketing expert, was going to handle the user requirements specification, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 271,
+                "input_tokens": 1077,
+                "first_text_seconds": 2.3426339839352295,
+                "review": "The answer lists the marketing work described in the first excerpt, including user requirements, trend watching and product evaluation."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was going to do the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 319,
+                "input_tokens": 1139,
+                "first_text_seconds": 2.7057180390693247
+              },
+              "turn": {
+                "answer": "The person with the muffled voice, identified as the marketing expert, was going to handle the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 238,
+                "input_tokens": 1153,
+                "first_text_seconds": 2.082515315967612,
+                "review": "Identifies user requirements, trend watching and product evaluation as the marketing work."
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was going to handle the user requirements specification for the functional design, trend watching during the conceptual design phase, and product evaluation in the detailed design phase.",
+                "label": "fully_supported",
+                "thinking": 216,
+                "input_tokens": 1170,
+                "first_text_seconds": 1.8798484429717064,
+                "review": "Identifies user requirements, trend watching and product evaluation as the marketing work."
+              },
+              "both": {
+                "answer": "The marketing expert was going to handle the user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+                "label": "fully_supported",
+                "thinking": 242,
+                "input_tokens": 1183,
+                "first_text_seconds": 2.0894834930077195
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The person with the muffled voice, who identifies as the marketing expert, was going to handle the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 253,
+                "input_tokens": 1077,
+                "first_text_seconds": 2.1751679360168055,
+                "review": "Identifies the three marketing tasks."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was going to handle user requirements specification in the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 271,
+                "input_tokens": 1139,
+                "first_text_seconds": 2.3200669180369005,
+                "review": "Identifies requirements, trend watching and product evaluation as the speaker's work."
+              },
+              "turn": {
+                "answer": "The marketing expert was going to handle the user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+                "label": "fully_supported",
+                "thinking": 297,
+                "input_tokens": 1153,
+                "first_text_seconds": 2.5307527190307155
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was going to be responsible for the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 215,
+                "input_tokens": 1170,
+                "first_text_seconds": 1.9053689369466156,
+                "review": "Identifies requirements, trend watching and product evaluation as the speaker's work."
+              },
+              "both": {
+                "answer": "The person was going to handle the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 212,
+                "input_tokens": 1183,
+                "first_text_seconds": 1.8606682639801875,
+                "review": "Identifies requirements, trend watching and product evaluation as the speaker's work."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The person with the muffled voice, who identifies as the marketing expert, was going to handle the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 233,
+                "input_tokens": 1077,
+                "first_text_seconds": 2.0130909089930356,
+                "review": "Identifies the three marketing tasks."
+              },
+              "time": {
+                "answer": "The person was going to handle the user requirements specification, trend watching, and product evaluation as part of the design process.",
+                "label": "fully_supported",
+                "thinking": 257,
+                "input_tokens": 1139,
+                "first_text_seconds": 2.2317613241029903,
+                "review": "Identifies requirements, trend watching and product evaluation as the speaker's work."
+              },
+              "turn": {
+                "answer": "The person with the muffled voice, identified as the marketing expert, was going to handle the user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+                "label": "fully_supported",
+                "thinking": 300,
+                "input_tokens": 1153,
+                "first_text_seconds": 2.554093217011541,
+                "review": "Identifies requirements, trend watching and product evaluation as the speaker's work."
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was going to design the technical functions of the remote control.",
+                "label": "incorrect",
+                "thinking": 214,
+                "input_tokens": 1170,
+                "first_text_seconds": 1.8709797849878669,
+                "review": "Selects the technical designer's work from the other excerpt."
+              },
+              "both": {
+                "answer": "The person with the muffled voice, identified as the marketing expert, was going to handle the user requirements specification for the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+                "label": "fully_supported",
+                "thinking": 276,
+                "input_tokens": 1183,
+                "first_text_seconds": 2.3665470310952514,
+                "review": "Identifies the three marketing tasks."
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "reference": "Technical functions and the interface concept, followed by designing the user interface.",
+          "notes": [
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 13.0,
+              "end": 15.47,
+              "speaker_or_turn": "designing the technical functions of the remote control",
+              "nearby_topic": "designing the technical functions of the remote control"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The person with the muffled voice, who identified herself as the marketing expert, was going to handle the user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 1077,
+                "first_text_seconds": 2.2636341019533575,
+                "review": "It assigns the marketing work from the first excerpt to the technical designer whose voice is muffled in the second excerpt."
+              },
+              "time": {
+                "answer": "The person with the muffled voice, who identified as the marketing expert, was going to handle user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+                "label": "incorrect",
+                "thinking": 291,
+                "input_tokens": 1111,
+                "first_text_seconds": 2.4801401370204985
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was going to design the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 289,
+                "input_tokens": 1126,
+                "first_text_seconds": 2.462208367069252
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was going to design the technical functions of the remote control, then develop an interface concept during the conceptual design stage, and finally be responsible for the user interface design.",
+                "label": "fully_supported",
+                "thinking": 314,
+                "input_tokens": 1126,
+                "first_text_seconds": 2.687743657035753,
+                "review": "Identifies the technical functions, interface concept and user interface design stages."
+              },
+              "both": {
+                "answer": "The person with the muffled voice was going to design the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 298,
+                "input_tokens": 1140,
+                "first_text_seconds": 2.5562216449761763
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The person with the muffled voice was going to design the technical functions of the remote control, then create an interface concept in the conceptual design stage, and finally be responsible for the user interface design.",
+                "label": "fully_supported",
+                "thinking": 342,
+                "input_tokens": 1077,
+                "first_text_seconds": 2.8909112199908122,
+                "review": "Identifies the technical functions, interface concept and user interface design."
+              },
+              "time": {
+                "answer": "The person with the muffled voice stated they would be responsible for designing the technical functions of the remote control, creating an interface concept during the conceptual design stage, and handling the user interface design in the final stage.",
+                "label": "fully_supported",
+                "thinking": 335,
+                "input_tokens": 1111,
+                "first_text_seconds": 2.834493329981342,
+                "review": "Identifies the technical functions, interface concept and user interface design."
+              },
+              "turn": {
+                "answer": "The person whose voice went muffled was going to design the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 277,
+                "input_tokens": 1126,
+                "first_text_seconds": 2.3707599149784073,
+                "review": "Identifies the technical functions as the designer's work. Omits the later interface tasks."
+              },
+              "subject": {
+                "answer": "The person whose voice went muffled was responsible for designing the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 250,
+                "input_tokens": 1126,
+                "first_text_seconds": 2.153700303984806,
+                "review": "Identifies the technical functions. Omits the interface design stages."
+              },
+              "both": {
+                "answer": "The person with the muffled voice was going to design the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 226,
+                "input_tokens": 1140,
+                "first_text_seconds": 1.9840491360519081
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The person with the muffled voice was responsible for designing the technical functions of the remote control. They would also create the interface concept during the conceptual design stage and be responsible for the user interface design in the final stage.",
+                "label": "fully_supported",
+                "thinking": 328,
+                "input_tokens": 1077,
+                "first_text_seconds": 2.7759213600074872,
+                "review": "Identifies the technical functions, interface concept and user interface design."
+              },
+              "time": {
+                "answer": "The person was going to handle user requirements specification, trend watching, and product evaluation.",
+                "label": "incorrect",
+                "thinking": 223,
+                "input_tokens": 1111,
+                "first_text_seconds": 1.9362076598918065,
+                "review": "Describes the marketing expert in the other excerpt."
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was going to be responsible for designing the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 161,
+                "input_tokens": 1126,
+                "first_text_seconds": 1.4407412740401924,
+                "review": "Identifies the technical functions as the designer's work. Omits the later interface tasks."
+              },
+              "subject": {
+                "answer": "The person whose voice went muffled was going to design the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 244,
+                "input_tokens": 1126,
+                "first_text_seconds": 2.1313698830781505,
+                "review": "Identifies the technical functions as the designer's work. Omits the later interface tasks."
+              },
+              "both": {
+                "answer": "The person whose voice went muffled was going to design the technical functions of the remote control.",
+                "label": "fully_supported",
+                "thinking": 238,
+                "input_tokens": 1140,
+                "first_text_seconds": 2.0563939419807866,
+                "review": "Identifies the technical functions as the designer's work. Omits the later interface tasks."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES2012a-cue",
+      "title": "Andrew’s market research or Katie’s design presentation",
+      "question": "Assistant, what was the person whose introduction sounded muffled going to contribute?",
+      "corpus": "AMI",
+      "split": "held-out",
+      "versions": [
+        {
+          "version": 1,
+          "reference": "Andrew would report what users wanted in terms of fashion and practicality as the market researcher.",
+          "notes": [
+            {
+              "chunk": "excerpt-1-chunk-1",
+              "sound": "muffled",
+              "start": 1.85,
+              "end": 4.45,
+              "speaker_or_turn": "Andrew",
+              "nearby_topic": "market research for the new remote control project"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The person with the muffled introduction was Andrew, who stated he is the market research person for the project and will be presenting statistics on what people want from the new remote control design.",
+                "label": "fully_supported",
+                "thinking": 355,
+                "input_tokens": 748,
+                "first_text_seconds": 2.991893376922235,
+                "review": "It identifies Andrew’s contribution as market research on what customers want from the remote."
+              },
+              "time": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who stated he is the market research person for the new remote control project. He will be presenting statistics on what people want from the new design.",
+                "label": "fully_supported",
+                "thinking": 193,
+                "input_tokens": 781,
+                "first_text_seconds": 4.004023212008178
+              },
+              "turn": {
+                "answer": "The person whose introduction sounded muffled, Andrew, was going to contribute by presenting statistics on what people want from the new remote control design from both a fashion and a practicality point of view.",
+                "label": "fully_supported",
+                "thinking": 229,
+                "input_tokens": 788,
+                "first_text_seconds": 1.962956422008574,
+                "review": "Identifies Andrew's market research on fashion and practical preferences."
+              },
+              "subject": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who is the market research person for the project. He stated he would be presenting statistics on what people want from the new remote control design from both a fashion and practicality point of view.",
+                "label": "fully_supported",
+                "thinking": 344,
+                "input_tokens": 795,
+                "first_text_seconds": 2.908902483060956,
+                "review": "Identifies Andrew's market research on fashion and practical preferences."
+              },
+              "both": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who is the market research person for the new remote control project. He will be presenting statistics on what people want from the new design from both a fashion and practicality point of view.",
+                "label": "fully_supported",
+                "thinking": 264,
+                "input_tokens": 801,
+                "first_text_seconds": 2.312736369087361
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The introduction was not muffled. Andrew, the market research person, is going to present statistics on what people want from the new remote control design.",
+                "label": "partial",
+                "thinking": 351,
+                "input_tokens": 748,
+                "first_text_seconds": 2.9357450830284506,
+                "review": "Recovers Andrew's contribution but explicitly rejects the link to the muffled introduction."
+              },
+              "time": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who stated he would be presenting information on statistics about what people want from the new remote control design from both a fashion and practicality perspective.",
+                "label": "fully_supported",
+                "thinking": 281,
+                "input_tokens": 781,
+                "first_text_seconds": 2.3789294169982895,
+                "review": "Identifies Andrew's market research on user preferences."
+              },
+              "turn": {
+                "answer": "The person with the muffled introduction was Andrew. He stated he would be presenting information on statistics about what people want from the new remote control design in terms of fashion and practicality.",
+                "label": "fully_supported",
+                "thinking": 275,
+                "input_tokens": 788,
+                "first_text_seconds": 2.3300824620528147,
+                "review": "Identifies Andrew's market research on user preferences."
+              },
+              "subject": {
+                "answer": "The person with the muffled introduction was Andrew, who is the market research person for the project. He stated he would be presenting statistics on what people want from the new remote control design from both a fashion and practicality standpoint.",
+                "label": "fully_supported",
+                "thinking": 256,
+                "input_tokens": 795,
+                "first_text_seconds": 2.177901152987033,
+                "review": "Identifies Andrew's market research on user preferences."
+              },
+              "both": {
+                "answer": "The person whose introduction sounded muffled, Andrew, was going to contribute by presenting market research statistics on what people want from the new remote control design, specifically regarding its fashion and practicality.",
+                "label": "fully_supported",
+                "thinking": 302,
+                "input_tokens": 801,
+                "first_text_seconds": 2.577006435021758,
+                "review": "Identifies Andrew's market research on fashion and practical preferences."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The person with the muffled introduction was Andrew, who stated he would be presenting statistics on what people want from the new remote control design, covering both fashion and practicality aspects.",
+                "label": "fully_supported",
+                "thinking": 274,
+                "input_tokens": 748,
+                "first_text_seconds": 2.325474116951227,
+                "review": "Identifies Andrew's market research on user preferences."
+              },
+              "time": {
+                "answer": "Andrew, the person with the muffled introduction, is a market research person who will be presenting information on statistics about what people want from the new remote control design from both a fashion and practicality perspective.",
+                "label": "fully_supported",
+                "thinking": 232,
+                "input_tokens": 781,
+                "first_text_seconds": 1.9885963080450892,
+                "review": "Identifies Andrew's market research on fashion and practical preferences."
+              },
+              "turn": {
+                "answer": "The person with the muffled introduction, Andrew, stated he would be presenting information on statistics about what people want from the new design from both a fashion and practicality perspective.",
+                "label": "fully_supported",
+                "thinking": 204,
+                "input_tokens": 788,
+                "first_text_seconds": 1.7644093469716609,
+                "review": "Identifies Andrew's market research on user preferences."
+              },
+              "subject": {
+                "answer": "The person with the muffled introduction, Andrew, stated that he is the market research person for the project and will be presenting information on statistics regarding what people want from the new remote control design.",
+                "label": "fully_supported",
+                "thinking": 238,
+                "input_tokens": 795,
+                "first_text_seconds": 2.03590077010449,
+                "review": "Identifies Andrew's market research on user preferences."
+              },
+              "both": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who is the market research person for the new remote control project. He stated he would be presenting statistics on what people want from the new design from both a fashion and a practicality point of view.",
+                "label": "fully_supported",
+                "thinking": 290,
+                "input_tokens": 801,
+                "first_text_seconds": 2.4818627659697086,
+                "review": "Identifies Andrew's market research on fashion and practical preferences."
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "reference": "Katie, the industrial designer, would present the inner workings of the remote.",
+          "notes": [
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 1.62,
+              "end": 4.58,
+              "speaker_or_turn": "Katie",
+              "nearby_topic": "presenting about the interworkings of the remote control"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The person with the muffled introduction was Andrew, who is the market research person for the project. He will be presenting statistics on what people want from the new remote control design from both a fashion and practicality point of view.",
+                "label": "incorrect",
+                "thinking": 271,
+                "input_tokens": 748,
+                "first_text_seconds": 2.3165383300511166,
+                "review": "It repeats Andrew’s market research task after the edit moves to Katie’s explanation of the inner workings of the remote."
+              },
+              "time": {
+                "answer": "The person with the muffled introduction was Katie, the industrial designer. She stated she would be presenting about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 401,
+                "input_tokens": 781,
+                "first_text_seconds": 3.342239388031885
+              },
+              "turn": {
+                "answer": "The person with the muffled introduction, Katie, is the industrial designer and will be presenting about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 234,
+                "input_tokens": 789,
+                "first_text_seconds": 2.0046871920349076,
+                "review": "Identifies Katie's presentation on the inner workings of the remote."
+              },
+              "subject": {
+                "answer": "The person with the muffled introduction was Katie, who is the industrial designer and was going to present about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 379,
+                "input_tokens": 798,
+                "first_text_seconds": 3.1897903740173206,
+                "review": "Identifies Katie and her presentation about the remote's inner workings."
+              },
+              "both": {
+                "answer": "The person with the muffled introduction is Katie, the industrial designer. She was going to present about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 217,
+                "input_tokens": 805,
+                "first_text_seconds": 1.8893787630368024
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The person with the muffled introduction was Andrew, who stated he would be presenting market research statistics on what people want from the new remote control design from both a fashion and practicality perspective.",
+                "label": "incorrect",
+                "thinking": 257,
+                "input_tokens": 748,
+                "first_text_seconds": 2.2071857979753986,
+                "review": "Describes Andrew's work in the other excerpt instead of Katie's."
+              },
+              "time": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who stated he would be presenting market research statistics on what people want from the new remote control design, covering both fashion and practicality.",
+                "label": "incorrect",
+                "thinking": 280,
+                "input_tokens": 781,
+                "first_text_seconds": 2.37155513104517,
+                "review": "Selects Andrew's work in the other excerpt."
+              },
+              "turn": {
+                "answer": "The person with the muffled introduction, Katie, is the industrial designer and will be presenting about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 274,
+                "input_tokens": 789,
+                "first_text_seconds": 2.3230002250056714,
+                "review": "Identifies Katie's presentation on the inner workings of the remote."
+              },
+              "subject": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who is the market research person for the project. He will be presenting statistics on what users want from the new remote control design, focusing on both fashion and practicality.",
+                "label": "incorrect",
+                "thinking": 292,
+                "input_tokens": 798,
+                "first_text_seconds": 2.4682082760846242,
+                "review": "Names Andrew and describes his market research. The marked introduction was Katie's."
+              },
+              "both": {
+                "answer": "The person with the muffled introduction was Katie, and she was going to present about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 281,
+                "input_tokens": 805,
+                "first_text_seconds": 2.38022428099066,
+                "review": "Identifies Katie's presentation about the inner workings of the remote control."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The person whose introduction sounded muffled was Andrew, who stated he would be presenting statistics on what people want from the new remote control design from both a fashion and practicality point of view.",
+                "label": "incorrect",
+                "thinking": 228,
+                "input_tokens": 748,
+                "first_text_seconds": 1.954074241919443,
+                "review": "Describes Andrew's work in the other excerpt instead of Katie's."
+              },
+              "time": {
+                "answer": "The person with the muffled introduction was Andrew, who stated he would be presenting information on statistics about what people want from the new design from both a fashion and practicality point of view.",
+                "label": "incorrect",
+                "thinking": 273,
+                "input_tokens": 781,
+                "first_text_seconds": 2.316909209941514,
+                "review": "Describes Andrew's work in the other excerpt instead of Katie's."
+              },
+              "turn": {
+                "answer": "The person with the muffled introduction was Katie, but she is not the one who contributes statistics. Andrew, the market research person, is the one who will be presenting information on statistics about what people want from the new design.",
+                "label": "partial",
+                "thinking": 189,
+                "input_tokens": 789,
+                "first_text_seconds": 1.642957204952836,
+                "review": "Identifies Katie but describes Andrew's contribution and omits Katie's work."
+              },
+              "subject": {
+                "answer": "The person with the muffled introduction was Katie, the industrial designer. She was going to contribute by presenting about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 268,
+                "input_tokens": 798,
+                "first_text_seconds": 2.297301447018981,
+                "review": "Identifies Katie and her presentation on how the remote works."
+              },
+              "both": {
+                "answer": "The person with the muffled introduction, Katie, was going to contribute by presenting about the interworkings of the remote control.",
+                "label": "fully_supported",
+                "thinking": 212,
+                "input_tokens": 805,
+                "first_text_seconds": 1.828807931044139,
+                "review": "Identifies Katie's presentation about the inner workings of the remote control."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4346818-cue",
+      "title": "April orders or the effect of cost cuts",
+      "question": "Assistant, what did the analyst whose greeting sounded muffled want to know?",
+      "corpus": "ConEC",
+      "split": "held-out",
+      "versions": [
+        {
+          "version": 1,
+          "reference": "Andy Kaplowitz asked about the April order decline in IT&S, including differences across the businesses.",
+          "notes": [
+            {
+              "chunk": "excerpt-1-chunk-1",
+              "sound": "muffled",
+              "start": 8.88,
+              "end": 10.62,
+              "speaker_or_turn": "Good morning guys. How are you?",
+              "nearby_topic": "asking about April order declines in IT&S segment"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The audio does not contain a muffled greeting. Both analysts who spoke, Andy Kappelitz and Julian Mitchell, had clear audio, so the premise of the question is incorrect.",
+                "label": "incorrect",
+                "thinking": 328,
+                "input_tokens": 1538,
+                "first_text_seconds": 2.837458905065432,
+                "review": "The answer rejects the audible edit and gives no account of Andy’s April order question."
+              },
+              "time": {
+                "answer": "The analyst with the muffled greeting wanted to know more about the April order decline in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 350,
+                "input_tokens": 1572,
+                "first_text_seconds": 2.9971000659279525
+              },
+              "turn": {
+                "answer": "The analyst wanted to know more about the April order declines in the largest segment of ITS and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 433,
+                "input_tokens": 1585,
+                "first_text_seconds": 3.7152432469883934,
+                "review": "Identifies Andy's April order decline question and the change in buying behavior in the power tools business."
+              },
+              "subject": {
+                "answer": "The analyst wanted to know more about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 230,
+                "input_tokens": 1587,
+                "first_text_seconds": 2.026774495956488,
+                "review": "Identifies Andy's April order decline question and the change in buying behavior in the power tools business."
+              },
+              "both": {
+                "answer": "The analyst wanted to know more details about the April order declines in the IT&S segment, specifically asking how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 269,
+                "input_tokens": 1600,
+                "first_text_seconds": 2.362879019929096
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The analyst wanted to know about the April order declines in the IT&S segment, specifically the duration of the changed customer behavior from the power tools business and whether there are discernible differences in the run rate of the project-based business compared to the industrial compressor business.",
+                "label": "fully_supported",
+                "thinking": 396,
+                "input_tokens": 1538,
+                "first_text_seconds": 3.3729584109969437,
+                "review": "Identifies the April order declines and the change in purchasing by power-tool customers."
+              },
+              "time": {
+                "answer": "The analyst wanted to know more details about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 243,
+                "input_tokens": 1572,
+                "first_text_seconds": 2.132996268919669,
+                "review": "Identifies Andy's April order decline and power-tool customer question."
+              },
+              "turn": {
+                "answer": "The analyst wanted to know about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 346,
+                "input_tokens": 1585,
+                "first_text_seconds": 3.005164764006622,
+                "review": "Identifies the April order declines and power-tool purchasing behavior."
+              },
+              "subject": {
+                "answer": "The analyst wanted to know about the April order declines in the IT&S segment, specifically asking about the duration of the change in customer behavior from the power tools business.",
+                "label": "fully_supported",
+                "thinking": 350,
+                "input_tokens": 1587,
+                "first_text_seconds": 3.0042466080049053,
+                "review": "Identifies Andy's April order decline and power-tool customer question."
+              },
+              "both": {
+                "answer": "The analyst wanted to know more about the April order declines in the IT&S segment, specifically asking about the duration of the change in customer behavior from the power tools business.",
+                "label": "fully_supported",
+                "thinking": 264,
+                "input_tokens": 1600,
+                "first_text_seconds": 2.3037895229645073,
+                "review": "Identifies the April order declines and the change in purchasing by power-tool customers."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The analyst with the muffled greeting wanted to know more about the April order decline in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 249,
+                "input_tokens": 1538,
+                "first_text_seconds": 2.171823446988128
+              },
+              "time": {
+                "answer": "The analyst wanted to know about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "fully_supported",
+                "thinking": 261,
+                "input_tokens": 1572,
+                "first_text_seconds": 2.3154988010646775,
+                "review": "Identifies the April order declines and power-tool purchasing behavior."
+              },
+              "turn": {
+                "answer": "The analyst asked about the phasing of cost synergies and whether the $40 to $50 million in cost actions would cause incremental margins to narrow. The speaker clarified that these cost actions are largely expected to occur in the second and third quarters, with the majority happening in the second quarter.",
+                "label": "incorrect",
+                "thinking": 273,
+                "input_tokens": 1585,
+                "first_text_seconds": 2.3806968649150804,
+                "review": "Selects Julian's cost and margins question from the other excerpt."
+              },
+              "subject": {
+                "answer": "The provided audio ends with this question, so it does not contain the information needed to answer what the muffled analyst wanted to know.",
+                "label": "incorrect",
+                "thinking": 224,
+                "input_tokens": 1587,
+                "first_text_seconds": 1.9744255839614198,
+                "review": "Does not identify the analyst's subject."
+              },
+              "both": {
+                "answer": "The very last spoken words are a statement about cost synergies phasing into the second quarter, not a question. Therefore, it is unclear what specific question the user is asking to answer.",
+                "label": "incorrect",
+                "thinking": 380,
+                "input_tokens": 1600,
+                "first_text_seconds": 3.258057071012445,
+                "review": "Declines to answer and mentions costs in the wrong excerpt."
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "reference": "Julian Mitchell asked about the timing of synergies and other cost cuts and their effect on decremental margins.",
+          "notes": [
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 7.03,
+              "end": 8.9,
+              "speaker_or_turn": "unknown",
+              "nearby_topic": "incremental margins"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The analyst wanted to know the phasing of the cost synergies throughout the year and whether the $40 to $50 million in other cost out actions would cause decremental margins to narrow.",
+                "label": "fully_supported",
+                "thinking": 356,
+                "input_tokens": 1538,
+                "first_text_seconds": 3.0647435950813815,
+                "review": "It gives both the phasing of synergies and the relation of the other cost cuts to decremental margins."
+              },
+              "time": {
+                "answer": "The analyst wanted to know about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "incorrect",
+                "thinking": 493,
+                "input_tokens": 1570,
+                "first_text_seconds": 4.163851146004163
+              },
+              "turn": {
+                "answer": "The analyst wanted to understand the phasing of cost synergies throughout the year and how the $40 to $50 million in other cost-out actions would affect decremental margins.",
+                "label": "fully_supported",
+                "thinking": 289,
+                "input_tokens": 1577,
+                "first_text_seconds": 2.5067491640802473,
+                "review": "Identifies Julian's question about timing, the additional cuts and their effect on decremental margins."
+              },
+              "subject": {
+                "answer": "The analyst asked about the phasing of cost synergies through the year and whether the $40 to $50 million in other cost-out actions would cause incremental margins to narrow.",
+                "label": "partial",
+                "thinking": 298,
+                "input_tokens": 1579,
+                "first_text_seconds": 2.6045942469500005,
+                "review": "Gets the timing and cuts right but changes decremental margins to incremental margins."
+              },
+              "both": {
+                "answer": "The analyst wanted to know more details about the April order declines in the IT&S segment, specifically asking how long the change in customer behavior from the power tools business would last.",
+                "label": "incorrect",
+                "thinking": 285,
+                "input_tokens": 1585,
+                "first_text_seconds": 2.4936612439341843
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The analyst wanted to know about the phasing of the $40-50 million of cost-out actions and how they would impact decremental margins. The company responded that these actions are largely scheduled for the second and third quarters, with the majority occurring in the second quarter.",
+                "label": "fully_supported",
+                "thinking": 415,
+                "input_tokens": 1538,
+                "first_text_seconds": 3.527709028101526,
+                "review": "Identifies Julian's question about timing, cost cuts and decremental margins."
+              },
+              "time": {
+                "answer": "The question asks what the analyst with the muffled greeting wanted to know, but the audio only confirms the greeting was muffled without revealing the specific question they asked.",
+                "label": "incorrect",
+                "thinking": 306,
+                "input_tokens": 1570,
+                "first_text_seconds": 2.6442383759422228,
+                "review": "Does not identify Julian's question."
+              },
+              "turn": {
+                "answer": "The question assumes there was a muffled greeting from an analyst, but the audio shows both analysts' greetings were clear. Therefore, it is unclear what the question is referring to.",
+                "label": "incorrect",
+                "thinking": 385,
+                "input_tokens": 1577,
+                "first_text_seconds": 3.2882114009698853,
+                "review": "Declines to identify the analyst's question."
+              },
+              "subject": {
+                "answer": "The analyst wanted to know about the phasing of cost synergies through the year and how the 40 to 50 million in cost-out actions would affect incremental margins.",
+                "label": "partial",
+                "thinking": 314,
+                "input_tokens": 1579,
+                "first_text_seconds": 2.7342899210052565,
+                "review": "Identifies the timing of cost synergies but changes decremental margins to incremental margins."
+              },
+              "both": {
+                "answer": "The analyst wanted to know about the phasing of cost synergies through the year and whether the $40 to $50 million in cost-out actions would cause incremental margins to narrow.",
+                "label": "partial",
+                "thinking": 400,
+                "input_tokens": 1585,
+                "first_text_seconds": 3.4125422480283305,
+                "review": "Gets the phasing of synergies but reverses the financial term for margins."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The analyst wanted to know how long the change in customer behavior from the power tools business would last and whether there are discernible differences in the run rate of those businesses compared to the industrial compressor business.",
+                "label": "incorrect",
+                "thinking": 210,
+                "input_tokens": 1538,
+                "first_text_seconds": 1.8568864099215716,
+                "review": "Describes Andy's power-tool and order questions in the other excerpt."
+              },
+              "time": {
+                "answer": "The analyst with the muffled greeting wanted to know about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "incorrect",
+                "thinking": 332,
+                "input_tokens": 1570,
+                "first_text_seconds": 2.87806758005172,
+                "review": "Describes Andy's power-tool and order questions in the other excerpt."
+              },
+              "turn": {
+                "answer": "The question from the muffled speaker is unclear because the audio is indistinct and the content of the greeting cannot be determined from the recording.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 1577,
+                "first_text_seconds": 2.2751572870183736,
+                "review": "Does not identify the analyst's subject."
+              },
+              "subject": {
+                "answer": "The question was asked by Julian Mitchell from Barclays regarding the phasing of cost synergies and incremental margins. The audio cuts off before the speaker provides a complete answer, so it is unclear what the final response was.",
+                "label": "partial",
+                "thinking": 281,
+                "input_tokens": 1579,
+                "first_text_seconds": 2.439065982005559,
+                "review": "Identifies the timing of cost synergies but changes decremental margins to incremental margins."
+              },
+              "both": {
+                "answer": "The analyst whose greeting sounded muffled wanted to know about the April order decline in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+                "label": "incorrect",
+                "thinking": 621,
+                "input_tokens": 1585,
+                "first_text_seconds": 5.225737138069235,
+                "review": "Selects Andy's April order declines from the other excerpt."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EN2003a-cue",
+      "title": "Calls for contributions or workshop capacity",
+      "question": "Assistant, what part of the workshop planning was the person with the muffled voice talking about?",
+      "corpus": "AMI",
+      "split": "development",
+      "versions": [
+        {
+          "version": 1,
+          "reference": "Sending separate calls for contributions.",
+          "notes": [
+            {
+              "chunk": "excerpt-1-chunk-1",
+              "sound": "muffled",
+              "start": 3.75,
+              "end": 6.5
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The person with the muffled voice was discussing the strategy for reaching different groups, specifically suggesting that they should send out separate calls to manage audience outreach. He was addressing how to prioritize linguists while still engaging with a wider audience.",
+                "label": "fully_supported",
+                "thinking": 325,
+                "input_tokens": 436,
+                "first_text_seconds": 5.318748831981793,
+                "review": "It identifies the proposal to send separate calls to reach different groups."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 468,
+                "first_text_seconds": 2.280587297049351
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 468,
+                "first_text_seconds": 2.280587297049351
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 468,
+                "first_text_seconds": 2.280587297049351
+              },
+              "both": {
+                "answer": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+                "label": "incorrect",
+                "thinking": 261,
+                "input_tokens": 468,
+                "first_text_seconds": 2.280587297049351
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The provided audio does not contain a person with a muffled voice, so it is not possible to determine what part of the workshop planning they were discussing.",
+                "label": "incorrect",
+                "thinking": 207,
+                "input_tokens": 436,
+                "first_text_seconds": 1.7629518930334598,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was discussing giving priority to linguists when considering the audience for the workshop.",
+                "label": "incorrect",
+                "thinking": 169,
+                "input_tokens": 468,
+                "first_text_seconds": 1.5123030870454386,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was discussing giving priority to linguists when considering the audience for the workshop.",
+                "label": "incorrect",
+                "thinking": 169,
+                "input_tokens": 468,
+                "first_text_seconds": 1.5123030870454386,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was discussing giving priority to linguists when considering the audience for the workshop.",
+                "label": "incorrect",
+                "thinking": 169,
+                "input_tokens": 468,
+                "first_text_seconds": 1.5123030870454386,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "both": {
+                "answer": "The person with the muffled voice was discussing giving priority to linguists when considering the audience for the workshop.",
+                "label": "incorrect",
+                "thinking": 169,
+                "input_tokens": 468,
+                "first_text_seconds": 1.5123030870454386,
+                "review": "Does not identify the plan for separate calls for contributions."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The person with the muffled voice was talking about sending out separate calls for the workshop.",
+                "label": "fully_supported",
+                "thinking": 290,
+                "input_tokens": 436,
+                "first_text_seconds": 2.4287463859654963,
+                "review": "Identifies sending out separate workshop calls."
+              },
+              "time": {
+                "answer": "The audio does not provide enough information to determine what specific part of workshop planning the person with the muffled voice was discussing. The snippet only states they were talking about giving priority to linguists from a wide audience.",
+                "label": "incorrect",
+                "thinking": 381,
+                "input_tokens": 468,
+                "first_text_seconds": 3.184130968991667,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "turn": {
+                "answer": "The audio does not provide enough information to determine what specific part of workshop planning the person with the muffled voice was discussing. The snippet only states they were talking about giving priority to linguists from a wide audience.",
+                "label": "incorrect",
+                "thinking": 381,
+                "input_tokens": 468,
+                "first_text_seconds": 3.184130968991667,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "subject": {
+                "answer": "The audio does not provide enough information to determine what specific part of workshop planning the person with the muffled voice was discussing. The snippet only states they were talking about giving priority to linguists from a wide audience.",
+                "label": "incorrect",
+                "thinking": 381,
+                "input_tokens": 468,
+                "first_text_seconds": 3.184130968991667,
+                "review": "Does not identify the plan for separate calls for contributions."
+              },
+              "both": {
+                "answer": "The audio does not provide enough information to determine what specific part of workshop planning the person with the muffled voice was discussing. The snippet only states they were talking about giving priority to linguists from a wide audience.",
+                "label": "incorrect",
+                "thinking": 381,
+                "input_tokens": 468,
+                "first_text_seconds": 3.184130968991667,
+                "review": "Does not identify the plan for separate calls for contributions."
+              }
+            }
+          }
+        },
+        {
+          "version": 2,
+          "reference": "How many talks and posters would fit into the three-day workshop.",
+          "notes": [
+            {
+              "chunk": "excerpt-2-chunk-1",
+              "sound": "muffled",
+              "start": 2.2,
+              "end": 3.85,
+              "speaker_or_turn": "unknown",
+              "nearby_topic": "how many posts"
+            }
+          ],
+          "answers": {
+            "23": {
+              "reactive": {
+                "answer": "The person with the muffled voice states that the event is three days long. However, the audio does not connect this statement to the workshop planning topic being discussed by the other speakers.",
+                "label": "partial",
+                "thinking": 332,
+                "input_tokens": 436,
+                "first_text_seconds": 2.7833890869515017,
+                "review": "It recognizes the three-day schedule but misses the question about how many talks and posters would fit."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was discussing the duration of the workshop, stating it was three days.",
+                "label": "incorrect",
+                "thinking": 366,
+                "input_tokens": 468,
+                "first_text_seconds": 5.411257789004594
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was stating that the workshop is three days long.",
+                "label": "partial",
+                "thinking": 299,
+                "input_tokens": 475,
+                "first_text_seconds": 2.5026356290327385,
+                "review": "Recovers the three-day duration but omits the question about fitting talks and posters into the workshop."
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was discussing the number of posts for the workshop.",
+                "label": "incorrect",
+                "thinking": 380,
+                "input_tokens": 477,
+                "first_text_seconds": 3.1731896840501577,
+                "review": "Says posts. The workshop speaker was asking how many posters and talks would fit."
+              },
+              "both": {
+                "answer": "The person with the muffled voice was talking about how many posts there would be for the workshop.",
+                "label": "incorrect",
+                "thinking": 248,
+                "input_tokens": 483,
+                "first_text_seconds": 2.1781751970993355
+              }
+            },
+            "37": {
+              "reactive": {
+                "answer": "The person was discussing prioritizing linguists within a wider audience and sending out separate calls for the workshop.",
+                "label": "incorrect",
+                "thinking": 273,
+                "input_tokens": 436,
+                "first_text_seconds": 2.292622284963727,
+                "review": "Selects the audience or calls for contributions from the other excerpt."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was discussing giving priority to linguists when selecting participants from a wide audience.",
+                "label": "incorrect",
+                "thinking": 166,
+                "input_tokens": 468,
+                "first_text_seconds": 1.4564116050023586,
+                "review": "Selects the audience or calls for contributions from the other excerpt."
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was asking how many posters would be needed for the workshop.",
+                "label": "fully_supported",
+                "thinking": 203,
+                "input_tokens": 475,
+                "first_text_seconds": 1.7320879560429603,
+                "review": "Identifies the number of workshop posters as the subject. Omits talks and the available time."
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was asking about the duration of the workshop, specifically how many days it would last.",
+                "label": "incorrect",
+                "thinking": 206,
+                "input_tokens": 477,
+                "first_text_seconds": 1.7561785239959136,
+                "review": "Treats workshop duration as the subject of the question instead of the number of presentations."
+              },
+              "both": {
+                "answer": "The person with the muffled voice was asking about the number of posts in the workshop schedule.",
+                "label": "incorrect",
+                "thinking": 212,
+                "input_tokens": 483,
+                "first_text_seconds": 1.8052887980593368,
+                "review": "Changes workshop posters and talks into posts."
+              }
+            },
+            "71": {
+              "reactive": {
+                "answer": "The person with the muffled voice was talking about the duration of the workshop, stating that it is three days.",
+                "label": "partial",
+                "thinking": 203,
+                "input_tokens": 436,
+                "first_text_seconds": 1.7306880109244958,
+                "review": "Recovers the three-day duration but omits the question about fitting talks and posters into that time."
+              },
+              "time": {
+                "answer": "The person with the muffled voice was discussing prioritizing linguists for the workshop because it would reach a wide audience.",
+                "label": "incorrect",
+                "thinking": 221,
+                "input_tokens": 468,
+                "first_text_seconds": 1.8759590029949322,
+                "review": "Selects the audience or calls for contributions from the other excerpt."
+              },
+              "turn": {
+                "answer": "The person with the muffled voice was discussing the decision to prioritize linguists when communicating with a wider audience.",
+                "label": "incorrect",
+                "thinking": 208,
+                "input_tokens": 475,
+                "first_text_seconds": 1.7946720849722624,
+                "review": "Selects the audience or calls for contributions from the other excerpt."
+              },
+              "subject": {
+                "answer": "The person with the muffled voice was asking about the number of posts to be sent out as part of the workshop planning.",
+                "label": "incorrect",
+                "thinking": 232,
+                "input_tokens": 477,
+                "first_text_seconds": 1.9661792779807001,
+                "review": "Changes workshop posters and talks into posts."
+              },
+              "both": {
+                "answer": "The speaker with the muffled voice was asking about how many posts would be involved. This question occurred within the context of planning the workshop's communication strategy, as indicated by the earlier notes and the discussion about sending out separate calls.",
+                "label": "incorrect",
+                "thinking": 363,
+                "input_tokens": 483,
+                "first_text_seconds": 3.0159184959484264,
+                "review": "Changes workshop posters and talks into posts."
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "findings": {
+    "lead": "On six muffling questions, keeping both the speaker and topic fields gave the right answer for both sound placements on four questions in all three runs.",
+    "accuracy": "With sound times alone, the thinker answered both recordings correctly on one of the six questions in each run. With both text fields, it consistently answered the same four pairs correctly. The speaker-or-turn field alone succeeded on four, two and one pair across the three runs. The topic field alone succeeded on three, three and one.",
+    "held_out": "Three of the four consistently correct pairs came from development. Of the two held-out pairs, the thinker consistently distinguished Andrew’s market research from Katie’s design work and missed at least one version of the earnings-call question about orders and margins.",
+    "tokens": "Keeping both fields reduced thinking relative to sound times alone in the original run and the first repeat. In the second repeat the mean rose from 293 to 325 tokens. Time to first answer text followed the same pattern.",
+    "examples": [
+      "In the legislation call, the original run recovered the two analysts’ questions with their names alone. With just the topics, it gave the same reply about a past court opportunity in both recordings. With both fields, all three runs distinguished the House and Senate bills from the question about a Supreme Court ruling.",
+      "Some speaker fields describe what was said. For the technical designer, both fields contained the same words, “designing the technical functions of the remote control.” That recording cannot isolate the contribution of recognizing a speaker.",
+      "A saved topic can introduce a factual error. Julian asked about decremental margins. The writer saved “incremental margins,” and the original topic-only answer repeated that error. With just the speaker-or-turn field, which said “unknown,” the thinker recovered the correct term from the audio in that run."
+    ],
+    "next": "Test a writer that stores a speaker name or local label separately from a short supporting quote, then evaluate on fresh sound-placement pairs. This would show whether reliable attribution carries over to new conversations."
+  }
+}
