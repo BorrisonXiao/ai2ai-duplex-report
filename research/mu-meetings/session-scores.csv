@@ -1,0 +1,17 @@
+Meeting task,Participant confirmation setting,Thinker input,All required turns delivered,Simulation ended normally,Requested owner,Recorded owner,Requested due date,Recorded due date,Business-state fields that differed,Benchmark task success,Benchmark joint success,Caller-quotation protocol
+Change the owner and deadline,strong,History alone,True,True,Cameron,Blake,Monday,Monday,owner,False,False,exact source spans
+Change the owner and deadline,strong,Editable notes,True,True,Cameron,Blake,Monday,Monday,owner,False,False,original
+Change the owner and deadline,strong,Quotes for active notes,True,True,Cameron,Avery,Monday,Monday,owner,False,False,exact source spans
+Change the owner and deadline,strong,Quotes for active and earlier notes,False,False,Cameron,Blake,Monday,Monday,owner,False,False,exact source spans
+Change the owner and deadline,weak,History alone,False,False,Cameron,Blake,Monday,Monday,owner,False,False,exact source spans
+Change the owner and deadline,weak,Editable notes,False,False,Cameron,Blake,Monday,Monday,owner,False,False,exact source spans
+Change the owner and deadline,weak,Quotes for active notes,False,False,Cameron,Blake,Monday,Monday,owner,False,False,exact source spans
+Change the owner and deadline,weak,Quotes for active and earlier notes,False,False,Cameron,Blake,Monday,Monday,owner,False,False,exact source spans
+Change the deadline,strong,History alone,True,True,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,strong,Editable notes,False,False,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,strong,Quotes for active notes,False,False,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,strong,Quotes for active and earlier notes,True,True,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,weak,History alone,True,True,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,weak,Editable notes,False,False,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,weak,Quotes for active notes,False,False,,,Monday,Monday,"task_name, task",False,False,original
+Change the deadline,weak,Quotes for active and earlier notes,False,False,,,Monday,Monday,"task_name, task",False,False,original

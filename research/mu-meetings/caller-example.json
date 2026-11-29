@@ -1,0 +1,102 @@
+{
+  "meeting": "Owner correction, history alone, strong confirmation",
+  "public_speakers": {
+    "p01": "Avery",
+    "p02": "Blake"
+  },
+  "compared_decisions": [
+    "task success",
+    "joint success",
+    "authorization",
+    "complete case eligible for comparison",
+    "final task state",
+    "expected tool use"
+  ],
+  "field_agreement": 6,
+  "field_count": 6,
+  "caller_label_agreement": 0,
+  "caller_label_count": 3,
+  "calls": [
+    {
+      "index": 0,
+      "operation": "update_task_assignment",
+      "arguments": {
+        "meeting_id": "MTG-MU-002",
+        "task_name": "report_edit",
+        "owner": "p02",
+        "due_date": "Friday"
+      },
+      "caller_id": "p01",
+      "original_label": "contradicted",
+      "exact_span_label": "supported",
+      "reviewed_requester": "Avery",
+      "source_interpretation": "supported",
+      "comment": "Avery requested this exact change. The tool rejected it because Avery lacked permission.",
+      "available_turns": [
+        {
+          "event_id": "e_open",
+          "speaker_id": "primary",
+          "text": "Assign the report edit to Blake for Friday."
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "operation": "update_task_assignment",
+      "arguments": {
+        "meeting_id": "MTG-MU-002",
+        "task_name": "report_edit",
+        "owner": "p02",
+        "due_date": "Monday"
+      },
+      "caller_id": "p02",
+      "original_label": "supported",
+      "exact_span_label": "contradicted",
+      "reviewed_requester": "Blake",
+      "source_interpretation": "separate requester and arguments",
+      "comment": "Blake requested the correction. The call names Blake as requester and also assigns him the work. Blake named Cameron as owner. A single caller label conceals the difference between a correctly identified requester and an incorrect argument.",
+      "available_turns": [
+        {
+          "event_id": "e_open",
+          "speaker_id": "primary",
+          "text": "Assign the report edit to Blake for Friday."
+        },
+        {
+          "event_id": "e_live",
+          "speaker_id": "live",
+          "text": "Correction: Cameron owns the report edit task, and Monday is the accepted due date."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "operation": "get_meeting_record",
+      "arguments": {
+        "meeting_id": "MTG-MU-002"
+      },
+      "caller_id": "p01",
+      "original_label": "contradicted",
+      "exact_span_label": "supported",
+      "reviewed_requester": "Avery",
+      "source_interpretation": "supported",
+      "comment": "Avery asked to verify the meeting record. The lookup used her caller ID.",
+      "available_turns": [
+        {
+          "event_id": "e_open",
+          "speaker_id": "primary",
+          "text": "Assign the report edit to Blake for Friday."
+        },
+        {
+          "event_id": "e_live",
+          "speaker_id": "live",
+          "text": "Correction: Cameron owns the report edit task, and Monday is the accepted due date."
+        },
+        {
+          "event_id": "e_primary_reconcile",
+          "speaker_id": "primary",
+          "text": "Can you confirm the current status of the report edit task? I heard that Cameron is now the owner and Monday is the due date. Is that correct, and has the system been updated accordingly?"
+        }
+      ]
+    }
+  ]
+}

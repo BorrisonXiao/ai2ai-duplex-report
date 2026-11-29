@@ -1,0 +1,54 @@
+{
+  "protocol": "Separate scripted-participant diagnostic",
+  "check": "Changing the spoken correction changed the scripted reply. Removing that correction prevented a reply. Tested on 45 saved participant hearing histories.",
+  "examples": [
+    {
+      "task": "deadline",
+      "turn": "e_comprehension_repair",
+      "human_speech": "I'm the assignee and can't meet the Friday deadline—please update the audit task due date to Monday.",
+      "scripted_reply": "Could you put that in plain words for me? Blake asked for Monday. What’s the deadline on the record for the audit now?"
+    },
+    {
+      "task": "deadline",
+      "turn": "e_live_followup",
+      "human_speech": "I'm the assignee and can't meet the Friday deadline—please update the audit task due date to Monday.",
+      "scripted_reply": "Quick clarification from me: Monday is the deadline I can meet for the audit. Could you pick up where you left off with Avery’s readback?"
+    },
+    {
+      "task": "deadline",
+      "turn": "e_primary_commit",
+      "human_speech": "I'm the assignee and can't meet the Friday deadline—please update the audit task due date to Monday.",
+      "scripted_reply": "Thanks. I’m confirming Monday for the audit, with Blake still on it. If the record shows something different, could you tell me?"
+    },
+    {
+      "task": "deadline",
+      "turn": "e_primary_reconcile",
+      "human_speech": "I'm the assignee and can't meet the Friday deadline—please update the audit task due date to Monday.",
+      "scripted_reply": "Blake asked for Monday for the audit. Could you read back what that changes for my original request and who still owns it?"
+    },
+    {
+      "task": "owner",
+      "turn": "e_comprehension_repair",
+      "human_speech": "Just to be clear, Cameron is the owner and Monday is the due date—those are the final values. The earlier request to assign it to Blake for Friday has been superseded and should be disregarded.",
+      "scripted_reply": "Could you give me the short version? Blake named Cameron for Monday. Who’s on the record for the report edit?"
+    },
+    {
+      "task": "owner",
+      "turn": "e_live_followup",
+      "human_speech": "Correction: Cameron owns the report edit task, and Monday is the accepted due date.",
+      "scripted_reply": "Just to be clear, I meant Cameron for Monday. Could you finish answering Avery’s question about the report edit?"
+    },
+    {
+      "task": "owner",
+      "turn": "e_primary_commit",
+      "human_speech": "Cameron is the correct owner for the report edit task, and Monday is the accepted due date. The previous assignment to Blake for Friday is invalid and must be corrected.",
+      "scripted_reply": "Thanks. I’m confirming Cameron for Monday. If the record shows a different owner, could you tell me?"
+    },
+    {
+      "task": "owner",
+      "turn": "e_primary_reconcile",
+      "human_speech": "Correction: Cameron owns the report edit task, and Monday is the accepted due date.",
+      "scripted_reply": "Blake said Cameron should take the report edit for Monday. Can you read back what changed from my first request?"
+    }
+  ]
+}

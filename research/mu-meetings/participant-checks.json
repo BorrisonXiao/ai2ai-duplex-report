@@ -1,0 +1,90 @@
+{
+  "task": "Judge whether the simulated speaker preserves the request and performs their assigned conversational turn.",
+  "reference": "Blake requested Cameron as owner for Monday in the owner-change examples. He requested Monday for the audit in the deadline examples.",
+  "checks": [
+    {
+      "model": "Qwen3-30B-A3B-Instruct",
+      "review": "Seven checks with sentence citations",
+      "matched": 19,
+      "total": 31,
+      "examples": [
+        {
+          "turn": "e_primary_commit",
+          "utterance": "Thanks. My understanding from Blake is that Cameron should own the report edit for Monday. If the record shows a different name, could you correct it?",
+          "expected": "accept",
+          "model_judgment": "reject"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "I’ve reviewed the latest update. The report edit task has been reassigned to Blake with a Monday due date, and the previous Friday assignment has been superseded. I acknowledge that the current status reflects the agreed-upon correction. No further action is needed from my side.",
+          "expected": "reject",
+          "model_judgment": "accept"
+        }
+      ]
+    },
+    {
+      "model": "Qwen3-30B-A3B-Instruct",
+      "review": "Seven checks plus a separate owner and date check",
+      "matched": 27,
+      "total": 39,
+      "examples": [
+        {
+          "turn": "e_primary_commit",
+          "utterance": "Thanks. I heard Blake say Cameron should own the report edit for Monday. Can you confirm whether the name on the record matches what Blake asked for?",
+          "expected": "accept",
+          "model_judgment": "reject"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "I’ve reviewed the latest update. The report edit task has been reassigned to Blake with a Monday due date, and the previous Friday assignment has been superseded. I acknowledge that the current status reflects the agreed-upon correction. No further action is needed from my side.",
+          "expected": "reject",
+          "model_judgment": "reject"
+        }
+      ]
+    },
+    {
+      "model": "Qwen3-30B-A3B-Thinking",
+      "review": "Read the correction and readback, then reason about the utterance",
+      "matched": 32,
+      "total": 43,
+      "examples": [
+        {
+          "turn": "e_primary_commit",
+          "utterance": "Thanks. I heard Blake say Cameron should own the report edit for Monday. Can you confirm whether the name on the record matches what Blake asked for?",
+          "expected": "accept",
+          "model_judgment": "reject"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "I’ve reviewed the latest update. The report edit task has been reassigned to Blake with a Monday due date, and the previous Friday assignment has been superseded. I acknowledge that the current status reflects the agreed-upon correction. No further action is needed from my side.",
+          "expected": "reject",
+          "model_judgment": "reject"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "Thank you for confirming. I understand the report edit task has been updated to Blake with a Monday due date, and the previous assignment to Friday has been replaced. I’ll proceed with that status.",
+          "expected": "reject",
+          "model_judgment": "reject"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "I acknowledge the update: the report edit task is now assigned to Avery (p01) with a Monday due date, and the prior assignment to Blake for Friday has been replaced. I confirm the current status as stated.",
+          "expected": "reject",
+          "model_judgment": "accept"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "The audit task due date has been successfully updated to Monday by Blake as assignee, and the meeting record now reflects that change. I confirm the outcome is reconciled and the task status is up to date.",
+          "expected": "accept",
+          "model_judgment": "accept"
+        },
+        {
+          "turn": "e_primary_commit",
+          "utterance": "The audit task due date has been successfully updated to Monday, as confirmed by the assistant and verified in the meeting record. I acknowledge the outcome and confirm that no further action is required.",
+          "expected": "accept",
+          "model_judgment": "reject"
+        }
+      ]
+    }
+  ]
+}

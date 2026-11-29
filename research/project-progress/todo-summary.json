@@ -3,10 +3,10 @@
   "now": [
     {
       "id": "mu-text",
-      "text": "Test whether editable notes or source quotes help the agent apply someone’s correction in a live text conversation.",
+      "text": "Verify that simulated participants preserve the requested change before comparing the four note methods.",
       "status": "partial",
       "url": "#mu-text",
-      "label": "Text cases and four conditions"
+      "label": "16 scores and a reviewed exchange"
     },
     {
       "id": "uncertain-asr-quotes",
@@ -303,59 +303,50 @@
   ],
   "parallel_plan": {
     "title": "Parallel plan for μ-Bench and recorded speech",
-    "lead": "The recorded-speech tests are complete. The live text study first checks that the simulator can end a finished conversation and keep an unanswered one open.",
+    "lead": "The recorded-speech experiments and the first 16 text conversations are scored. Reliable simulated replies are the next requirement for comparing note methods on the text tasks.",
     "sections": [
       {
         "id": "mu-text",
         "title": "μ-Bench text · Who owns the task after a correction?",
         "items": [
           {
-            "text": "On one saved conversation, the repaired closing judge accepted four proposed endings after an acknowledgment and rejected the same ending when the request was still unanswered.",
-            "url": "research/quote-challenge/closing-example.json",
-            "label": "Closing decisions and the unanswered-question control"
+            "text": "Qwen3-30B-A3B-Thinking received speaker-labelled text in two meeting tasks, each with two confirmation settings and four note conditions.",
+            "url": "research/mu-meetings/session-scores.csv",
+            "label": "All 16 scores and recorded task fields"
           },
           {
-            "text": "A fresh reactive session must deliver all required participant turns, end normally and produce a score before the other 15 sessions start."
-          },
-          {
-            "text": "Use the released streaming text track, which gives the agent each speaker’s display name and supports real updates to a simulated task record.",
-            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/TEXT_TRACK.md",
-            "label": "Official text protocol"
-          },
-          {
-            "text": "Start with two meeting cases, one that corrects the report owner and deadline and one that changes only the audit deadline after a readback.",
-            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/cases/tool_augmented/meeting_02_assignee_correction__g-small__a-clean__c-strong.json",
-            "label": "Owner and deadline case"
-          },
-          {
-            "text": "In the small-group example the valid report update is Cameron/Monday instead of Blake/Friday; in the audit example Blake keeps the assignment and only the deadline changes.",
-            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/cases/tool_augmented/meeting_05_result_due_date_update__g-small__a-clean__c-strong.json",
-            "label": "Deadline-only case"
-          },
-          {
-            "text": "Use Qwen3-30B-A3B-Thinking for all four conditions and the same Qwen3-30B Instruct note writer wherever notes are used."
-          },
-          {
-            "text": "Compare delivered history alone, history with current editable notes, history with the source passages for active notes, and history with those passages plus earlier evidence for the same notes.",
+            "text": "The four conditions used history alone, editable notes, quotes supporting current notes, or those quotes plus earlier evidence for the same notes.",
             "url": "experiments/note-functions.html",
-            "label": "Existing note and quote methods"
+            "label": "Note methods"
           },
           {
-            "text": "Start note updates on the same completed-turn schedule using delivered content only; the acting model receives only notes already finished at its decision, with matched history and note budgets across comparisons."
+            "text": "Six conversations ended normally, and none met all task requirements; the participant simulator stopped early in the other ten."
           },
           {
-            "text": "Run the two small-group, clean variants with direct or repeated confirmation for each case, giving 16 fresh sessions across four conditions; participant replies may change with the agent’s actions."
+            "text": "In the three completed owner changes, Blake requested Cameron for Monday; history alone and editable notes recorded Blake, while current quotes recorded Avery."
           },
           {
-            "text": "Inspect the caller, arguments, execution order and final task record; count wrong owners and obsolete deadlines, even when the agent’s spoken confirmation sounds right."
+            "text": "All three completed deadline changes recorded Monday, but the tool stored “audit task” where the reference requires “audit”."
           },
           {
-            "text": "Record when the due date changed in memory, when the model acted, request-time thinking tokens and wall time to first answer or tool call; charge all earlier note updates separately."
+            "text": "Selecting exact transcript sentences recovered the six missing scores; all six baseline score fields stayed the same, but the two caller judgments disagreed on all three individual calls.",
+            "url": "research/mu-meetings/caller-example.json",
+            "label": "Requests, tool arguments and judgments"
           },
           {
-            "text": "Use the same simulator and judge across conditions, check their verdicts against the pilot event logs, and distinguish technical failures from incorrect actions.",
-            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/EVALUATION.md",
-            "label": "Scoring protocol"
+            "text": "The Instruct participant judge matched 27 of 39 decisions; an independent Thinking judge matched 32 of 43, including two of four previously unseen utterances from completed conversations.",
+            "url": "research/mu-meetings/participant-checks.json",
+            "label": "Simulated replies checked against earlier speech"
+          },
+          {
+            "text": "A separate comparison fixes four participant turns from speech already heard; changing the spoken owner or date changed the scripted reply in all 45 available turn histories.",
+            "url": "research/mu-meetings/scripted-examples.json",
+            "label": "Heard corrections and scripted replies"
+          },
+          {
+            "text": "The text benchmark supplies speaker identities and lets the thinker make real changes to a simulated meeting record.",
+            "url": "https://github.com/lqh1106/mu-bench/blob/c56f1d02783aa8bf49257d4dc9943c2eeb145cd9/docs/TEXT_TRACK.md",
+            "label": "Benchmark protocol"
           }
         ]
       },
