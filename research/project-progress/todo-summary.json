@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "now": [
     {
       "id": "fresh-speaker-quotes",
@@ -18,9 +18,16 @@
     {
       "id": "continuity-challenging-recordings",
       "text": "Test direct quotes on more difficult recordings with overlapping voices and technical terms.",
+      "status": "complete",
+      "url": "experiments/quote-challenge.html#attribution",
+      "label": "Quote accuracy and source checks"
+    },
+    {
+      "id": "uncertain-asr-quotes",
+      "text": "Compare always saving a direct quote with falling back to the sound time when two recognizers disagree on a key term, and measure both copied errors and correct answers lost by withholding quotes.",
       "status": "pending",
-      "url": "experiments/fresh-sound-pairs.html#recovery-examples",
-      "label": "Examples and next test"
+      "url": "experiments/quote-challenge.html#next",
+      "label": "Next quote comparison"
     },
     {
       "id": "cue-note-pilot",
@@ -31,8 +38,9 @@
     {
       "id": "cue-note-attribution",
       "text": "Check whether saving the speaker’s exact words preserves names and technical terms on more recordings.",
-      "status": "pending",
-      "url": "experiments/cue-notes.html#next"
+      "status": "complete",
+      "url": "experiments/quote-challenge.html#attribution",
+      "label": "Quote accuracy and source checks"
     },
     {
       "id": "overview-foundation",

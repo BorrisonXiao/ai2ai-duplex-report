@@ -50,5 +50,5 @@ def section(numbers):
                 sections.append('</dl></details>')
             sections.append('</section>')
         sections.append('</details>')
-    sections.append('</section><p><b>Next test.</b> '+e(story['next'])+'</p></section>')
+    sections.append('</section><p><a href="quote-challenge.html">Follow-up on 12 conversations with overlapping speech and technical terms</a></p></section>')
     return ''.join(sections)
