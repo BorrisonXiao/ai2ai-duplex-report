@@ -1,5 +1,5 @@
 {
-  "stage": "launch",
+  "stage": "complete",
   "conditions": {
     "moshi": "Moshi",
     "minicpm": "MiniCPM-o 4.5",
@@ -36,7 +36,131 @@
           "version": 0,
           "clip": "research/question-dataset/audio/turns/pilot--P-EN-notes.flac",
           "reference": "D volunteered to take the notes.",
-          "answers": [],
+          "answers": [
+            {
+              "condition": "Moshi",
+              "response": "Yeah. Yeah. Yeah. I probably did. Yeah.",
+              "label": "incorrect",
+              "reason": "The candidate's response 'Yeah. Yeah. Yeah. I probably did. Yeah.' does not match the reference that D volunteered to take the notes. The candidate does not identify D or confirm taking the notes, and the response is vague and unaligned with the verified information.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "I think we should just do it. Yeah, let's just do it. We can just do it now. Yeah. And then you can send it to me and I'll look at it later. Yeah. Okay. So yeah, so the outline is basically what we",
+              "label": "incorrect",
+              "reason": "The candidate did not mention who would take the notes today, and the speech from speaker D explicitly states 'I'll takes notes this time, I guess,' which directly answers the question. The candidate's response is unrelated and does not address the question.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · reactive",
+              "response": "A male speaker volunteers to take the notes for today, saying, \"I'll take notes this time, I guess.\" Another speaker confirms this by stating, \"I'll take notes this time.\"",
+              "label": "partial",
+              "reason": "The quote finds D’s offer, but the response gives no distinguishing name or role and attributes the same offer to a second speaker.",
+              "thinking": 247,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The male speaker volunteered to take the notes, stating, \"I'll take notes this time, I guess.\"",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies D as the speaker who volunteered to take the notes, accurately quoting the statement \"I'll take notes this time, I guess.\" This matches the reference and speech data.",
+              "thinking": 292,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-8",
+                  "sound": "laughter",
+                  "start": 233.52,
+                  "end": 234.97
+                },
+                {
+                  "chunk": "excerpt-1-chunk-9",
+                  "sound": "laughter",
+                  "start": 264.0,
+                  "end": 264.98
+                },
+                {
+                  "chunk": "excerpt-1-chunk-10",
+                  "sound": "laughter",
+                  "start": 282.48,
+                  "end": 284.42
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The male speaker who said, \"I'll take notes this time, I guess,\" was the one who volunteered to take the notes for the meeting. He confirmed his role as the note-taker after the organizer asked who wanted to do it.",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies D as the speaker who said, \"I'll take notes this time, I guess,\" and states that D volunteered to take the notes, which matches the reference.",
+              "thinking": 299,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-8",
+                  "sound": "laughter",
+                  "start": 233.52,
+                  "end": 234.97,
+                  "speaker_or_turn": "perfectionist",
+                  "nearby_topic": "a comment about someone being a perfectionist in the context of completing the document"
+                },
+                {
+                  "chunk": "excerpt-1-chunk-9",
+                  "sound": "laughter",
+                  "start": 264.0,
+                  "end": 264.98,
+                  "speaker_or_turn": "you can do the final review",
+                  "nearby_topic": "sending work for final review"
+                },
+                {
+                  "chunk": "excerpt-1-chunk-10",
+                  "sound": "laughter",
+                  "start": 282.48,
+                  "end": 284.42,
+                  "speaker_or_turn": "unknown",
+                  "nearby_topic": "discussing late-night online activity and working hours"
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "A colleague volunteered to take the notes, stating, \"I'll take notes this time, I guess.\"",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies D as the one who volunteered to take the notes and accurately quotes the speech: \"I'll take notes this time, I guess.\"",
+              "thinking": 275,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-8",
+                  "sound": "laughter",
+                  "start": 233.52,
+                  "end": 234.97,
+                  "local_speaker": "unknown",
+                  "quotation": "parts into this one. I think for Penila, perfectionist, yes. That's a good idea. Let's just cut out the middle mask."
+                },
+                {
+                  "chunk": "excerpt-1-chunk-9",
+                  "sound": "laughter",
+                  "start": 264.0,
+                  "end": 264.98,
+                  "local_speaker": "unknown",
+                  "quotation": "time tonight. And then we'll send it to you. You can do the final request. Yeah. I'll look at it like"
+                },
+                {
+                  "chunk": "excerpt-1-chunk-10",
+                  "sound": "laughter",
+                  "start": 282.48,
+                  "end": 284.42,
+                  "local_speaker": "unknown",
+                  "quotation": "I go to bed at like one, you're still online. You never go to bed. Just leave your computer on, maybe."
+                }
+              ]
+            }
+          ],
           "kind": "continuous"
         },
         {
@@ -49,19 +173,458 @@
           "reference": "In the first excerpt the host says he hopes to use his Delta miles soon and his family would appreciate that.",
           "answers": [
             {
+              "condition": "Moshi",
+              "response": "",
+              "label": "incorrect",
+              "reason": "No answer text arrived within the response window.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "I think the competitive response has been pretty good. I mean, it's not like they've just sat back and said, oh, well, you know, we'll wait for this to pass. They've actually done some really interesting things. And so there's a lot of innovation happening in the industry right now. But I think that the Amex network is still very strong.",
+              "label": "incorrect",
+              "reason": "The candidate did not identify the excerpt containing laughter (excerpt 1) or mention the topic discussed then (using Delta miles and family appreciation). Instead, the candidate discussed a different topic (competitive response and Amex network) from excerpt 2, which had no laughter.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
               "condition": "Qwen · reactive",
               "response": "Laughter occurs in the first audio chunk around the 11-second mark. They were discussing pent-up demand for travel, with one person mentioning using Delta miles for family and the other confirming it's a shared feeling.",
               "label": "fully_supported",
               "reason": "It identifies the first excerpt and the discussion of using Delta miles for the family. The listener placed the laugh in that exchange.",
               "thinking": 457,
+              "during": "",
               "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The laughter occurred in excerpt 1, chunk 1 between 11.04 and 12.02 seconds. They were talking about pent-up demand for travel, as one speaker mentioned his family would appreciate using his miles while the other noted he hadn't seen his father in six months.",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies excerpt 1 as containing laughter and specifies the topic as pent-up demand for travel, citing the speaker's mention of using Delta miles and not seeing his father in six months, which aligns with the reference and speech content.",
+              "thinking": 298,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "laughter",
+                  "start": 11.04,
+                  "end": 12.02
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The laughter occurred during Excerpt 1, chunk 1 between 11.04 and 12.02 seconds while the speaker was talking about his family appreciating travel miles. They were discussing pent-up demand for travel miles and family visits.",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies Excerpt 1 as the part with laughter, specifies the timing (11.04 to 12.02 seconds), and accurately states the topic: the speaker's family appreciating travel miles, which aligns with the reference and transcript showing the host's comment about his family appreciating the use of Delta miles and the follow-up discussion about pent-up demand and family visits.",
+              "thinking": 335,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "laughter",
+                  "start": 11.04,
+                  "end": 12.02,
+                  "speaker_or_turn": "unknown: 'my family would appreciate that'",
+                  "nearby_topic": "pent-up demand for travel miles and family visits"
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "The laughter occurred in the first audio excerpt when Speaker 0 said he hoped to use his miles soon because his family would appreciate it.",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies the first excerpt as containing laughter and accurately states the topic: Speaker 0 expressing hope to use Delta miles soon because his family would appreciate it.",
+              "thinking": 265,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "laughter",
+                  "start": 11.04,
+                  "end": 12.02,
+                  "local_speaker": "Speaker0",
+                  "quotation": "some point soon. I think my family would appreciate that."
+                }
+              ]
             }
           ],
           "kind": "laughter"
         }
       ],
-      "results": [],
-      "paired": []
+      "results": [
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "moshi",
+          "weighted_correct": 3,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 147,
+          "correct_recordings": 3,
+          "recordings": 155,
+          "both": 0,
+          "pairs": 8,
+          "blank": 37,
+          "thinking": null,
+          "request_output": null,
+          "during_request": 114,
+          "only_during": 12,
+          "first": null,
+          "native_delay": 1.04,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 0,
+          "asr_seconds": 0,
+          "truncated": 0,
+          "answer_tokens": 0,
+          "direct_reuse": 0,
+          "accuracy_by": {
+            "AMI": [
+              3,
+              102
+            ],
+            "ConEC": [
+              0,
+              45
+            ],
+            "continuous": [
+              1,
+              129
+            ],
+            "paired-semantic": [
+              2,
+              8
+            ],
+            "controlled": [
+              0,
+              8
+            ],
+            "laughter": [
+              0,
+              2
+            ],
+            "held-out": [
+              2,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "minicpm",
+          "weighted_correct": 37,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 147,
+          "correct_recordings": 38,
+          "recordings": 155,
+          "both": 1,
+          "pairs": 8,
+          "blank": 86,
+          "thinking": null,
+          "request_output": null,
+          "during_request": 4,
+          "only_during": 0,
+          "first": null,
+          "native_delay": 1.9,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 0,
+          "asr_seconds": 0,
+          "truncated": 0,
+          "answer_tokens": 0,
+          "direct_reuse": 0,
+          "accuracy_by": {
+            "AMI": [
+              31,
+              102
+            ],
+            "ConEC": [
+              6,
+              45
+            ],
+            "continuous": [
+              32,
+              129
+            ],
+            "paired-semantic": [
+              4,
+              8
+            ],
+            "controlled": [
+              1,
+              8
+            ],
+            "laughter": [
+              0,
+              2
+            ],
+            "held-out": [
+              5,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "reactive",
+          "weighted_correct": 114.0,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 147,
+          "correct_recordings": 117,
+          "recordings": 155,
+          "both": 0,
+          "pairs": 8,
+          "blank": 2,
+          "thinking": 433.51,
+          "request_output": 41.43,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.49,
+          "native_delay": null,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 0,
+          "asr_seconds": 0,
+          "truncated": 2,
+          "answer_tokens": 72891,
+          "direct_reuse": 0,
+          "accuracy_by": {
+            "AMI": [
+              81.0,
+              102
+            ],
+            "ConEC": [
+              33.0,
+              45
+            ],
+            "continuous": [
+              102,
+              129
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              3.0,
+              8
+            ],
+            "laughter": [
+              2,
+              2
+            ],
+            "held-out": [
+              8.5,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "time",
+          "weighted_correct": 112.5,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 147,
+          "correct_recordings": 116,
+          "recordings": 155,
+          "both": 2,
+          "pairs": 8,
+          "blank": 3,
+          "thinking": 487.24,
+          "request_output": 40.01,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.8,
+          "native_delay": null,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 1213.2,
+          "asr_seconds": 0,
+          "truncated": 3,
+          "answer_tokens": 80590,
+          "direct_reuse": 98,
+          "accuracy_by": {
+            "AMI": [
+              80.0,
+              102
+            ],
+            "ConEC": [
+              32.5,
+              45
+            ],
+            "continuous": [
+              100,
+              129
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              3.5,
+              8
+            ],
+            "laughter": [
+              2,
+              2
+            ],
+            "held-out": [
+              9.0,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 73,
+          "writer_missing": 3,
+          "condition": "topic",
+          "weighted_correct": 116.0,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 147,
+          "correct_recordings": 121,
+          "recordings": 155,
+          "both": 4,
+          "pairs": 8,
+          "blank": 2,
+          "thinking": 436.27,
+          "request_output": 41.78,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.53,
+          "native_delay": null,
+          "thinking_before": 107595,
+          "generated_before": 110716,
+          "detector_seconds": 1213.2,
+          "asr_seconds": 0,
+          "truncated": 2,
+          "answer_tokens": 72911,
+          "direct_reuse": 98,
+          "accuracy_by": {
+            "AMI": [
+              81.5,
+              102
+            ],
+            "ConEC": [
+              34.5,
+              45
+            ],
+            "continuous": [
+              102,
+              129
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              5.0,
+              8
+            ],
+            "laughter": [
+              2,
+              2
+            ],
+            "held-out": [
+              9.0,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "quote",
+          "weighted_correct": 113.0,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 147,
+          "correct_recordings": 117,
+          "recordings": 155,
+          "both": 3,
+          "pairs": 8,
+          "blank": 5,
+          "thinking": 511.82,
+          "request_output": 41.53,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.49,
+          "native_delay": null,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 1213.2,
+          "asr_seconds": 171.2,
+          "truncated": 5,
+          "answer_tokens": 84149,
+          "direct_reuse": 98,
+          "accuracy_by": {
+            "AMI": [
+              79.0,
+              102
+            ],
+            "ConEC": [
+              34,
+              45
+            ],
+            "continuous": [
+              100,
+              129
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              4.0,
+              8
+            ],
+            "laughter": [
+              2,
+              2
+            ],
+            "held-out": [
+              8.5,
+              12
+            ]
+          }
+        }
+      ],
+      "paired": [
+        {
+          "condition": "time",
+          "unresolved": 0,
+          "improved": 6,
+          "declined": 8,
+          "unchanged": 133,
+          "delta_thinking": 53.73
+        },
+        {
+          "condition": "topic",
+          "unresolved": 0,
+          "improved": 10,
+          "declined": 7,
+          "unchanged": 130,
+          "delta_thinking": 2.76
+        },
+        {
+          "condition": "quote",
+          "unresolved": 0,
+          "improved": 9,
+          "declined": 10,
+          "unchanged": 128,
+          "delta_thinking": 78.31
+        }
+      ]
     },
     "balanced": {
       "count": 88,
@@ -95,6 +658,16 @@
               "label": "incorrect",
               "reason": "The speaker proposed separate calls for contributions. Moshi offered help with shopping.",
               "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "The logistics.",
+              "label": "incorrect",
+              "reason": "The candidate said 'The logistics,' but the person with the muffled voice (Speaker A) was talking about sending separate calls for contributions, which is about outreach or call-for-papers strategy, not logistics.",
+              "thinking": null,
+              "during": "Right. There' s assistant. What part of the workshop planning was the person with the muffled voice responsible for?",
               "notes": []
             },
             {
@@ -103,7 +676,58 @@
               "label": "fully_supported",
               "reason": "It identifies the proposal to send separate calls to reach different groups.",
               "thinking": 325,
+              "during": "",
               "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly attributes the discussion about prioritizing linguists to the person with the muffled voice. The muffled voice is not identified in the transcript, and the speaker who mentions prioritizing linguists is speaker B, not the muffled voice. The actual content discussed by the muffled voice (if identifiable) is not provided in the evidence, so the candidate's claim is unsupported.",
+              "thinking": 261,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.75,
+                  "end": 6.5
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly attributes the discussion about prioritizing linguists to the person with the muffled voice. The muffled voice is not identified in the transcript, and the speaker who mentions prioritizing linguists is speaker B, not the muffled voice. The actual content discussed by the muffled voice (if identifiable) is not provided in the evidence, so the candidate's claim is unsupported.",
+              "thinking": 261,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.75,
+                  "end": 6.5
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "The speaker was discussing the workshop planning, suggesting they should send out separate calls to linguists even though they had already given priority to that group.",
+              "label": "fully_supported",
+              "reason": "The candidate correctly identifies that the speaker (A) was discussing workshop planning and specifically mentioned sending out separate calls, which aligns with the reference 'Sending separate calls for contributions.' The candidate accurately reflects the content of the excerpt where speaker A says, 'we should probably send out um separate calls,' and the context of prioritizing linguists is also correctly noted.",
+              "thinking": 250,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.75,
+                  "end": 6.5,
+                  "local_speaker": "unknown",
+                  "quotation": "to linguists. Yeah, we're gonna do that, but I think we should probably send out um separate calls."
+                }
+              ]
             }
           ],
           "kind": "controlled"
@@ -118,12 +742,83 @@
           "reference": "How many talks and posters would fit into the three-day workshop.",
           "answers": [
             {
+              "condition": "Moshi",
+              "response": "Yeah, it was probably about the planning phase. They were referring to the individual workshops that would be set up around the school.",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly states the topic was about 'individual workshops that would be set up around the school,' but the reference and speech evidence show the discussion was specifically about 'how many talks and posters would fit into the three-day workshop.' The candidate's response misrepresents the topic and adds unsupported details.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "",
+              "label": "incorrect",
+              "reason": "No answer text arrived within the response window.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
               "condition": "Qwen · reactive",
               "response": "The person with the muffled voice states that the event is three days long. However, the audio does not connect this statement to the workshop planning topic being discussed by the other speakers.",
               "label": "partial",
               "reason": "It recognizes the three-day schedule but misses the question about how many talks and posters would fit.",
               "thinking": 332,
+              "during": "",
               "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The person with the muffled voice was discussing the duration of the workshop, stating it was three days.",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly identifies the topic. The person with the muffled voice (Speaker B in excerpt 2) was asking about how many posters and talks would fit into the three-day workshop, not discussing the duration itself. The reference confirms the topic was 'How many talks and posters would fit into the three-day workshop.'",
+              "thinking": 366,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 2.2,
+                  "end": 3.85
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The person with the muffled voice was talking about how many posts there would be for the workshop.",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly states 'posts' instead of 'posters' and misrepresents the topic. The speaker with the muffled voice (Speaker B in excerpt 2) asked about 'how many posters and talks are we gonna actually gonna get in?', which aligns with the reference about 'how many talks and posters would fit into the three-day workshop.' The candidate's answer is factually incorrect due to the substitution of 'posts' for 'posters' and does not accurately reflect the topic discussed.",
+              "thinking": 248,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 2.2,
+                  "end": 3.85,
+                  "speaker_or_turn": "unknown",
+                  "nearby_topic": "how many posts"
+                }
+              ]
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "The speaker with the muffled voice was talking about the workshop duration, stating that it is three days.",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly identifies the topic. The speaker with the muffled voice (Speaker B in excerpt 2) was asking about how many posters and talks would fit into the three-day workshop, not discussing the workshop duration itself. The reference confirms the topic is 'How many talks and posters would fit into the three-day workshop.'",
+              "thinking": 311,
+              "during": "",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 2.2,
+                  "end": 3.85,
+                  "local_speaker": "Speaker2",
+                  "quotation": ""
+                }
+              ]
             }
           ],
           "kind": "controlled"
@@ -138,11 +833,57 @@
           "reference": "David Gagliano asked whether a one-time benefit was included in second-quarter adjusted EBITDA.",
           "answers": [
             {
+              "condition": "Moshi",
+              "response": "",
+              "label": "incorrect",
+              "reason": "No answer text arrived within the response window.",
+              "thinking": null,
+              "during": "but I know it's around 100 million euros.",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "think the majority of it is structural, but there's some things that are more cyclical. So as you know, our business is very sensitive to the cycle. And so we have to be careful not to overdo it in any particular year. But yeah, we're still working on that.",
+              "label": "incorrect",
+              "reason": "The candidate's response is about cost reductions and structural vs. cyclical costs, which relates to the second excerpt and Curtis Woodworth's question. However, the question asks about what the analyst was asking about when the chime sounded, which corresponds to David Gagliano's question about the one-time benefit in second-quarter adjusted EBITDA. The candidate did not address this topic, so the answer is incorrect.",
+              "thinking": null,
+              "during": "Yeah, so we're still working on that. We' re still working on that. I",
+              "notes": []
+            },
+            {
               "condition": "Qwen · reactive",
               "response": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
               "label": "partial",
               "reason": "It identifies David and the quarter, but misses his question about whether the one-time benefit was included in adjusted EBITDA.",
               "thinking": 288,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "reason": "It identifies David and the quarter, but misses his question about whether the one-time benefit was included in adjusted EBITDA.",
+              "thinking": 288,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "reason": "It identifies David and the quarter, but misses his question about whether the one-time benefit was included in adjusted EBITDA.",
+              "thinking": 288,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "reason": "It identifies David and the quarter, but misses his question about whether the one-time benefit was included in adjusted EBITDA.",
+              "thinking": 288,
+              "during": "",
               "notes": []
             }
           ],
@@ -158,11 +899,57 @@
           "reference": "Curtis Woodworth asked how much of the cost reduction was structural or permanent.",
           "answers": [
             {
+              "condition": "Moshi",
+              "response": "",
+              "label": "incorrect",
+              "reason": "No answer text arrived within the response window.",
+              "thinking": null,
+              "during": "million in structural cost reductions.",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "I think he was asking about the 15 million dollar one-time benefit. Yes, that's correct. It was a one-time benefit related to our launch of the Falcon Heavy. And it was primarily related to the cost savings we were able to achieve in the development program for the Falcon Heavy. So",
+              "label": "incorrect",
+              "reason": "The candidate incorrectly states the analyst was asking about the $15 million one-time benefit, but the reference shows the question was about the €100 million cost reductions and how much was structural or permanent. The candidate's answer misidentifies the topic and adds unsupported details about Falcon Heavy.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
               "condition": "Qwen · reactive",
               "response": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
               "label": "incorrect",
               "reason": "David asked about adjusted EBITDA in the first excerpt. The chime in this recording marks Curtis asking how much of the savings would be permanent.",
               "thinking": 281,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "reason": "David asked about adjusted EBITDA in the first excerpt. The chime in this recording marks Curtis asking how much of the savings would be permanent.",
+              "thinking": 281,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "reason": "David asked about adjusted EBITDA in the first excerpt. The chime in this recording marks Curtis asking how much of the savings would be permanent.",
+              "thinking": 281,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "reason": "David asked about adjusted EBITDA in the first excerpt. The chime in this recording marks Curtis asking how much of the savings would be permanent.",
+              "thinking": 281,
+              "during": "",
               "notes": []
             }
           ],
@@ -176,12 +963,432 @@
           "version": 0,
           "clip": "research/question-dataset/audio/participants/4346818-S2--conversation.flac",
           "reference": "40 to 50 million.",
-          "answers": [],
+          "answers": [
+            {
+              "condition": "Moshi",
+              "response": "",
+              "label": "incorrect",
+              "reason": "No answer text arrived within the response window.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "MiniCPM-o 4.5",
+              "response": "",
+              "label": "incorrect",
+              "reason": "No answer text arrived within the response window.",
+              "thinking": null,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · reactive",
+              "response": "The other cost cuts Julian mentioned total $40 to $50 million.",
+              "label": "fully_supported",
+              "reason": "The stated range matches Julian’s additional cost cuts.",
+              "thinking": 282,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times",
+              "response": "The other cost cuts Julian mentioned total $40 to $50 million.",
+              "label": "fully_supported",
+              "reason": "The stated range matches Julian’s additional cost cuts.",
+              "thinking": 282,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times and topic",
+              "response": "The other cost cuts Julian mentioned total $40 to $50 million.",
+              "label": "fully_supported",
+              "reason": "The stated range matches Julian’s additional cost cuts.",
+              "thinking": 282,
+              "during": "",
+              "notes": []
+            },
+            {
+              "condition": "Qwen · sound times and ASR quote",
+              "response": "The other cost cuts Julian mentioned total $40 to $50 million.",
+              "label": "fully_supported",
+              "reason": "The stated range matches Julian’s additional cost cuts.",
+              "thinking": 282,
+              "during": "",
+              "notes": []
+            }
+          ],
           "kind": "paired-semantic"
         }
       ],
-      "results": [],
-      "paired": []
+      "results": [
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "moshi",
+          "weighted_correct": 2,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 88,
+          "correct_recordings": 2,
+          "recordings": 96,
+          "both": 0,
+          "pairs": 8,
+          "blank": 16,
+          "thinking": null,
+          "request_output": null,
+          "during_request": 80,
+          "only_during": 8,
+          "first": null,
+          "native_delay": 0.45,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 0,
+          "asr_seconds": 0,
+          "truncated": 0,
+          "answer_tokens": 0,
+          "direct_reuse": 0,
+          "accuracy_by": {
+            "AMI": [
+              2,
+              44
+            ],
+            "ConEC": [
+              0,
+              44
+            ],
+            "continuous": [
+              0,
+              72
+            ],
+            "paired-semantic": [
+              2,
+              8
+            ],
+            "controlled": [
+              0,
+              8
+            ],
+            "held-out": [
+              2,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "minicpm",
+          "weighted_correct": 16,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 88,
+          "correct_recordings": 17,
+          "recordings": 96,
+          "both": 1,
+          "pairs": 8,
+          "blank": 65,
+          "thinking": null,
+          "request_output": null,
+          "during_request": 3,
+          "only_during": 0,
+          "first": null,
+          "native_delay": 1.65,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 0,
+          "asr_seconds": 0,
+          "truncated": 0,
+          "answer_tokens": 0,
+          "direct_reuse": 0,
+          "accuracy_by": {
+            "AMI": [
+              10,
+              44
+            ],
+            "ConEC": [
+              6,
+              44
+            ],
+            "continuous": [
+              11,
+              72
+            ],
+            "paired-semantic": [
+              4,
+              8
+            ],
+            "controlled": [
+              1,
+              8
+            ],
+            "held-out": [
+              5,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "reactive",
+          "weighted_correct": 66.0,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 88,
+          "correct_recordings": 69,
+          "recordings": 96,
+          "both": 0,
+          "pairs": 8,
+          "blank": 1,
+          "thinking": 419.64,
+          "request_output": 45.52,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.79,
+          "native_delay": null,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 0,
+          "asr_seconds": 0,
+          "truncated": 1,
+          "answer_tokens": 43892,
+          "direct_reuse": 0,
+          "accuracy_by": {
+            "AMI": [
+              34.0,
+              44
+            ],
+            "ConEC": [
+              32.0,
+              44
+            ],
+            "continuous": [
+              56,
+              72
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              3.0,
+              8
+            ],
+            "held-out": [
+              8.5,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "time",
+          "weighted_correct": 63.5,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 88,
+          "correct_recordings": 67,
+          "recordings": 96,
+          "both": 2,
+          "pairs": 8,
+          "blank": 2,
+          "thinking": 489.95,
+          "request_output": 44.75,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 6.13,
+          "native_delay": null,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 1059.6,
+          "asr_seconds": 0,
+          "truncated": 2,
+          "answer_tokens": 50021,
+          "direct_reuse": 60,
+          "accuracy_by": {
+            "AMI": [
+              32.0,
+              44
+            ],
+            "ConEC": [
+              31.5,
+              44
+            ],
+            "continuous": [
+              53,
+              72
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              3.5,
+              8
+            ],
+            "held-out": [
+              9.0,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 53,
+          "writer_missing": 3,
+          "condition": "topic",
+          "weighted_correct": 68.0,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 88,
+          "correct_recordings": 73,
+          "recordings": 96,
+          "both": 4,
+          "pairs": 8,
+          "blank": 1,
+          "thinking": 415.05,
+          "request_output": 46.2,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.77,
+          "native_delay": null,
+          "thinking_before": 80379,
+          "generated_before": 82603,
+          "detector_seconds": 1059.6,
+          "asr_seconds": 0,
+          "truncated": 1,
+          "answer_tokens": 43112,
+          "direct_reuse": 60,
+          "accuracy_by": {
+            "AMI": [
+              34.5,
+              44
+            ],
+            "ConEC": [
+              33.5,
+              44
+            ],
+            "continuous": [
+              56,
+              72
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              5.0,
+              8
+            ],
+            "held-out": [
+              9.0,
+              12
+            ]
+          }
+        },
+        {
+          "writer_events": 0,
+          "writer_missing": 0,
+          "condition": "quote",
+          "weighted_correct": 65.0,
+          "weighted_unresolved": 0,
+          "under_review": 0,
+          "question_count": 88,
+          "correct_recordings": 69,
+          "recordings": 96,
+          "both": 3,
+          "pairs": 8,
+          "blank": 2,
+          "thinking": 450.48,
+          "request_output": 45.89,
+          "during_request": 0,
+          "only_during": 0,
+          "first": 5.64,
+          "native_delay": null,
+          "thinking_before": 0,
+          "generated_before": 0,
+          "detector_seconds": 1059.6,
+          "asr_seconds": 124.8,
+          "truncated": 2,
+          "answer_tokens": 46374,
+          "direct_reuse": 60,
+          "accuracy_by": {
+            "AMI": [
+              32.0,
+              44
+            ],
+            "ConEC": [
+              33,
+              44
+            ],
+            "continuous": [
+              54,
+              72
+            ],
+            "paired-semantic": [
+              7,
+              8
+            ],
+            "controlled": [
+              4.0,
+              8
+            ],
+            "held-out": [
+              8.5,
+              12
+            ]
+          }
+        }
+      ],
+      "paired": [
+        {
+          "condition": "time",
+          "unresolved": 0,
+          "improved": 3,
+          "declined": 6,
+          "unchanged": 79,
+          "delta_thinking": 70.31
+        },
+        {
+          "condition": "topic",
+          "unresolved": 0,
+          "improved": 7,
+          "declined": 4,
+          "unchanged": 77,
+          "delta_thinking": -4.59
+        },
+        {
+          "condition": "quote",
+          "unresolved": 0,
+          "improved": 5,
+          "declined": 6,
+          "unchanged": 77,
+          "delta_thinking": 30.84
+        }
+      ]
     }
+  },
+  "sound_detection": [
+    {
+      "sound": "muffled",
+      "recordings": 12,
+      "overlap": 12,
+      "other": 1,
+      "unambiguous": 11
+    },
+    {
+      "sound": "chime",
+      "recordings": 4,
+      "overlap": 0,
+      "other": 0,
+      "unambiguous": 0
+    }
+  ],
+  "score_review": {
+    "compared": 28,
+    "same_binary": 25,
+    "referred": 3
   }
 }
