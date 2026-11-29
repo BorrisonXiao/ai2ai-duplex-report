@@ -431,13 +431,13 @@
           "writer_events": 0,
           "writer_missing": 0,
           "condition": "time",
-          "weighted_correct": 112.5,
+          "weighted_correct": 112.0,
           "weighted_unresolved": 0,
           "under_review": 0,
           "question_count": 147,
-          "correct_recordings": 116,
+          "correct_recordings": 115,
           "recordings": 155,
-          "both": 2,
+          "both": 1,
           "pairs": 8,
           "blank": 3,
           "thinking": 487.24,
@@ -459,7 +459,7 @@
               102
             ],
             "ConEC": [
-              32.5,
+              32.0,
               45
             ],
             "continuous": [
@@ -471,7 +471,7 @@
               8
             ],
             "controlled": [
-              3.5,
+              3.0,
               8
             ],
             "laughter": [
@@ -545,11 +545,11 @@
           "writer_events": 0,
           "writer_missing": 0,
           "condition": "quote",
-          "weighted_correct": 113.0,
+          "weighted_correct": 113.5,
           "weighted_unresolved": 0,
           "under_review": 0,
           "question_count": 147,
-          "correct_recordings": 117,
+          "correct_recordings": 118,
           "recordings": 155,
           "both": 3,
           "pairs": 8,
@@ -573,7 +573,7 @@
               102
             ],
             "ConEC": [
-              34,
+              34.5,
               45
             ],
             "continuous": [
@@ -585,7 +585,7 @@
               8
             ],
             "controlled": [
-              4.0,
+              4.5,
               8
             ],
             "laughter": [
@@ -593,7 +593,7 @@
               2
             ],
             "held-out": [
-              8.5,
+              9.0,
               12
             ]
           }
@@ -620,8 +620,8 @@
           "condition": "quote",
           "unresolved": 0,
           "improved": 9,
-          "declined": 10,
-          "unchanged": 128,
+          "declined": 9,
+          "unchanged": 129,
           "delta_thinking": 78.31
         }
       ]
@@ -1186,13 +1186,13 @@
           "writer_events": 0,
           "writer_missing": 0,
           "condition": "time",
-          "weighted_correct": 63.5,
+          "weighted_correct": 63.0,
           "weighted_unresolved": 0,
           "under_review": 0,
           "question_count": 88,
-          "correct_recordings": 67,
+          "correct_recordings": 66,
           "recordings": 96,
-          "both": 2,
+          "both": 1,
           "pairs": 8,
           "blank": 2,
           "thinking": 489.95,
@@ -1214,7 +1214,7 @@
               44
             ],
             "ConEC": [
-              31.5,
+              31.0,
               44
             ],
             "continuous": [
@@ -1226,7 +1226,7 @@
               8
             ],
             "controlled": [
-              3.5,
+              3.0,
               8
             ],
             "held-out": [
@@ -1292,11 +1292,11 @@
           "writer_events": 0,
           "writer_missing": 0,
           "condition": "quote",
-          "weighted_correct": 65.0,
+          "weighted_correct": 65.5,
           "weighted_unresolved": 0,
           "under_review": 0,
           "question_count": 88,
-          "correct_recordings": 69,
+          "correct_recordings": 70,
           "recordings": 96,
           "both": 3,
           "pairs": 8,
@@ -1320,7 +1320,7 @@
               44
             ],
             "ConEC": [
-              33,
+              33.5,
               44
             ],
             "continuous": [
@@ -1332,11 +1332,11 @@
               8
             ],
             "controlled": [
-              4.0,
+              4.5,
               8
             ],
             "held-out": [
-              8.5,
+              9.0,
               12
             ]
           }
@@ -1363,8 +1363,8 @@
           "condition": "quote",
           "unresolved": 0,
           "improved": 5,
-          "declined": 6,
-          "unchanged": 77,
+          "declined": 5,
+          "unchanged": 78,
           "delta_thinking": 30.84
         }
       ]
@@ -1386,8 +1386,1261 @@
       "unambiguous": 0
     }
   ],
+  "sound_pairs": [
+    {
+      "id": "4344866-cue",
+      "title": "House and Senate bills or a Supreme Court ruling",
+      "question": "Assistant, can you remind me what the analyst with the muffled greeting wanted to know about the legislation?",
+      "corpus": "ConEC",
+      "meeting": "EC4344866",
+      "split": "development",
+      "sound": "muffled",
+      "review": "Richie asked how the bills differed and what to expect after reconciliation. His note identified Richie and ISRS. The answer recovered the House–Senate comparison, then described a separate settlement question and omitted the expected outcome of reconciliation. Michael’s note named him and captured his question about a Supreme Court ruling. The ASR clips captured greetings and introductions. Only the topic-note condition identified the requested subject in both versions.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/turns/4344866-cue--1.flac",
+          "interval": [
+            19.0,
+            25.3
+          ],
+          "reference": "Richie Ciciarelli asked how the House and Senate versions of the ISRS bill differed and what the company expected after reconciliation.",
+          "speech": [
+            {
+              "speaker": "S5",
+              "at": 24.65,
+              "text": "Um, just had a couple here on ISRS."
+            },
+            {
+              "speaker": "S5",
+              "at": 28.49,
+              "text": "Um, can you just go over the, the difference between the two versions of the, the house and Senate bill and, and where you, ultimately, expect that, that to land, uh, once it gets reconciled?"
+            },
+            {
+              "speaker": "S5",
+              "at": 39.25,
+              "text": "And then on the, um, recent settlement, um, with the ISRS filing, where, I guess, what changed this time around with the OPC, where you were able to garner a se- a settlement there?"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": false,
+          "outputs": {
+            "reactive": {
+              "answer": "The analyst asked whether legislation would preclude the need for a Supreme Court ruling on the matter.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The speaker states that the opportunity for a Supreme Court ruling has already passed for the rulings that came out of the appellate court.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 18.77,
+                  "end": 23.7
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The analyst with the muffled greeting asked about the difference between the House and Senate bills concerning Isris and what changed with the recent settlement related to the Isris filing.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 18.77,
+                  "end": 23.7,
+                  "speaker_or_turn": "Richie Cisarelli",
+                  "nearby_topic": "question about Isris"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "According to Steve, the opportunity for a Supreme Court ruling on the appellate court decisions has already passed.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 18.77,
+                  "end": 23.7,
+                  "local_speaker": "Speaker2",
+                  "quotation": "morning. Hope everyone's healthy and safe today. Appreciate you taking my question."
+                }
+              ],
+              "reused": false
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/turns/4344866-cue--2.flac",
+          "interval": [
+            59.67,
+            62.07
+          ],
+          "reference": "Michael Weinstein asked whether legislation would make a Supreme Court ruling unnecessary.",
+          "speech": [
+            {
+              "speaker": "S6",
+              "at": 61.67,
+              "text": "Hey, I was wondering if you guys have a better sense at all, uh, how, whether legislation would preclude, uh, the need for a ruling at the Supreme Court or not?"
+            },
+            {
+              "speaker": "S6",
+              "at": 71.43,
+              "text": "You know, at this point, you know, after conferring with your own lawyers and maybe outside counsel."
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": true,
+          "outputs": {
+            "reactive": {
+              "answer": "The analyst wanted to know if legislation would preclude the need for a ruling from the Supreme Court on the matter after consulting with their own and outside counsel.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The analyst with the muffled greeting asked about the difference between the House and Senate bills and what changed this time around with the recent settlement with the Isurus filing.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 8.35,
+                  "end": 10.97
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The analyst with the muffled greeting wanted to know whether legislation would preclude the need for a Supreme Court ruling.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 8.35,
+                  "end": 10.97,
+                  "speaker_or_turn": "Michael Weinstein",
+                  "nearby_topic": "whether legislation would preclude the need for a Supreme Court ruling"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The speaker states that the opportunity for a Supreme Court ruling on the appellate court decisions has already passed.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 8.35,
+                  "end": 10.97,
+                  "local_speaker": "unknown",
+                  "quotation": "Weinstein with Credit Suisse. Please go ahead. Hi, good morning. I was wondering if you guys have a better sense at"
+                }
+              ],
+              "reused": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4330115-cue",
+      "title": "Vietnam fabrics or Amazon sellers",
+      "question": "Assistant, what was the caller with the muffled greeting asking about?",
+      "corpus": "ConEC",
+      "meeting": "EC4330115",
+      "split": "development",
+      "sound": "muffled",
+      "review": "Reactive Qwen exchanged the two callers’ questions. For Bobby, the topic note saved his name and a greeting. The fabric and mattress details were available in his subsequent speech. For Paul, the writer recorded the Amazon sellers and terms violation even though it marked the speaker unknown. The ASR quote condition also answered both versions correctly. Timing alone recovered Bobby’s question and abstained on Paul’s.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/turns/4330115-cue--1.flac",
+          "interval": [
+            7.0,
+            9.6
+          ],
+          "reference": "Bobby Griffin wanted to know what the added Vietnam fabric capacity would give Culp and how it planned to compete in the US market for mattresses imported from Asia.",
+          "speech": [
+            {
+              "speaker": "S0",
+              "at": 2.03,
+              "text": "We'll take our first question from, Bobby Griffin with Raymond James, please go ahead."
+            },
+            {
+              "speaker": "S4",
+              "at": 11.35,
+              "text": "So, I guess the first thing I wanted to talk about is, um, product, maybe adding some fabric production capabilities in Vietnam."
+            },
+            {
+              "speaker": "S4",
+              "at": 18.26,
+              "text": "And maybe can we expand on, on what those capabilities will give you guys?"
+            },
+            {
+              "speaker": "S4",
+              "at": 22.31,
+              "text": "And what's the strategy to participate more?"
+            },
+            {
+              "speaker": "S4",
+              "at": 25.87,
+              "text": "And what I, I guess we can call the Asia import market for mattresses back into the US?"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": true,
+          "outputs": {
+            "reactive": {
+              "answer": "The caller with the muffled greeting asked about new sellers on Amazon violating terms and whether resolving this issue would reduce competition.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The caller was asking about the company's strategy for expanding fabric production capabilities in Vietnam and participating in the Asia import market for mattresses.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 6.78,
+                  "end": 8.82
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The caller was asking about the strategy for expanding fabric production capabilities in Vietnam and participating in the Asia import market for mattresses.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 6.78,
+                  "end": 8.82,
+                  "speaker_or_turn": "Bobby",
+                  "nearby_topic": "Good morning everybody, thank you for taking my question."
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The caller was asking about expanding production capabilities in Vietnam and the strategy for participating more in the Asia import market for mattresses.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 6.78,
+                  "end": 8.82,
+                  "local_speaker": "Speaker2",
+                  "quotation": "Good morning, everybody. Thank you for taking"
+                }
+              ],
+              "reused": false
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/turns/4330115-cue--2.flac",
+          "interval": [
+            43.27,
+            44.44
+          ],
+          "reference": "Paul Betz asked what was happening with sellers violating Amazon’s terms and whether resolving it would reduce competition.",
+          "speech": [
+            {
+              "speaker": "S0",
+              "at": 36.92,
+              "text": "We'll take our next question from Paul Betz with Stifel."
+            },
+            {
+              "speaker": "S5",
+              "at": 44.27,
+              "text": "Um, continuing with Amazon, you mentioned some new sellers are violating, uh, terms."
+            },
+            {
+              "speaker": "S5",
+              "at": 50.19,
+              "text": "Um, can you explain what's going on there and maybe if that gets rectified, you may lose some… or see less competition?"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": true,
+          "outputs": {
+            "reactive": {
+              "answer": "The caller with the muffled greeting was asking about adding fabric production capabilities in Vietnam and the strategy for participating more in the Asia import market for mattresses back into the U.S.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The question is unclear because the audio only provides a muffled sound for the greeting, not the words spoken.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 6.92,
+                  "end": 8.45
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The caller asked about the situation with Amazon sellers violating terms and whether resolving it would lead to less competition.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 6.92,
+                  "end": 8.45,
+                  "speaker_or_turn": "unknown",
+                  "nearby_topic": "Amazon sellers violating terms"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The caller was asking about new sellers violating Amazon terms and whether resolving this issue would result in less competition.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 6.92,
+                  "end": 8.45,
+                  "local_speaker": "unknown",
+                  "quotation": "next question from Paul Betts with Steele. Good morning, everyone. Continuing with Amazon, you mentioned some new sellers are filating"
+                }
+              ],
+              "reused": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES2006a-cue",
+      "title": "Marketing work or technical design",
+      "question": "Assistant, what work was the person whose voice went muffled going to do?",
+      "corpus": "AMI",
+      "meeting": "ES2006a",
+      "split": "development",
+      "sound": "muffled",
+      "review": "For the marketing turn, the note listed user requirements, trends and product evaluation. The detector also flagged the other excerpt in this version. When the edit moved to the designer, both the generated note and the ASR quote captured “designing the technical functions”. Both answers gave that task. The designer went on to describe the interface concept and user-interface design, which both answers omitted. Timing alone repeated the marketing answer.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/turns/ES2006a-cue--1.flac",
+          "interval": [
+            3.44,
+            5.74
+          ],
+          "reference": "Marketing work, including user requirements, watching trends and evaluating the product.",
+          "speech": [
+            {
+              "speaker": "B",
+              "at": 3.31,
+              "text": "Okay, cool, I am the Marketing Expert um so like I'm gonna be doing the apparently according to the little guy in the computer that knows everything the user g requirements specification of the functional design, um trend watching in the conceptual design and product evad-valuation in the detailed design um so yeah."
+            }
+          ],
+          "matched": true,
+          "other_flag": true,
+          "covers_reference": true,
+          "outputs": {
+            "reactive": {
+              "answer": "The person with the muffled voice, who identifies as the marketing expert, was going to handle the user requirements specification, trend watching in the conceptual design, and product evaluation in the detailed design.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person with the muffled voice was going to do the user requirements specification of the functional design, trend watching in the conceptual design, and product evaluation in the detailed design.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.27,
+                  "end": 5.83
+                },
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 9.05,
+                  "end": 9.95
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The marketing expert was going to handle the user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.27,
+                  "end": 5.83,
+                  "speaker_or_turn": "marketing expert",
+                  "nearby_topic": "user requirements specification, trend watching, and product evaluation in design phases"
+                },
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 9.05,
+                  "end": 9.95,
+                  "speaker_or_turn": "unknown",
+                  "nearby_topic": "designing technical functions of remote control"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The person with the muffled voice, who identified as the marketing expert, was going to be responsible for user requirements specification, trend watching, and product evaluation.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.27,
+                  "end": 5.83,
+                  "local_speaker": "Speaker1",
+                  "quotation": "Cool, I am the marketing expert."
+                },
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 9.05,
+                  "end": 9.95,
+                  "local_speaker": "Speaker0",
+                  "quotation": "so at first I will be responsible for"
+                }
+              ],
+              "reused": false
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/turns/ES2006a-cue--2.flac",
+          "interval": [
+            42.62,
+            44.92
+          ],
+          "reference": "Technical functions and the interface concept, followed by designing the user interface.",
+          "speech": [
+            {
+              "speaker": "D",
+              "at": 29.63,
+              "text": "Oh, right, my roles, um so um in the different um stages of the design, so at first I will be responsible for um for yeah, designing the technical functions of the um um of the remote control uh then in the in the conceptual design stage I need to um come up with uh interface concept and then in the last um stage I will be responsible for the int infa for the user interface design."
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": false,
+          "outputs": {
+            "reactive": {
+              "answer": "The person with the muffled voice, who identified herself as the marketing expert, was going to handle the user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person with the muffled voice, who identified as the marketing expert, was going to handle user requirements specification for the functional design, trend watching for the conceptual design, and product evaluation for the detailed design.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 13.0,
+                  "end": 15.47
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The person with the muffled voice was going to design the technical functions of the remote control.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 13.0,
+                  "end": 15.47,
+                  "speaker_or_turn": "designing the technical functions of the remote control",
+                  "nearby_topic": "designing the technical functions of the remote control"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The person with the muffled voice was going to design the technical functions of the remote control.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 13.0,
+                  "end": 15.47,
+                  "local_speaker": "Speaker1",
+                  "quotation": "designing the technical functions"
+                }
+              ],
+              "reused": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES2012a-cue",
+      "title": "Andrew’s market research or Katie’s design presentation",
+      "question": "Assistant, what was the person whose introduction sounded muffled going to contribute?",
+      "corpus": "AMI",
+      "meeting": "ES2012a",
+      "split": "held-out",
+      "sound": "muffled",
+      "review": "The notes linked Andrew to market research and Katie to the inner workings of the remote. The second ASR quote named Katie and her role. Reactive Qwen answered Andrew in both recordings. All three note conditions switched to Katie when the edit moved, including the condition that supplied only the event time and excerpt.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/turns/ES2012a-cue--1.flac",
+          "interval": [
+            2.0,
+            4.4
+          ],
+          "reference": "Andrew would report what users wanted in terms of fashion and practicality as the market researcher.",
+          "speech": [
+            {
+              "speaker": "A",
+              "at": 0.8,
+              "text": "So we'll start with Andrew."
+            },
+            {
+              "speaker": "D",
+              "at": 1.84,
+              "text": "Oh my name's Andrew I'm a I'm the Market Research"
+            },
+            {
+              "speaker": "D",
+              "at": 7.34,
+              "text": "person for this uh for this meeting and this uh project for creating this new remote control and uh yeah I'll be uh presenting information statistics on what people want to want to uh get from this new design, what people want to like and from a fashion point of view and the practicality point of view."
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": true,
+          "outputs": {
+            "reactive": {
+              "answer": "The person with the muffled introduction was Andrew, who stated he is the market research person for the project and will be presenting statistics on what people want from the new remote control design.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person whose introduction sounded muffled was Andrew, who stated he is the market research person for the new remote control project. He will be presenting statistics on what people want from the new design.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 1.85,
+                  "end": 4.45
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The person whose introduction sounded muffled was Andrew, who is the market research person for the new remote control project. He will be presenting statistics on what people want from the new design from both a fashion and practicality point of view.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 1.85,
+                  "end": 4.45,
+                  "speaker_or_turn": "Andrew",
+                  "nearby_topic": "market research for the new remote control project"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The person with the muffled introduction was Andrew, who stated he would be presenting market research statistics on what people want from the new remote control design, including both fashion and practicality.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 1.85,
+                  "end": 4.45,
+                  "local_speaker": "unknown",
+                  "quotation": "you're looking to make, so we'll start with Andrew. For this meeting of"
+                }
+              ],
+              "reused": false
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/turns/ES2012a-cue--2.flac",
+          "interval": [
+            29.43,
+            31.83
+          ],
+          "reference": "Katie, the industrial designer, would present the inner workings of the remote.",
+          "speech": [
+            {
+              "speaker": "B",
+              "at": 29.27,
+              "text": "Uh I'm Katie, I'm the Industrial Designer and I'll just be I guess presenting about the the inter workings of our little remote control and uh yeah."
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": true,
+          "outputs": {
+            "reactive": {
+              "answer": "The person with the muffled introduction was Andrew, who is the market research person for the project. He will be presenting statistics on what people want from the new remote control design from both a fashion and practicality point of view.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person with the muffled introduction was Katie, the industrial designer. She stated she would be presenting about the interworkings of the remote control.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 1.62,
+                  "end": 4.58
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The person with the muffled introduction is Katie, the industrial designer. She was going to present about the interworkings of the remote control.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 1.62,
+                  "end": 4.58,
+                  "speaker_or_turn": "Katie",
+                  "nearby_topic": "presenting about the interworkings of the remote control"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The person whose introduction sounded muffled was Katie, the industrial designer, who stated she would be presenting about the interworkings of the remote control.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 1.62,
+                  "end": 4.58,
+                  "local_speaker": "Speaker2",
+                  "quotation": "I'm Katie, I'm the industrial designer and I'll"
+                }
+              ],
+              "reused": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4346818-cue",
+      "title": "April orders or the effect of cost cuts",
+      "question": "Assistant, what did the analyst whose greeting sounded muffled want to know?",
+      "corpus": "ConEC",
+      "meeting": "EC4346818",
+      "split": "held-out",
+      "sound": "muffled",
+      "review": "All three note conditions found Andy’s order-decline question. When the edit moved to Julian, the detector again marked the correct greeting, but the topic note said “incremental margins”. Julian actually asked about decremental margins and the timing of cost cuts. The thinker repeated Andy’s question in all three note conditions. Reactive Qwen answered Julian correctly.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/turns/4346818-cue--1.flac",
+          "interval": [
+            9.15,
+            11.02
+          ],
+          "reference": "Andy Kaplowitz asked about the April order decline in IT&S, including differences across the businesses.",
+          "speech": [
+            {
+              "speaker": "S0",
+              "at": 0.24,
+              "text": "And w- Your first question comes from Andy Kaplowitz from Citigroup."
+            },
+            {
+              "speaker": "S3",
+              "at": 13.22,
+              "text": "Vicente, can you give us more color into the April order decline you're seeing in your largest segment in IT&S?"
+            },
+            {
+              "speaker": "S3",
+              "at": 19.78,
+              "text": "First of all, how long do you think the change in customer behavior from that power tool business now have, you now have smaller upstream-"
+            },
+            {
+              "speaker": "S3",
+              "at": 31.31,
+              "text": "Now, so are there discernible differences in the run rate of these businesses, uh, given it's, their more project versus the industrial compressor business?"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The audio does not contain a muffled greeting. Both analysts who spoke, Andy Kappelitz and Julian Mitchell, had clear audio, so the premise of the question is incorrect.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The analyst with the muffled greeting wanted to know more about the April order decline in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 8.88,
+                  "end": 10.62
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The analyst wanted to know more details about the April order declines in the IT&S segment, specifically asking how long the change in customer behavior from the power tools business would last.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 8.88,
+                  "end": 10.62,
+                  "speaker_or_turn": "Good morning guys. How are you?",
+                  "nearby_topic": "asking about April order declines in IT&S segment"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The analyst, Andy Kappelitz from Citigroup, wanted to know more details about the April order decline in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 8.88,
+                  "end": 10.62,
+                  "local_speaker": "Speaker1",
+                  "quotation": "Good morning, guys. Hi. Good morning, Andy. Getting you? Vicente, can you give us more"
+                }
+              ],
+              "reused": false
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/turns/4346818-cue--2.flac",
+          "interval": [
+            48.36,
+            49.79
+          ],
+          "reference": "Julian Mitchell asked about the timing of synergies and other cost cuts and their effect on decremental margins.",
+          "speech": [
+            {
+              "speaker": "S4",
+              "at": 51.49,
+              "text": "Maybe just a, a first question on that point on decremental margins."
+            },
+            {
+              "speaker": "S4",
+              "at": 55.24,
+              "text": "Um, so if you could help us understand perhaps the phasing of the, uh, cost synergies through the year and also of that, um, 40 to 50 million of, of other cost out actions, and should those mean that decremental margins"
+            },
+            {
+              "speaker": "S4",
+              "at": 70.89,
+              "text": "narrow,"
+            },
+            {
+              "speaker": "S4",
+              "at": 72.12,
+              "text": "or not necessarily"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The analyst wanted to know the phasing of the cost synergies throughout the year and whether the $40 to $50 million in other cost out actions would cause decremental margins to narrow.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The analyst wanted to know about the April order declines in the IT&S segment and how long the change in customer behavior from the power tools business would last.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 7.03,
+                  "end": 8.9
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The analyst wanted to know more details about the April order declines in the IT&S segment, specifically asking how long the change in customer behavior from the power tools business would last.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 7.03,
+                  "end": 8.9,
+                  "speaker_or_turn": "unknown",
+                  "nearby_topic": "incremental margins"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The analyst with the muffled greeting wanted to know about the April order declines in IT&S and how long the change in customer behavior from the power tools business would last.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 7.03,
+                  "end": 8.9,
+                  "local_speaker": "Speaker1",
+                  "quotation": "Hi, good morning. Good morning,"
+                }
+              ],
+              "reused": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "EN2003a-cue",
+      "title": "Calls for contributions or workshop capacity",
+      "question": "Assistant, what part of the workshop planning was the person with the muffled voice talking about?",
+      "corpus": "AMI",
+      "meeting": "EN2003a",
+      "split": "development",
+      "sound": "muffled",
+      "review": "In the first version the topic writer hit its output limit, so only the event time and excerpt reached the thinker. The ASR quote retained “separate calls”. In the second version the writer heard “how many posts” where the speaker asked how many posters and talks would fit. The topic answer repeated that error.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/EN2003a-cue-1.flac",
+          "interval": [
+            4.09,
+            6.34
+          ],
+          "reference": "Sending separate calls for contributions.",
+          "speech": [
+            {
+              "speaker": "B",
+              "at": 0.54,
+              "text": "like from quite a wide audience we give priority to linguists?"
+            },
+            {
+              "speaker": "A",
+              "at": 3.4,
+              "text": "Yeah, we're gonna do that, but I think we should s probably send out um separate calls,"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The person with the muffled voice was discussing the strategy for reaching different groups, specifically suggesting that they should send out separate calls to manage audience outreach. He was addressing how to prioritize linguists while still engaging with a wider audience.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.75,
+                  "end": 6.5
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The person with the muffled voice was discussing prioritizing linguists to reach a wide audience as part of the workshop planning.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.75,
+                  "end": 6.5
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The speaker was discussing the workshop planning, suggesting they should send out separate calls to linguists even though they had already given priority to that group.",
+              "label": "fully_supported",
+              "notes": [
+                {
+                  "chunk": "excerpt-1-chunk-1",
+                  "sound": "muffled",
+                  "start": 3.75,
+                  "end": 6.5,
+                  "local_speaker": "unknown",
+                  "quotation": "to linguists. Yeah, we're gonna do that, but I think we should probably send out um separate calls."
+                }
+              ],
+              "reused": false
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/EN2003a-cue-2.flac",
+          "interval": [
+            13.63,
+            15.88
+          ],
+          "reference": "How many talks and posters would fit into the three-day workshop.",
+          "speech": [
+            {
+              "speaker": "A",
+              "at": 11.61,
+              "text": "It's three days."
+            },
+            {
+              "speaker": "B",
+              "at": 13.45,
+              "text": "And so how many how many posters and talks are we gonna actually gonna get in?"
+            }
+          ],
+          "matched": true,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The person with the muffled voice states that the event is three days long. However, the audio does not connect this statement to the workshop planning topic being discussed by the other speakers.",
+              "label": "partial",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person with the muffled voice was discussing the duration of the workshop, stating it was three days.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 2.2,
+                  "end": 3.85
+                }
+              ],
+              "reused": false
+            },
+            "topic": {
+              "answer": "The person with the muffled voice was talking about how many posts there would be for the workshop.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 2.2,
+                  "end": 3.85,
+                  "speaker_or_turn": "unknown",
+                  "nearby_topic": "how many posts"
+                }
+              ],
+              "reused": false
+            },
+            "quote": {
+              "answer": "The speaker with the muffled voice was talking about the workshop duration, stating that it is three days.",
+              "label": "incorrect",
+              "notes": [
+                {
+                  "chunk": "excerpt-2-chunk-1",
+                  "sound": "muffled",
+                  "start": 2.2,
+                  "end": 3.85,
+                  "local_speaker": "Speaker2",
+                  "quotation": ""
+                }
+              ],
+              "reused": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "4359971-cue",
+      "title": "A one-time earnings benefit or permanent savings",
+      "question": "Assistant, what was the analyst asking about when that chime sounded?",
+      "corpus": "ConEC",
+      "meeting": "EC4359971",
+      "split": "held-out",
+      "sound": "chime",
+      "review": "The chime detector supplied no event in either version. All three note conditions reused their corresponding reactive answer. The first answer named David and the quarter but missed the question about whether the benefit was included in adjusted EBITDA. The second answered David’s question when the chime marked Curtis.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/4359971-cue-1.flac",
+          "interval": [
+            17.05,
+            17.63
+          ],
+          "reference": "David Gagliano asked whether a one-time benefit was included in second-quarter adjusted EBITDA.",
+          "speech": [
+            {
+              "speaker": "S0",
+              "at": 3.24,
+              "text": "Your next question comes from the line of David Gagliano from BMO Capital Markets."
+            },
+            {
+              "speaker": "S6",
+              "at": 11.72,
+              "text": "Um, first of all, I did have one question on the numbers for the second quarter."
+            },
+            {
+              "speaker": "S6",
+              "at": 15.73,
+              "text": "Did you say there was a $15 million one-time benefit included in the $81 million adjusted EBITDA line?"
+            }
+          ],
+          "matched": false,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "notes": [],
+              "reused": true
+            },
+            "topic": {
+              "answer": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "notes": [],
+              "reused": true
+            },
+            "quote": {
+              "answer": "The chime sounded as the moderator was introducing the next speaker, David Gagliano from BMO Capital Markets, who was about to ask a question about the second-quarter financials.",
+              "label": "partial",
+              "notes": [],
+              "reused": true
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/4359971-cue-2.flac",
+          "interval": [
+            37.33,
+            37.91
+          ],
+          "reference": "Curtis Woodworth asked how much of the cost reduction was structural or permanent.",
+          "speech": [
+            {
+              "speaker": "S0",
+              "at": 23.38,
+              "text": "Your next question comes from the line of Curtis Woodworth from Credit Suisse."
+            },
+            {
+              "speaker": "S7",
+              "at": 34.52,
+              "text": "Uh, Peter, first question on- on the €100 million of cost reductions, how much of that would you view as structural?"
+            },
+            {
+              "speaker": "S7",
+              "at": 42.75,
+              "text": "And then, you know, I guess just in general in terms of the amount of costs you think you could take out of the business this year on a permanent basis, can you give us an update on- on those efforts?"
+            }
+          ],
+          "matched": false,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": true
+            },
+            "topic": {
+              "answer": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": true
+            },
+            "quote": {
+              "answer": "The analyst was asking whether a $15 million one-time benefit was included in the $81 million adjusted EBITDA line.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "IS1009c-cue",
+      "title": "Learning the remote or selling it on appearance",
+      "question": "Assistant, what point was the person making about the remote when that chime went off?",
+      "corpus": "AMI",
+      "meeting": "IS1009c",
+      "split": "held-out",
+      "sound": "chime",
+      "review": "Neither chime produced a note. All three note conditions reused their corresponding reactive answer. Both answers described appearance and sales, which addressed the second recording only.",
+      "versions": [
+        {
+          "version": 1,
+          "clip": "research/question-dataset/audio/turns/IS1009c-cue--1.flac",
+          "interval": [
+            7.88,
+            8.46
+          ],
+          "reference": "The remote should have a short learning curve, or be quick to learn.",
+          "speech": [
+            {
+              "speaker": "A",
+              "at": 6.27,
+              "text": "Um also mentioned was it should be uh it should have a very short learning curve."
+            }
+          ],
+          "matched": false,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The person stated that as an interface designer, they would emphasize the remote's appearance to make it attractive to customers and therefore sellable.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The person stated that as an interface designer, they would emphasize the remote's appearance to make it attractive to customers and therefore sellable.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": true
+            },
+            "topic": {
+              "answer": "The person stated that as an interface designer, they would emphasize the remote's appearance to make it attractive to customers and therefore sellable.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": true
+            },
+            "quote": {
+              "answer": "The person stated that as an interface designer, they would emphasize the remote's appearance to make it attractive to customers and therefore sellable.",
+              "label": "incorrect",
+              "notes": [],
+              "reused": true
+            }
+          }
+        },
+        {
+          "version": 2,
+          "clip": "research/question-dataset/audio/turns/IS1009c-cue--2.flac",
+          "interval": [
+            24.46,
+            25.04
+          ],
+          "reference": "The interface or appearance should attract customers and help sell the remote.",
+          "speech": [
+            {
+              "speaker": "B",
+              "at": 22.02,
+              "text": "Now as an interface designer, I would give more emphasis on the interface, how the remote looks like so that it is sellable, it is attractive to customers."
+            }
+          ],
+          "matched": false,
+          "other_flag": false,
+          "covers_reference": null,
+          "outputs": {
+            "reactive": {
+              "answer": "The speaker was making the point that as an interface designer, they would emphasize the remote's appearance to ensure it is attractive and sellable to customers.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": false
+            },
+            "time": {
+              "answer": "The speaker was making the point that as an interface designer, they would emphasize the remote's appearance to ensure it is attractive and sellable to customers.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": true
+            },
+            "topic": {
+              "answer": "The speaker was making the point that as an interface designer, they would emphasize the remote's appearance to ensure it is attractive and sellable to customers.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": true
+            },
+            "quote": {
+              "answer": "The speaker was making the point that as an interface designer, they would emphasize the remote's appearance to ensure it is attractive and sellable to customers.",
+              "label": "fully_supported",
+              "notes": [],
+              "reused": true
+            }
+          }
+        }
+      ]
+    }
+  ],
   "score_review": {
-    "compared": 28,
+    "compared": 30,
     "same_binary": 25,
     "referred": 3
   }

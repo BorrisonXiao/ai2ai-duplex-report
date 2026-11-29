@@ -89,12 +89,84 @@ def findings(view,names):
             ' of questions. Moshi scored '+f'{percentage("moshi"):.1f}%'+', and MiniCPM scored '+f'{percentage("minicpm"):.1f}%'+
             ' in the native response window.</p><ul>'+''.join(detail)+'</ul><p>Correct answers on both sound placements were '+e(pair_counts)+'.</p>')
 
+SOUND_ARMS = {'reactive':'Reactive', 'time':'Sound times', 'topic':'Times and topic', 'quote':'Times and ASR quote'}
+
+
+def placement_result(case, arm):
+    correct = [v['version'] for v in case['versions'] if v['outputs'][arm]['label']=='fully_supported']
+    return {(): 'Neither', (1,): 'First only', (2,): 'Second only', (1,2): 'Both'}[tuple(correct)]
+
+
+def note_text(note, arm):
+    excerpt = note['chunk'].split('-')[1]
+    location = f"Excerpt {excerpt}, {note['start']:.2f}–{note['end']:.2f} s · {note['sound']}"
+    if arm=='time':
+        return e(location)
+    if arm=='quote':
+        return e(location)+' · '+e(note['local_speaker'])+' · '+(e(note['quotation']) or '<em>Empty quotation</em>')
+    if 'nearby_topic' in note:
+        return e(location)+' · '+e(note['speaker_or_turn'])+' · '+e(note['nearby_topic'])
+    return e(location)+' · <em>The writer returned no topic.</em>'
+
+
+def placement_recording(case, version):
+    index=version['version']
+    lo,hi=version['interval']
+    sound='Muffling' if case['sound']=='muffled' else 'Chime'
+    parts=[f'<section><h4>Sound in excerpt {index}</h4><p>{sound} at {lo:.2f}–{hi:.2f} s in this recording.</p>',
+           f'<audio controls preload="none" aria-label="{e(case["meeting"])} with sound in excerpt {index}" src="../{e(version["clip"])}"></audio>',
+           '<p><b>Reference answer.</b> '+e(version['reference'])+'</p>',
+           '<details><summary>Relevant source transcript with player times</summary><ul>']
+    for turn in version['speech']:
+        parts.append(f'<li>{turn["at"]:.1f} s · {e(turn["speaker"])} · {e(turn["text"])}</li>')
+    parts.append('</ul></details>')
+    for arm,label in SOUND_ARMS.items():
+        record=version['outputs'][arm]
+        parts.append('<div class="placement-answer"><p><b>'+label+'</b> · '+e(LABEL[record['label']])+'</p>')
+        if record['notes']:
+            parts.append('<ul>'+''.join('<li>'+note_text(n,arm)+'</li>' for n in record['notes'])+'</ul>')
+        elif record['reused']:
+            parts.append('<p>No event was detected. The system reused the reactive answer.</p>')
+        parts.append('<blockquote>'+e(record['answer'])+'</blockquote>')
+        if arm=='topic' and version['covers_reference'] is not None:
+            coverage = 'Covers every main point in the reference.' if version['covers_reference'] else 'Identifies the subject and omits a main point in the reference.'
+            parts.append('<p><b>Detail check.</b> '+coverage+'</p>')
+        parts.append('</div>')
+    return ''.join(parts)+'</section>'
+
+
+def sound_placement_review(cases, numbers):
+    table_number=next(numbers)
+    rows=[[c['meeting']+' · '+c['title'],*[placement_result(c,arm) for arm in SOUND_ARMS]] for c in cases]
+    rows.append(['Both versions correct',*[f'{sum(placement_result(c,a)=="Both" for c in cases)}/{len(cases)}' for a in SOUND_ARMS]])
+    body=['<section id="sound-placement-review"><h2>Which notes helped when the sound moved?</h2>',
+          '<p>Each question has two recordings with the same speech and spoken request. Moving the muffling or chime to the other excerpt changes whose remark answers the question. All four conditions hear both excerpts. Codex checked all 64 Qwen answers against the speaker-labelled transcripts, the locations of the edits and the notes supplied to the thinker.</p>',
+          '<ul><li>Topic notes identified the right subject in both recordings for four of eight questions, three in development and one held out. An ASR quote also succeeded on three of those four.</li>',
+          '<li>On the legislation question, the note saved the analyst’s name and whether legislation would remove the need for a Supreme Court ruling. The ASR quote ended before the analyst stated that issue.</li>',
+          '<li>On two of the four successful pairs the answers also covered every main point in both references. On the other two, an answer identified the right subject and left out a part of the request or work plan described in the reference.</li></ul>',
+          f'<p>Table {table_number} shows which recording earned full credit under the benchmark’s topic criterion. “First only” means the answer was correct only when the sound occurred in the first excerpt.</p>',
+          table(table_number,'Qwen answers that identified the marked speaker’s topic. The first four rows earned full credit for both placements with topic notes.',
+                ['Recording and subject',*SOUND_ARMS.values()],rows),
+          '<p>Both chime questions were held out. The detector missed all four chimes, so the three note conditions reused the reactive answers on those recordings. The six muffling questions provide the comparisons with actual notes.</p>',
+          '<h3>Recordings, supplied notes and model answers</h3><p>Open a question to hear both versions. The edit and transcript use the player clock. Times in a saved note start at the beginning of the named excerpt. A note can contain a speaker’s name, a greeting or a topic heard later in that same audio segment.</p>']
+    for case in cases:
+        body.extend(['<details class="sample" id="sound-'+e(case['id'])+'"><summary>'+e(case['corpus']+' · '+case['meeting']+' · '+case['title'])+'</summary>',
+                     '<p><b>Spoken request.</b> '+e(case['question'])+'</p><p>'+e(case['review'])+'</p>'])
+        body.extend(placement_recording(case,v) for v in case['versions'])
+        body.append('</details>')
+    body.extend(['<h3>Two scoring corrections</h3><p>On ConEC 4330115, the timing-only answer said the question was unclear when Paul asked about Amazon sellers. Removing its full credit moves timing alone from two successful pairs to one. On ConEC 4346818, the ASR-quote answer correctly identified Andy’s question about April orders and power-tool customers. Restoring its credit changes that recording’s score. The other placement still fails, leaving the quote condition at three successful pairs. The main tables include both corrections.</p>',
+                 '<p>The topic and speaker description were supplied together. A matched replay that keeps the detected times fixed and gives the thinker a speaker description alone or a topic alone would test which field carries the gain.</p></section>'])
+    return ''.join(body)
+
+
 def main():
     d=json.loads(DATA.read_text());complete=d['stage']=='complete';nums=itertools.count(1)
     body='<ul><li>The six conditions use the same 155 recordings of 147 questions. <a href="#full-set">Full set</a></li><li>The balanced comparison gives AMI and ConEC 44 questions each and reuses the same model answers. <a href="#balanced-set">Balanced set</a></li>'
-    if complete:body+='<li>Paired results show when saved notes changed the answer and how many thinking tokens the model used after the request. <a href="#balanced-set">Paired comparisons</a></li>'
+    if d.get('sound_pairs'):
+        body+='<li>Topic notes got both sound placements right on four questions. An ASR quote also succeeded on three of those four. <a href="#sound-placement-review">Review the notes and recordings</a></li>'
+    elif complete:body+='<li>Paired results show how saved notes changed accuracy and post-request thinking. <a href="#balanced-set">Paired comparisons</a></li>'
     else:body+='<li>Inference is underway. The examples include source-checked model responses. Aggregate scores will follow the scoring check. <a href="#balanced-examples">Hear a sound move between speakers</a></li>'
-    body+='</ul><nav class="review-tabs secondary-tabs" aria-label="Benchmark views"><a href="#full-set">Full set · 147</a><a href="#balanced-set">Balanced set · 88</a><a href="#methods">Systems and scoring</a></nav>'
+    body+='</ul><nav class="review-tabs secondary-tabs" aria-label="Benchmark views"><a href="#full-set">Full set · 147</a><a href="#balanced-set">Balanced set · 88</a>'+('<a href="#sound-placement-review">Sound-placement review</a>' if d.get('sound_pairs') else '')+'<a href="#methods">Systems and scoring</a></nav>'
     for view,anchor,title in [('all','full-set','Full set · 147 questions'),('balanced','balanced-set','Balanced set · 88 questions')]:
         v=d['views'][view]
         body+=f'<section id="{anchor}"><h2>{title}</h2>'
@@ -118,6 +190,8 @@ def main():
         if view=='balanced':body+='<p>In the workshop example, moving the muffled voice changes the answer from calls for contributions to scheduling talks and posters. Listen to both recordings to check whether a model followed the sound.</p>'
         else:body+='<p>The AMI example tests who volunteered to take notes. The ConEC example tests whether the model can connect laughter to a remark about the speaker’s family.</p>'
         body+=examples(v['examples'])+'</section>'
+    if d.get('sound_pairs'):
+        body+=sound_placement_review(d['sound_pairs'],nums)
     body+='<section id="methods"><h2>Systems and scoring</h2><p>For 129 questions the model hears the original recording from its beginning through the reviewed request. The other 18 questions use two excerpts followed by the request. The participant asks the question in a matched voice synthesized with F5-TTS and mixed with sound sampled from the recording. The audio player for a continuous case plays the end of that input. <a href="recording-review.html">Review recordings and transcripts</a>.</p>'
     body+=table(next(nums),'What each system hears and saves before the participant asks.',['System','Input and answer procedure'],[
         ['Moshi','Processes audio in 80 ms frames with native feedback throughout the recording. We score its native text in the 19.2 seconds after the question.'],
