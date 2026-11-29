@@ -303,7 +303,7 @@
   ],
   "parallel_plan": {
     "title": "Parallel plan for μ-Bench and recorded speech",
-    "lead": "The text pilot and native MiniCPM delivery check are scheduled independently of the recorded-speech study, where a second recognizer kept all five copied errors on the development set.",
+    "lead": "MiniCPM received an earlier quote during overlapping speech on one fixed recording, and the two recognizers agreed on two phrases that caused copied errors; the live text correction study is scheduled.",
     "sections": [
       {
         "id": "mu-text",
@@ -396,7 +396,9 @@
         "title": "μ-Bench audio · Can MiniCPM use a note during overlap?",
         "items": [
           {
-            "text": "The first check replays identical recorded speech with and without a past quote, then compares the queued note with the text tokens MiniCPM actually received during overlap."
+            "text": "On one AMI replay, MiniCPM received the quote between 7 and 8 seconds, and its prediction scores first changed at 9 seconds; the answer with the note drifted from touch screens to scenery and movies.",
+            "url": "research/quote-challenge/minicpm-delivery.json",
+            "label": "Question, reference and both native replies"
           },
           {
             "text": "Prepare the native MiniCPM-o 4.5 adapter and verify the simulator, participant speech synthesis, playback, transcription and judge on a short tool-free session.",

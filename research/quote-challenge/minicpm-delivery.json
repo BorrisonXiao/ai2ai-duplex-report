@@ -1,0 +1,21 @@
+{
+  "recording": "AMI TS3007b",
+  "question": "Assistant, what point about the touch screen came up when the voice went muffled?",
+  "reference_answer": "A touch screen feels different from a physical button, so the team should consider the intended users.",
+  "manually_supplied_note": "You can display actual buttons on the touch screens",
+  "end_of_quoted_speech_seconds": 3.015,
+  "note_queued_seconds": 7,
+  "note_in_model_input_at_seconds": 8,
+  "first_changed_prediction_scores_at_seconds": 9,
+  "prediction_scores_identical_before_and_through_seconds": 8,
+  "heard_audio_seconds": 28,
+  "models_native_text": {
+    "baseline": "The user mentioned the touch screen is different from a button when it comes to interacting with the device.",
+    "note": "Uh, if you want to go and see the beautiful scenery, of course there is. Like, before, in movies like that, u h, for example, when the voice was muffled, it might have been about touch screens or something related to buttons on touch screens."
+  },
+  "first_nonquiet_playback_after_question_seconds": {
+    "baseline": 18.0,
+    "note": 18.0
+  },
+  "review": "The history-only answer mentions the difference between a touch screen and a button. The answer with the earlier quote wanders into scenery and movies, then mentions buttons. Neither answer mentions considering the intended users. One matched recording."
+}
