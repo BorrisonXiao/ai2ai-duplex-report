@@ -10,15 +10,15 @@
     },
     {
       "id": "uncertain-asr-quotes",
-      "text": "Check whether a second speech recognizer can catch a bad quote without losing a useful one.",
-      "status": "partial",
+      "text": "Check how often agreement between recognizers prevents a copied error or removes a useful quote.",
+      "status": "complete",
       "url": "#quote-agreement",
       "label": "AMI and ConEC comparison"
     },
     {
       "id": "mu-native",
-      "text": "Check whether MiniCPM receives a saved note in time to use it while people are still talking.",
-      "status": "partial",
+      "text": "Verify that native MiniCPM receives a note while speech continues and inspect its first affected reply.",
+      "status": "complete",
       "url": "#mu-audio",
       "label": "Live audio delivery check"
     },
@@ -303,14 +303,19 @@
   ],
   "parallel_plan": {
     "title": "Parallel plan for μ-Bench and recorded speech",
-    "lead": "MiniCPM received an earlier quote during overlapping speech on one fixed recording, and the two recognizers agreed on two phrases that caused copied errors; the live text correction study is scheduled.",
+    "lead": "The recorded-speech tests are complete. The live text study first checks that the simulator can end a finished conversation and keep an unanswered one open.",
     "sections": [
       {
         "id": "mu-text",
         "title": "μ-Bench text · Who owns the task after a correction?",
         "items": [
           {
-            "text": "The first reactive session must deliver all required participant turns and finish scoring before the other 15 sessions start."
+            "text": "On one saved conversation, the repaired closing judge accepted four proposed endings after an acknowledgment and rejected the same ending when the request was still unanswered.",
+            "url": "research/quote-challenge/closing-example.json",
+            "label": "Closing decisions and the unanswered-question control"
+          },
+          {
+            "text": "A fresh reactive session must deliver all required participant turns, end normally and produce a score before the other 15 sessions start."
           },
           {
             "text": "Use the released streaming text track, which gives the agent each speaker’s display name and supports real updates to a simulated task record.",
@@ -359,35 +364,17 @@
         "title": "AMI and ConEC · When should the thinker trust a quote?",
         "items": [
           {
-            "text": "The agreement rule kept all five copied errors and exchanged two previously correct answers for two newly correct ones."
+            "text": "On four held-out conversations, direct quotes earned 16/24 fully supported answers, agreement earned 15/24, and sound times alone earned 12/24.",
+            "url": "experiments/quote-challenge.html#heldout",
+            "label": "Held-out scores, answers and audio"
           },
           {
-            "text": "Across 24 recordings tested three times each, always giving the quote and giving it on agreement each produced 52 fully correct answers out of 72, compared with 47 for sound times alone."
+            "text": "Agreement blocked two repetitions of “cat marriage” for “cap rates,” but it also dropped a correct number because “fifty percent” and “50%” were written differently."
           },
           {
-            "text": "On the 12 development conversations, 15 of 19 quotes passed the agreement check, including “negative margin” where the caller said “net interest margin.”",
+            "text": "Across 12 development conversations, direct quotes and agreement each earned 52/72 fully supported answers, and agreement preserved all five copied errors.",
             "url": "research/quote-challenge/recognizer-agreement.csv",
-            "label": "Both recognizers on all 19 passages (CSV)"
-          },
-          {
-            "text": "The comparison on four new conversations uses two AMI meetings and two earnings calls, with two sound placements per conversation."
-          },
-          {
-            "text": "Direct selection quoted the intended speaker in 18 edited passages, yet five of nine answers supplied with a materially mistranscribed quote repeated that error.",
-            "url": "experiments/quote-challenge.html#attribution",
-            "label": "Completed source audit"
-          },
-          {
-            "text": "Align Parakeet and Whisper large-v3 on the same passage; keep the direct quote if the recognizers agree on its key words, otherwise give the thinker the sound time alone."
-          },
-          {
-            "text": "Use the reviewed recordings to diagnose the rule, then freeze the matching rule and test on fresh conversations split by recording and corpus."
-          },
-          {
-            "text": "Compare timestamps alone, always supplying the direct quote and supplying it on agreement; keep the same audio, request, thinker and decoding settings."
-          },
-          {
-            "text": "Count copied errors avoided, previously correct answers lost, and correct answers for both sound placements; report thinking tokens, time to first answer text and the added recognition cost."
+            "label": "Both recognizers on the 19 development passages"
           }
         ]
       },

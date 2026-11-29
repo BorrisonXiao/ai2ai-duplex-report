@@ -6,19 +6,19 @@
       "date": "2026-11-29",
       "items": [
         {
-          "text": "Reviewed the μ-Bench cases and planned parallel tests of correction tracking, transcript reliability and live note delivery.",
-          "url": "todo.html#mu-bench",
-          "label": "Parallel experiments and decision criteria"
+          "text": "Reviewed 72 held-out answers and found that a second recognizer blocked a copied financial term but also discarded a correct survey statistic.",
+          "url": "experiments/quote-challenge.html#heldout",
+          "label": "Held-out scores, answers and audio"
+        },
+        {
+          "text": "On one saved conversation, the repaired closing judge accepted four proposed endings after an acknowledgment and rejected the same ending when the request was still unanswered.",
+          "url": "todo.html#mu-text",
+          "label": "Closing check and next text experiment"
         },
         {
           "text": "Direct quotes improved earnings-call answers on a 12-conversation test, while three mistranscribed quotes exposed a recurring source of answer errors.",
           "url": "experiments/quote-challenge.html#scores",
           "label": "Direct quotes on 12 conversations"
-        },
-        {
-          "text": "A second recognizer preserved all five copied quote errors across 72 development answers, and the same comparison is scheduled on four new conversations.",
-          "url": "todo.html#quote-agreement",
-          "label": "Agreement rule and both transcripts"
         },
         {
           "text": "On one matched AMI recording, native MiniCPM received a note during overlapping speech and gave a less relevant answer.",

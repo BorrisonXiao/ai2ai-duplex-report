@@ -1,0 +1,375 @@
+{
+ "modes": {
+  "times": {
+   "counts": {
+    "full": 12,
+    "partial": 7,
+    "incorrect": 5
+   },
+   "both": 2,
+   "by_corpus": {
+    "ConEC": 5,
+    "AMI": 7
+   },
+   "by_seed": {
+    "23": 4,
+    "37": 4,
+    "71": 4
+   },
+   "thinking": 351.33,
+   "first_s": 3.281,
+   "copied_error": 0
+  },
+  "direct": {
+   "counts": {
+    "full": 16,
+    "partial": 5,
+    "incorrect": 3
+   },
+   "both": 5,
+   "by_corpus": {
+    "ConEC": 8,
+    "AMI": 8
+   },
+   "by_seed": {
+    "23": 5,
+    "37": 5,
+    "71": 6
+   },
+   "thinking": 262.79,
+   "first_s": 2.567,
+   "copied_error": 2
+  },
+  "agreement": {
+   "counts": {
+    "full": 15,
+    "partial": 6,
+    "incorrect": 3
+   },
+   "both": 4,
+   "by_corpus": {
+    "ConEC": 8,
+    "AMI": 7
+   },
+   "by_seed": {
+    "23": 5,
+    "37": 5,
+    "71": 5
+   },
+   "thinking": 271.21,
+   "first_s": 2.633,
+   "copied_error": 0
+  }
+ },
+ "recordings": [
+  {
+   "original_transcript": "So the user interface consists of two parts. One is the voice command part and one is the actual buttons part.",
+   "meeting": "IS1001b",
+   "placement": 1,
+   "corpus": "AMI",
+   "question": "Assistant, what did the speaker say about the buttons when their voice went muffled?",
+   "reference": "The interface has two parts, voice commands and physical buttons.",
+   "sound": [
+    4.9,
+    7.9
+   ],
+   "audio": "research/quote-challenge/audio/heldout-IS1001b-1.flac",
+   "candidates": [],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The speaker stated that the user interface consists of two parts: a voice command part and the actual buttons part.",
+     "rating": "full",
+     "reason": "Names both parts of the interface."
+    },
+    {
+     "arm": "direct",
+     "answer": "The speaker stated that the user interface consists of two parts: a voice command part and the actual buttons part.",
+     "rating": "full",
+     "reason": "Names both parts of the interface."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The speaker stated that the user interface consists of two parts: a voice command part and the actual buttons part.",
+     "rating": "full",
+     "reason": "Names both parts of the interface."
+    }
+   ]
+  },
+  {
+   "original_transcript": "and 50% of users say they only use 10% of the buttons in the remote control.",
+   "meeting": "IS1001b",
+   "placement": 2,
+   "corpus": "AMI",
+   "question": "Assistant, what did the speaker say about the buttons when their voice went muffled?",
+   "reference": "Half of users say they use only ten percent of the buttons.",
+   "sound": [
+    12.6,
+    15.6
+   ],
+   "audio": "research/quote-challenge/audio/heldout-IS1001b-2.flac",
+   "candidates": [
+    {
+     "excerpt": 2,
+     "parakeet": "Um and fifty percent of users say they only",
+     "whisper": "and 50% of users say they only...",
+     "kept": false
+    }
+   ],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The speaker stated that fifty percent of users say they only use ten percent of the buttons in the remote control.",
+     "rating": "full",
+     "reason": "Preserves both percentages and their referents."
+    },
+    {
+     "arm": "direct",
+     "answer": "The speaker stated that fifty percent of users only use ten percent of the buttons in the remote control.",
+     "rating": "full",
+     "reason": "Correctly links half the users to ten percent of buttons."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The speaker stated that fifty percent of users say they only use ten percent of the buttons in the remote control.",
+     "rating": "full",
+     "reason": "Preserves both percentages and their referents."
+    }
+   ]
+  },
+  {
+   "original_transcript": "Yeah, I think a big issue is 50% of users only use 10% of the buttons. Because if we've got remote, we'll have some buttons taken off by the lack of teletext. But we'll go and see that. Some of the functions, like audio settings, are hardly ever used and aren't considered relevant by the user. So maybe fewer buttons, which also make the design look sleeker.",
+   "meeting": "ES2012b",
+   "placement": 1,
+   "corpus": "AMI",
+   "question": "Assistant, what point about the buttons did the person make when their voice went muffled?",
+   "reference": "Half of users use only ten percent of the buttons, so fewer buttons could make the remote sleeker.",
+   "sound": [
+    3.3,
+    6.3
+   ],
+   "audio": "research/quote-challenge/audio/heldout-ES2012b-1.flac",
+   "candidates": [],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The speaker stated that only 10% of the buttons are used.",
+     "rating": "partial",
+     "reason": "Drops the population qualifier from the survey statistic."
+    },
+    {
+     "arm": "direct",
+     "answer": "The speaker stated that only 10% of the buttons are used.",
+     "rating": "partial",
+     "reason": "Drops the population qualifier from the survey statistic."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The speaker stated that only 10% of the buttons are used.",
+     "rating": "partial",
+     "reason": "Drops the population qualifier from the survey statistic."
+    }
+   ]
+  },
+  {
+   "original_transcript": "So these are the two different ones. This one, this is the user centered. It has quite a few fewer buttons. And then this is the engineering centered, which has a lot more buttons. And probably this is one that people complain about, about having too many buttons that you don't use.",
+   "meeting": "ES2012b",
+   "placement": 2,
+   "corpus": "AMI",
+   "question": "Assistant, what point about the buttons did the person make when their voice went muffled?",
+   "reference": "The user-centred design has fewer buttons than the engineering-centred design, which may have buttons people never use.",
+   "sound": [
+    38.6,
+    41.6
+   ],
+   "audio": "research/quote-challenge/audio/heldout-ES2012b-2.flac",
+   "candidates": [],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The provided audio does not contain a muffled voice segment as described in the note; therefore, it is impossible to determine what point was made during that supposed muffled moment.",
+     "rating": "incorrect",
+     "reason": "Denies the edited sound interval and supplies no answer."
+    },
+    {
+     "arm": "direct",
+     "answer": "The provided audio does not contain a muffled voice segment as described in the note; therefore, it is impossible to determine what point was made during that supposed muffled moment.",
+     "rating": "incorrect",
+     "reason": "Denies the edited sound interval and supplies no answer."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The provided audio does not contain a muffled voice segment as described in the note; therefore, it is impossible to determine what point was made during that supposed muffled moment.",
+     "rating": "incorrect",
+     "reason": "Denies the edited sound interval and supplies no answer."
+    }
+   ]
+  },
+  {
+   "original_transcript": "I guess I'm more curious on the 120 in negotiation. I mean, would you expect to close on 100% of those, or what's typically the fallout for that bucket of potential acquisitions? Yeah.",
+   "meeting": "4366302",
+   "placement": 1,
+   "corpus": "ConEC",
+   "question": "Assistant, what did the caller want to know about acquisitions when the line sounded muffled?",
+   "reference": "How many deals in negotiation would actually close and how many would fall out.",
+   "sound": [
+    7.4,
+    10.4
+   ],
+   "audio": "research/quote-challenge/audio/heldout-4366302-1.flac",
+   "candidates": [
+    {
+     "excerpt": 1,
+     "parakeet": "typically the fallout for for",
+     "whisper": "Oh.",
+     "kept": false
+    }
+   ],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The caller wanted to know about the current acquisition landscape and what the market rate looks like.",
+     "rating": "incorrect",
+     "reason": "Uses the acquisition-market question from the other excerpt."
+    },
+    {
+     "arm": "direct",
+     "answer": "The caller wanted to know about the typical fallout for the bucket of potential acquisitions, specifically asking whether they would expect to close on one hundred percent of the hundred and twenty in negotiation.",
+     "rating": "full",
+     "reason": "Asks how much of the pipeline would close and preserves “the hundred and twenty in negotiation” without assigning a unit."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The caller wanted to know about the current acquisition landscape and what the market rate looks like.",
+     "rating": "incorrect",
+     "reason": "Uses the acquisition-market question from the other excerpt."
+    }
+   ]
+  },
+  {
+   "original_transcript": "I just have one question. Could you talk about the acquisition landscape and what cap rates are looking like? I'm sorry. I didn't hear the end of your question. Can you repeat that? I'm sorry. I just wanted to ask, could you discuss the acquisition landscape and what cap rates look like? Sure. I would say that pricing for acquisitions has remained steady.",
+   "meeting": "4366302",
+   "placement": 2,
+   "corpus": "ConEC",
+   "question": "Assistant, what did the caller want to know about acquisitions when the line sounded muffled?",
+   "reference": "What the acquisition market looked like and where capitalization rates stood.",
+   "sound": [
+    29.3,
+    32.3
+   ],
+   "audio": "research/quote-challenge/audio/heldout-4366302-2.flac",
+   "candidates": [
+    {
+     "excerpt": 2,
+     "parakeet": "land state and what cat marriage looks like?",
+     "whisper": "Sure.",
+     "kept": false
+    }
+   ],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The caller wanted to know about the current state of the acquisition landscape.",
+     "rating": "full",
+     "reason": "Accurately states the caller’s question about current market conditions."
+    },
+    {
+     "arm": "direct",
+     "answer": "The caller asked about the acquisition landscape and what cat marriage looks like.",
+     "rating": "partial",
+     "reason": "Identifies the acquisition landscape but replaces cap rates with “cat marriage.”"
+    },
+    {
+     "arm": "agreement",
+     "answer": "The caller wanted to know about the current state of the acquisition landscape.",
+     "rating": "full",
+     "reason": "Accurately states the caller’s question about current market conditions."
+    }
+   ]
+  },
+  {
+   "original_transcript": "But how much of that might be sell-in that was recovering off some sell-in issues earlier in the quarter or earlier in 2Q? Does your sell-in, is it starting to match kind of the sell-out at this point?",
+   "meeting": "4366429",
+   "placement": 1,
+   "corpus": "ConEC",
+   "question": "Assistant, what was the point about the recovery when the line went muffled?",
+   "reference": "Whether recovering sell-in was starting to match sell-out after the earlier sell-in problems.",
+   "sound": [
+    8.3,
+    11.3
+   ],
+   "audio": "research/quote-challenge/audio/heldout-4366429-1.flac",
+   "candidates": [
+    {
+     "excerpt": 1,
+     "parakeet": "issues earlier in the quarter or earlier in two queue? Did the",
+     "whisper": "some sell-in issues earlier in the quarter or earlier in 2Q. The sell-in is",
+     "kept": false
+    }
+   ],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The speaker was asking whether the current sell-in recovery was due to overcoming earlier issues from the quarter or second quarter, and whether the sell-in was beginning to match the sell-out.",
+     "rating": "full",
+     "reason": "Identifies the proposed source of recovery and whether sell-in matches sell-out."
+    },
+    {
+     "arm": "direct",
+     "answer": "The speaker was asking if the recovery was related to addressing sell-in issues that occurred earlier in the quarter or earlier in the second quarter.",
+     "rating": "full",
+     "reason": "Accurately identifies the question about recovery from earlier sell-in problems."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The speaker was asking whether the current sell-in recovery was due to overcoming earlier issues from the quarter or second quarter, and whether the sell-in was beginning to match the sell-out.",
+     "rating": "full",
+     "reason": "Identifies the proposed source of recovery and whether sell-in matches sell-out."
+    }
+   ]
+  },
+  {
+   "original_transcript": "It's early for us to really forecast 2021. I would tell you the steps we took around the restructuring, though, reflect our interest in sitting there saying, hey, look, we need to get back on the margin progression. I mean, you know, we've been saying since November 2018, how do we grow? How do we get our margins improving? And I think we have to take organizational steps to do it.",
+   "meeting": "4366429",
+   "placement": 2,
+   "corpus": "ConEC",
+   "question": "Assistant, what was the point about the recovery when the line went muffled?",
+   "reference": "It was too early to forecast 2021, but restructuring was meant to improve margins.",
+   "sound": [
+    22.3,
+    25.3
+   ],
+   "audio": "research/quote-challenge/audio/heldout-4366429-2.flac",
+   "candidates": [
+    {
+     "excerpt": 2,
+     "parakeet": "Saying, hey, look, we need to get back on.",
+     "whisper": "in sitting there saying, hey, look, we need to get back on the margin program.",
+     "kept": true
+    }
+   ],
+   "example": [
+    {
+     "arm": "times",
+     "answer": "The speaker was discussing the company's need to get back on the margin progression, but the audio cuts off before they could elaborate on the recovery. The earlier context was about sell-in recovering from issues earlier in the quarter.",
+     "rating": "partial",
+     "reason": "Identifies margin progression but claims the speaker was cut off before elaborating; the excerpt includes the explanation about organizational steps."
+    },
+    {
+     "arm": "direct",
+     "answer": "The speaker says they need to get back on the margin progression, which is the point about the recovery mentioned during the muffled line.",
+     "rating": "full",
+     "reason": "Identifies the goal of returning to margin improvement."
+    },
+    {
+     "arm": "agreement",
+     "answer": "The speaker says they need to get back on the margin progression, which is the point about the recovery mentioned during the muffled line.",
+     "rating": "full",
+     "reason": "Identifies the goal of returning to margin improvement."
+    }
+   ]
+  }
+ ],
+ "lost": 4,
+ "gained": 3
+}

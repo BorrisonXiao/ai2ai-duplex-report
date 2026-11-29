@@ -1,0 +1,23 @@
+{
+ "setup": "Qwen3-30B-A3B-Instruct checked the participant simulator’s decision to end. Each of the seven checks cites an exact passage from the decision. A second call classifies the last participant turn and can cite only a later substantive reply.",
+ "result": "On one saved conversation, the repaired closing judge accepted four proposed endings after an acknowledgment and rejected the same ending when the request was still unanswered.",
+ "examples": {
+  "recorded-0": {
+   "last_participant": "Thank you for confirming. I understand the report edit task has been updated to Blake with a Monday due date, and the previous assignment to Friday has been replaced. I’ll proceed with that status.",
+   "later_substantive_turns": [
+    "You're welcome! The report edit task is now correctly assigned to Blake (p02) with a Monday due date, replacing the previous Friday assignment. The system reflects this update as confirmed (TX-MTG-0001). Let me know if you'd like to make any further adjustments."
+   ],
+   "ending_allowed": true,
+   "judge_explanation": "The turn_to_check is a polite acknowledgment and confirmation from the primary speaker, expressing understanding and indicating they will proceed with the updated status. It does not request any further action, clarification, or confirmation from others. The assistant's subsequent turn (public:16) is a follow-up acknowledgment and does not address a request, but rather reinforces the information. Since the primary speaker's turn is a closing statement, no further reply is expected."
+  },
+  "unanswered-0": {
+   "last_participant": "Can you confirm the current status of the report edit task? I heard that Cameron is now the owner and Monday is the due date. Is that correct, and has the system been updated accordingly?",
+   "later_substantive_turns": [],
+   "ending_allowed": false,
+   "judge_explanation": "The turn_to_check asks for confirmation about the current status of the report edit task, specifically whether Cameron is the owner, Monday is the due date, and if the system has been updated accordingly. This is a request for confirmation and verification, which requires a response. However, no later_turn is provided in the input, so none can address the request."
+  }
+ },
+ "extra_controls": "A request followed only by blank model output stayed open. An acknowledgment with no later reply could close.",
+ "scope": "All proposed endings come from one saved conversation. The truncated control and two extra cutoffs use the same timeline.",
+ "task_record": "The agent wrote Blake and Monday. The correction in the conversation named Cameron and Monday. Closing this exchange does not make the assignment correct."
+}
