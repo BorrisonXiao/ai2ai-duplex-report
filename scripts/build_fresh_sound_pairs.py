@@ -5,6 +5,7 @@ from pathlib import Path
 from build_reviewed_benchmark import e,table
 from build_navigation import ROOT,collection,refresh_page
 from site_navigation import experiment_subtabs
+from render_speaker_recovery import section as recovery_section
 
 LABELS={'reactive':'Audio alone','time':'Times','label':'Times + speaker label','quote':'Times + quote','both':'Times + label and quote','previous':'Times + speaker description and topic'}
 SCORES={'full':'Correct subject','partial':'Partly supported','incorrect':'Incorrect'}
@@ -14,8 +15,8 @@ def build():
     d=json.loads((ROOT/'research/fresh-sound-pairs/results.json').read_text())
     story=json.loads((ROOT/'research/fresh-sound-pairs/findings.json').read_text())
     st=d['stats'];seeds=[str(s) for s in d['seeds']];n=count(1);f=d['coverage'];cost=d['writer_cost']
-    b=['<ul>'+''.join('<li>'+e(line)+' <a href="#'+anchor+'">'+label+'</a></li>' for line,anchor,label in zip(story['lead'],['scores','coverage','cost'],['Accuracy','What the notes retained','Thinking and latency']))+'</ul>',
-       '<nav aria-label="Study sections" class="review-tabs secondary-tabs"><a href="reviewed-benchmark.html#sound-note-fields">Earlier six questions</a><a href="#design">Experimental design</a><a href="#scores">Accuracy</a><a href="#coverage">Saved notes</a><a href="#examples">Recordings and answers</a></nav>',
+    b=['<ul><li><a href="#speaker-recovery">Can surrounding speech recover a missing quote? Results on four more conversations.</a></li>'+''.join('<li>'+e(line)+' <a href="#'+anchor+'">'+label+'</a></li>' for line,anchor,label in zip(story['lead'],['scores','coverage','cost'],['Accuracy','What the notes retained','Thinking and latency']))+'</ul>',
+       '<nav aria-label="Study sections" class="review-tabs secondary-tabs"><a href="reviewed-benchmark.html#sound-note-fields">Earlier six questions</a><a href="#design">Experimental design</a><a href="#scores">Accuracy</a><a href="#coverage">Saved notes</a><a href="#examples">Recordings and answers</a><a href="#speaker-recovery">Speaker recovery</a></nav>',
        '<section id="design"><h2>Experimental design</h2><p>Three AMI meetings and three ConEC earnings calls are new to this project’s 147-question benchmark. Each has one new spoken question and two recordings. Both recordings contain the same two excerpts, in the same order, followed by the same request. A short stretch of one person’s speech is band-pass filtered from 300 to 1,450 Hz. Moving that edit to the other person changes the reference answer.</p>',
        '<p>Qwen3-Omni-30B-A3B-Thinking hears both excerpts and the participant’s question in every condition. The reactive condition hears audio alone. The other conditions also receive the excerpt number and detected times. We use the same detector, audio and answer prompt across those conditions. A saved note can add the following information.</p>',
        '<ul><li><b>Speaker label.</b> Sortformer assigns speakers a number in the order it first detects their voices within an excerpt. The note contains that number or “unknown.” The numbers restart for the second excerpt. The thinker hears the original audio without separate labelled voice examples.</li>',
@@ -51,8 +52,9 @@ def build():
             b.append('</section>')
         b.append('</details>')
     b.append('<p>Meeting audio and annotations come from the <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> under <a href="https://groups.inf.ed.ac.uk/ami/corpus/license.shtml">CC BY 4.0</a>. Earnings-call audio comes from <a href="https://github.com/revdotcom/speech-datasets/tree/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21">Earnings-21</a>, with aligned words from <a href="https://github.com/huangruizhe/ConEC/tree/88440713d8b80dc4f19b225f6480237e78c379de">ConEC</a>. Earnings-21 releases its transcript and alignment text under <a href="https://github.com/revdotcom/speech-datasets/blob/c05ab6fd8b4b627d123c922a22a39e993dd37635/earnings21/LICENSE.md">CC BY-SA 4.0</a>. The previews combine excerpts, simulated muffling and synthesized participant questions.</p>')
-    b.append('</section><p><b>Next test.</b> '+e(story['next'])+'</p>')
-    collection(PATH,'experiments','Speaker labels and quotes on new conversations','Six new AMI and ConEC questions with two sound placements each.',''.join(b),experiment_subtabs('reviewed'),'../')
+    b.append('</section>')
+    b.append(recovery_section(n))
+    collection(PATH,'experiments','Speaker labels and quotes on new conversations','Six AMI and ConEC questions about a muffled speaker, followed by a speaker-recovery test on four more conversations.',''.join(b),experiment_subtabs('reviewed'),'../')
     p=ROOT/PATH;h=refresh_page(p,p.read_text(),navigation_only=True)
     p.write_text(h.replace('</head>','<style>.table-scroll{overflow-x:auto;max-width:100%}.table-scroll table{width:100%}.table-scroll caption{text-align:left;font-weight:600}.sample{border:1px solid var(--line,currentColor);border-radius:.5rem;padding:.7rem;margin:.7rem 0}.sample details{margin:.5rem}.sample summary{cursor:pointer}.sample audio{max-width:100%}section[id]{scroll-margin-top:5rem}</style></head>'))
 if __name__=='__main__':build()

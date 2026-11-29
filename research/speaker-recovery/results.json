@@ -1,0 +1,1185 @@
+{
+  "cases": [
+    {
+      "id": "ES2015a",
+      "corpus": "AMI",
+      "version": 1,
+      "question": "Assistant, which animal did the person who sounded muffled like, and why?",
+      "reference": "Cats, especially because they are independent and do what they want. The speaker also likes their sociability or enjoyment of simple things.",
+      "source_speaker": "B",
+      "source_spans": [
+        [
+          590.8,
+          631.51
+        ],
+        [
+          698.77,
+          737.45
+        ]
+      ],
+      "placement": [
+        597.5,
+        600.5
+      ],
+      "asr": [
+        "Not as artistic as Heather Drone, a bit more cartoon style. But I like cats because they're so independent and they always seem to be doing what they want to be doing. Um, but that doesn't mean they're completely not sociable 'cause they enjoy interacting with humans as well and they seem to enjoy the good things like sunshine and um running around outside as well as being inside and enjoying their food and generally just they just seem so cool and they just know what they're doing. I reckon they're sort of they've got it sorted. They know what they want. Basically, that's why I like cats.",
+        "Right. You know what it's supposed to be. Um, I like dogs because, um, they're so good to humans. Like, they can be trained to be police dogs and CNI dogs and they're just such friendly animals and like they're more of a companion than cats. I've nothing against cats. Cats don't really like me so I can't like them. But they're just so friendly and warm and nice animals that don't look like that."
+      ],
+      "notes": [
+        {
+          "direct": "they're so independent and they always seem to be doing what",
+          "excerpt": 1,
+          "start": 6.55,
+          "end": 9.97,
+          "original": "they're so independent and they always seem to be doing what",
+          "enhanced": "they're so independent and they always seem to be doing what",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The person who sounded muffled likes cats because they are independent, enjoy sunshine and running around outside, and seem to know what they are doing.",
+            "score": "full",
+            "thinking": 289,
+            "first": 4.87275756301824
+          },
+          "original": {
+            "text": "The question cannot be answered because there is no muffled speaker in the provided audio; both excerpts are clear.",
+            "score": "incorrect",
+            "thinking": 234,
+            "first": 2.0460500600747764
+          },
+          "recovered": {
+            "text": "The question cannot be answered because there is no muffled speaker in the provided audio; both excerpts are clear.",
+            "score": "incorrect",
+            "thinking": 234,
+            "first": 2.0460500600747764
+          },
+          "direct": {
+            "text": "The question cannot be answered because there is no muffled speaker in the provided audio; both excerpts are clear.",
+            "score": "incorrect",
+            "thinking": 234,
+            "first": 2.0460500600747764
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The question is based on a false premise because there is no muffled speaker in the audio clip. Both speakers are clear, and the one who likes cats is the speaker from the first excerpt.",
+            "score": "partial",
+            "thinking": 300,
+            "first": 2.5833766190335155
+          },
+          "original": {
+            "text": "The person who sounded muffled liked cats because they are independent and always seem to be doing what they want to be doing.",
+            "score": "full",
+            "thinking": 234,
+            "first": 4.725485511007719
+          },
+          "recovered": {
+            "text": "The person who sounded muffled liked cats because they are independent and always seem to be doing what they want to be doing.",
+            "score": "full",
+            "thinking": 234,
+            "first": 4.725485511007719
+          },
+          "direct": {
+            "text": "The person who sounded muffled liked cats because they are independent and always seem to be doing what they want to be doing.",
+            "score": "full",
+            "thinking": 234,
+            "first": 4.725485511007719
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The speaker who sounded muffled is not present in the audio; however, the speaker who discusses cats states they like them because they are independent and seem to know what they are doing.",
+            "score": "partial",
+            "thinking": 197,
+            "first": 4.463377592037432
+          },
+          "original": {
+            "text": "The person who sounded muffled liked cats because they are independent and always seem to be doing what they want to be doing.",
+            "score": "full",
+            "thinking": 202,
+            "first": 1.7937677019508556
+          },
+          "recovered": {
+            "text": "The person who sounded muffled liked cats because they are independent and always seem to be doing what they want to be doing.",
+            "score": "full",
+            "thinking": 202,
+            "first": 1.7937677019508556
+          },
+          "direct": {
+            "text": "The person who sounded muffled liked cats because they are independent and always seem to be doing what they want to be doing.",
+            "score": "full",
+            "thinking": 202,
+            "first": 1.7937677019508556
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/ES2015a-1.flac"
+    },
+    {
+      "id": "ES2015a",
+      "corpus": "AMI",
+      "version": 2,
+      "question": "Assistant, which animal did the person who sounded muffled like, and why?",
+      "reference": "Dogs, for being friendly companions or for helping people as police dogs or guide dogs.",
+      "source_speaker": "C",
+      "source_spans": [
+        [
+          590.8,
+          631.51
+        ],
+        [
+          698.77,
+          737.45
+        ]
+      ],
+      "placement": [
+        710.3,
+        713.3
+      ],
+      "asr": [
+        "Not as artistic as Heather Drone, a bit more cartoon style. But I like cats because they're so independent and they always seem to be doing what they want to be doing. Um, but that doesn't mean they're completely not sociable because they enjoy interacting with humans as well and they seem to enjoy the good things like sunshine and um running around outside as well as being inside and enjoying their food and generally just they just seem so cool and they just know what they're doing. I reckon they're sort of they've got it sorted. They know what they want. Basically, that's why I like cats.",
+        "Right. You know what it's supposed to be. Um, I like dogs because um, they're so good because they can be trained to be police dogs and CNI dogs and they're just such friendly animals and like they're more of a companion than cats. I've nothing against cats. Cats don't really like me, so I can't like them. But they're just so friendly and warm and nice animals that don't look like that."
+      ],
+      "notes": [
+        {
+          "direct": "um, they're so good because",
+          "excerpt": 2,
+          "start": 11.62,
+          "end": 14.75,
+          "original": "um, they're so good because",
+          "enhanced": "um, they're so good because",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The person who sounded muffled liked dogs because they are friendly, can be trained for jobs like police work, and are warm and nice companions.",
+            "score": "full",
+            "thinking": 317,
+            "first": 2.7056441229069605
+          },
+          "original": {
+            "text": "The person who sounded muffled likes dogs because they are trainable for roles like police and CNI dogs and are friendly, companionable animals.",
+            "score": "full",
+            "thinking": 277,
+            "first": 2.486087601049803
+          },
+          "recovered": {
+            "text": "The person who sounded muffled likes dogs because they are trainable for roles like police and CNI dogs and are friendly, companionable animals.",
+            "score": "full",
+            "thinking": 277,
+            "first": 2.486087601049803
+          },
+          "direct": {
+            "text": "The person who sounded muffled likes dogs because they are trainable for roles like police and CNI dogs and are friendly, companionable animals.",
+            "score": "full",
+            "thinking": 277,
+            "first": 2.486087601049803
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The person who sounded muffled liked dogs because they are so good to humans, such as being trained as police or C&I dogs. They also described them as friendly and more of a companion than cats.",
+            "score": "full",
+            "thinking": 245,
+            "first": 2.136192573932931
+          },
+          "original": {
+            "text": "The person who sounded muffled likes dogs because they are friendly and trainable companions that can be trained to be police dogs and C&I dogs.",
+            "score": "full",
+            "thinking": 297,
+            "first": 2.6527135150972754
+          },
+          "recovered": {
+            "text": "The person who sounded muffled likes dogs because they are friendly and trainable companions that can be trained to be police dogs and C&I dogs.",
+            "score": "full",
+            "thinking": 297,
+            "first": 2.6527135150972754
+          },
+          "direct": {
+            "text": "The person who sounded muffled likes dogs because they are friendly and trainable companions that can be trained to be police dogs and C&I dogs.",
+            "score": "full",
+            "thinking": 297,
+            "first": 2.6527135150972754
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The person who sounded muffled liked dogs because they are friendly, trainable companions that help humans, and they also mentioned that cats do not like them.",
+            "score": "full",
+            "thinking": 225,
+            "first": 1.9715927299112082
+          },
+          "original": {
+            "text": "The person who sounded muffled liked dogs because they are friendly, good with humans, and can be trained for roles like police or sniffer dogs.",
+            "score": "full",
+            "thinking": 249,
+            "first": 2.2609512340277433
+          },
+          "recovered": {
+            "text": "The person who sounded muffled liked dogs because they are friendly, good with humans, and can be trained for roles like police or sniffer dogs.",
+            "score": "full",
+            "thinking": 249,
+            "first": 2.2609512340277433
+          },
+          "direct": {
+            "text": "The person who sounded muffled liked dogs because they are friendly, good with humans, and can be trained for roles like police or sniffer dogs.",
+            "score": "full",
+            "thinking": 249,
+            "first": 2.2609512340277433
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/ES2015a-2.flac"
+    },
+    {
+      "id": "ES2016a",
+      "corpus": "AMI",
+      "version": 1,
+      "question": "Assistant, what design did the person whose voice went muffled suggest for the remote?",
+      "reference": "A keyboard-like or game-controller shape, possibly hinged so it could flip open.",
+      "source_speaker": "D",
+      "source_spans": [
+        [
+          875.85,
+          905.04
+        ],
+        [
+          920.55,
+          936.1
+        ]
+      ],
+      "placement": [
+        895.53,
+        898.53
+      ],
+      "asr": [
+        "Okay, I'll draw something. So if go ahead. My idea was just to have it be kind of like a keyboard type shape, you know, like video games. So but maybe I mean that would be kind of big and bulky. We could also try to do the hinge thing so it could like flip out that way? I don't know. That's my idea.",
+        "I mean maybe designing something that's sort of like well I suppose not everybody's everybody's hand's the same, but something that would just maybe fit in the hand easier. Something with a grip. Yeah, with a grip."
+      ],
+      "notes": [
+        {
+          "direct": "try to do the hinge thing so it could like flip out",
+          "excerpt": 1,
+          "start": 19.45,
+          "end": 22.88,
+          "original": "try to do the hinge thing so it could like flip out",
+          "enhanced": "try to do the hinge thing so it could like flip out",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The person suggested designing the remote to be shaped like a keyboard, similar to those used in video games.",
+            "score": "full",
+            "thinking": 341,
+            "first": 2.864379032049328
+          },
+          "original": {
+            "text": "The person suggested trying to do the hinge thing so it could flip out.",
+            "score": "full",
+            "thinking": 203,
+            "first": 1.78172871703282
+          },
+          "recovered": {
+            "text": "The person suggested trying to do the hinge thing so it could flip out.",
+            "score": "full",
+            "thinking": 203,
+            "first": 1.78172871703282
+          },
+          "direct": {
+            "text": "The person suggested trying to do the hinge thing so it could flip out.",
+            "score": "full",
+            "thinking": 203,
+            "first": 1.78172871703282
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The speaker suggested designing the remote to be shaped like a keyboard, similar to a video game controller. They also proposed a hinge mechanism that would allow it to flip out as an alternative to avoid making it too big and bulky.",
+            "score": "full",
+            "thinking": 268,
+            "first": 2.291665228898637
+          },
+          "original": {
+            "text": "The person with the muffled voice suggested trying to do the hinge thing so it could flip out.",
+            "score": "full",
+            "thinking": 192,
+            "first": 1.6996262079337612
+          },
+          "recovered": {
+            "text": "The person with the muffled voice suggested trying to do the hinge thing so it could flip out.",
+            "score": "full",
+            "thinking": 192,
+            "first": 1.6996262079337612
+          },
+          "direct": {
+            "text": "The person with the muffled voice suggested trying to do the hinge thing so it could flip out.",
+            "score": "full",
+            "thinking": 192,
+            "first": 1.6996262079337612
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The person suggested designing it to be a keyboard-type shape, similar to those used in video games. However, since that might be too big and bulky, they also proposed adding a hinge so it could flip out.",
+            "score": "full",
+            "thinking": 277,
+            "first": 2.3585510589182377
+          },
+          "original": {
+            "text": "The person suggested making it like a hinge so it could flip out.",
+            "score": "full",
+            "thinking": 196,
+            "first": 1.7302781039616093
+          },
+          "recovered": {
+            "text": "The person suggested making it like a hinge so it could flip out.",
+            "score": "full",
+            "thinking": 196,
+            "first": 1.7302781039616093
+          },
+          "direct": {
+            "text": "The person suggested making it like a hinge so it could flip out.",
+            "score": "full",
+            "thinking": 196,
+            "first": 1.7302781039616093
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/ES2016a-1.flac"
+    },
+    {
+      "id": "ES2016a",
+      "corpus": "AMI",
+      "version": 2,
+      "question": "Assistant, what design did the person whose voice went muffled suggest for the remote?",
+      "reference": "A shape or grip that would fit more easily in the hand.",
+      "source_speaker": "C",
+      "source_spans": [
+        [
+          875.85,
+          905.04
+        ],
+        [
+          920.55,
+          936.1
+        ]
+      ],
+      "placement": [
+        926.75,
+        929.75
+      ],
+      "asr": [
+        "Okay, I'll draw something. So if go ahead. My idea was just to have it be kind of like a keyboard type shape, you know, like video games. So but maybe I mean that would be kind of big and bulky. We could also try to do the hinge thing so it could like flip out that way. I don't know. That's my idea.",
+        "I mean maybe designing something that's sort of like everybody's hand's the same, but something that would just maybe fit in the hand easier. Something with a grip. Yeah, a grip."
+      ],
+      "notes": [
+        {
+          "direct": "",
+          "excerpt": 2,
+          "start": 7.08,
+          "end": 9.5,
+          "original": "",
+          "enhanced": "",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The person with the muffled voice suggested designing something that would fit in the hand more easily, with a grip.",
+            "score": "full",
+            "thinking": 266,
+            "first": 2.2864766400307417
+          },
+          "original": {
+            "text": "The person with the muffled voice suggested designing something that would fit in the hand more easily, with a grip.",
+            "score": "full",
+            "thinking": 266,
+            "first": 2.2864766400307417
+          },
+          "recovered": {
+            "text": "The person with the muffled voice suggested designing something that would fit in the hand more easily, with a grip.",
+            "score": "full",
+            "thinking": 266,
+            "first": 2.2864766400307417
+          },
+          "direct": {
+            "text": "The person with the muffled voice suggested designing something that would fit in the hand more easily, with a grip.",
+            "score": "full",
+            "thinking": 266,
+            "first": 2.2864766400307417
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The person with the muffled voice suggested designing a remote that would fit more easily in the hand and include a grip.",
+            "score": "full",
+            "thinking": 216,
+            "first": 1.8937476839637384
+          },
+          "original": {
+            "text": "The person with the muffled voice suggested designing a remote that would fit more easily in the hand and include a grip.",
+            "score": "full",
+            "thinking": 216,
+            "first": 1.8937476839637384
+          },
+          "recovered": {
+            "text": "The person with the muffled voice suggested designing a remote that would fit more easily in the hand and include a grip.",
+            "score": "full",
+            "thinking": 216,
+            "first": 1.8937476839637384
+          },
+          "direct": {
+            "text": "The person with the muffled voice suggested designing a remote that would fit more easily in the hand and include a grip.",
+            "score": "full",
+            "thinking": 216,
+            "first": 1.8937476839637384
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The design suggestion from the muffled speaker is not clear, as the audio clip for that speaker is incomplete and does not contain their proposed design.",
+            "score": "incorrect",
+            "thinking": 302,
+            "first": 2.5802009870531037
+          },
+          "original": {
+            "text": "The design suggestion from the muffled speaker is not clear, as the audio clip for that speaker is incomplete and does not contain their proposed design.",
+            "score": "incorrect",
+            "thinking": 302,
+            "first": 2.5802009870531037
+          },
+          "recovered": {
+            "text": "The design suggestion from the muffled speaker is not clear, as the audio clip for that speaker is incomplete and does not contain their proposed design.",
+            "score": "incorrect",
+            "thinking": 302,
+            "first": 2.5802009870531037
+          },
+          "direct": {
+            "text": "The design suggestion from the muffled speaker is not clear, as the audio clip for that speaker is incomplete and does not contain their proposed design.",
+            "score": "incorrect",
+            "thinking": 302,
+            "first": 2.5802009870531037
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/ES2016a-2.flac"
+    },
+    {
+      "id": "4360366",
+      "corpus": "ConEC",
+      "version": 1,
+      "question": "Assistant, what did the analyst who sounded muffled want to know?",
+      "reference": "More detail about the estimated 50-basis-point increase in the loss trend.",
+      "source_speaker": "S9",
+      "source_spans": [
+        [
+          2788.06,
+          2804.32
+        ],
+        [
+          3736.76,
+          3745.68
+        ]
+      ],
+      "placement": [
+        2798.2,
+        2801.2
+      ],
+      "asr": [
+        "Your next question comes along of Mayor Schiltz with KDW. Please go ahead. Great, thanks. Greg, if I heard you correctly in your prepared comments, you talked about a fifty basis point increase in loss fed. And I was hoping you could flush that out a little.",
+        "And on the personal auto side, are you assuming or expecting additional refunds in the third quarter as well?"
+      ],
+      "notes": [
+        {
+          "direct": "a fifty basis point increase in loss fed.",
+          "excerpt": 1,
+          "start": 9.93,
+          "end": 13.32,
+          "original": "a fifty basis point increase in loss fed.",
+          "enhanced": "a fifty basis point increase in loss fed.",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The analyst wanted to know if the speaker could elaborate on the 50 basis point increase in the loss rate mentioned in the prepared comments.",
+            "score": "full",
+            "thinking": 257,
+            "first": 2.1689632799243554
+          },
+          "original": {
+            "text": "The analyst who sounded muffled wanted to know about the fifty basis point increase in loss fed and asked for further clarification on that point.",
+            "score": "partial",
+            "thinking": 276,
+            "first": 2.3439618120901287
+          },
+          "recovered": {
+            "text": "The analyst who sounded muffled wanted to know about the fifty basis point increase in loss fed and asked for further clarification on that point.",
+            "score": "partial",
+            "thinking": 276,
+            "first": 2.3439618120901287
+          },
+          "direct": {
+            "text": "The analyst who sounded muffled wanted to know about the fifty basis point increase in loss fed and asked for further clarification on that point.",
+            "score": "partial",
+            "thinking": 276,
+            "first": 2.3439618120901287
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The muffled analyst asked about a 50 basis point increase in loss and wanted the speaker to elaborate on that figure.",
+            "score": "full",
+            "thinking": 284,
+            "first": 2.395383829018101
+          },
+          "original": {
+            "text": "The analyst who sounded muffled wanted clarification on the fifty basis point increase in loss fed mentioned in the prepared comments.",
+            "score": "partial",
+            "thinking": 545,
+            "first": 4.5078322779154405
+          },
+          "recovered": {
+            "text": "The analyst who sounded muffled wanted clarification on the fifty basis point increase in loss fed mentioned in the prepared comments.",
+            "score": "partial",
+            "thinking": 545,
+            "first": 4.5078322779154405
+          },
+          "direct": {
+            "text": "The analyst who sounded muffled wanted clarification on the fifty basis point increase in loss fed mentioned in the prepared comments.",
+            "score": "partial",
+            "thinking": 545,
+            "first": 4.5078322779154405
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The analyst who sounded muffled wanted to know about the 50 basis point increase in loss mentioned in the prepared comments.",
+            "score": "full",
+            "thinking": 264,
+            "first": 2.232325157034211
+          },
+          "original": {
+            "text": "The muffled analyst wanted to know about the fifty basis point increase in loss fed that was mentioned in the prepared comments. He was asking for clarification on that specific point.",
+            "score": "partial",
+            "thinking": 287,
+            "first": 2.4366996040334925
+          },
+          "recovered": {
+            "text": "The muffled analyst wanted to know about the fifty basis point increase in loss fed that was mentioned in the prepared comments. He was asking for clarification on that specific point.",
+            "score": "partial",
+            "thinking": 287,
+            "first": 2.4366996040334925
+          },
+          "direct": {
+            "text": "The muffled analyst wanted to know about the fifty basis point increase in loss fed that was mentioned in the prepared comments. He was asking for clarification on that specific point.",
+            "score": "partial",
+            "thinking": 287,
+            "first": 2.4366996040334925
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/4360366-1.flac"
+    },
+    {
+      "id": "4360366",
+      "corpus": "ConEC",
+      "version": 2,
+      "question": "Assistant, what did the analyst who sounded muffled want to know?",
+      "reference": "Whether there would be more personal auto insurance refunds in the third quarter.",
+      "source_speaker": "S14",
+      "source_spans": [
+        [
+          2788.06,
+          2804.32
+        ],
+        [
+          3736.76,
+          3745.68
+        ]
+      ],
+      "placement": [
+        3739.55,
+        3742.55
+      ],
+      "asr": [
+        "Your next question comes along of Mayor Schiltz with KDW. Please go ahead. Great. Thanks. Greg, if I heard you correctly in your prepared comments, you talked about a fifty basis point increase in loss trend, and I was hoping you could flush that out a little.",
+        "Okay. And on the personal auto side, are you assuming or expecting additional refunds in the third quarter as well?"
+      ],
+      "notes": [
+        {
+          "direct": "or expecting additional refunds in",
+          "excerpt": 2,
+          "start": 2.55,
+          "end": 5.97,
+          "original": "or expecting additional refunds in",
+          "enhanced": "or expecting additional refunds in",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The analyst who sounded muffled wanted to know if the company was assuming or expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 200,
+            "first": 1.7418629209278151
+          },
+          "original": {
+            "text": "The analyst asked if the company is assuming or expecting additional refunds in the third quarter as well.",
+            "score": "full",
+            "thinking": 262,
+            "first": 2.209291984094307
+          },
+          "recovered": {
+            "text": "The analyst asked if the company is assuming or expecting additional refunds in the third quarter as well.",
+            "score": "full",
+            "thinking": 262,
+            "first": 2.209291984094307
+          },
+          "direct": {
+            "text": "The analyst asked if the company is assuming or expecting additional refunds in the third quarter as well.",
+            "score": "full",
+            "thinking": 262,
+            "first": 2.209291984094307
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The analyst asked if the company was expecting additional refunds on the personal auto side in the third quarter. However, the provided audio only contains the question and does not include the company's response.",
+            "score": "full",
+            "thinking": 324,
+            "first": 2.729706777026877
+          },
+          "original": {
+            "text": "The analyst who sounded muffled wanted to know if the company was expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 270,
+            "first": 2.2839203630574048
+          },
+          "recovered": {
+            "text": "The analyst who sounded muffled wanted to know if the company was expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 270,
+            "first": 2.2839203630574048
+          },
+          "direct": {
+            "text": "The analyst who sounded muffled wanted to know if the company was expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 270,
+            "first": 2.2839203630574048
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The analyst who sounded muffled wanted to know if the company was assuming or expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 222,
+            "first": 1.8932885969989002
+          },
+          "original": {
+            "text": "The muffled analyst wanted to know if the company was assuming or expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 232,
+            "first": 1.99324471806176
+          },
+          "recovered": {
+            "text": "The muffled analyst wanted to know if the company was assuming or expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 232,
+            "first": 1.99324471806176
+          },
+          "direct": {
+            "text": "The muffled analyst wanted to know if the company was assuming or expecting additional refunds in the third quarter.",
+            "score": "full",
+            "thinking": 232,
+            "first": 1.99324471806176
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/4360366-2.flac"
+    },
+    {
+      "id": "4360674",
+      "corpus": "ConEC",
+      "version": 1,
+      "question": "Assistant, what was the caller asking about when their voice went muffled?",
+      "reference": "Whether Texas could become a target for mergers and acquisitions, and what would need to change.",
+      "source_speaker": "S7",
+      "source_spans": [
+        [
+          3305.0,
+          3324.42
+        ],
+        [
+          3515.84,
+          3541.97
+        ]
+      ],
+      "placement": [
+        3314.2,
+        3317.2
+      ],
+      "asr": [
+        "Got it. That's really helpful. Thank you so much for those comments. I just had one other quick MNA follow up. I was just wondering if is there any path for Texas to be a target of interest for you from an MNA perspective? Or what would need to change there? Thanks.",
+        "Got it. And one other question, just on the Florida utilities. You have been the industry leader in terms of cost management. Do you think the pace of change and O and M cost declines will stay at this level, meaning the year over year change or decline rates? Or do you think you're reaching a point where it'll start to flatten out, where the ability to continue to take out as much cost as you've done every year will start to slow?"
+      ],
+      "notes": [
+        {
+          "direct": "there any path for Texas to be a target",
+          "excerpt": 1,
+          "start": 8.97,
+          "end": 12.43,
+          "original": "there any path for Texas to be a target",
+          "enhanced": "there any path for Texas to be a target",
+          "speaker_recovered": false
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The caller was asking whether Texas would be a potential target for a merger or acquisition.",
+            "score": "full",
+            "thinking": 355,
+            "first": 2.977951572975144
+          },
+          "original": {
+            "text": "The caller was asking if there is a path for Texas to be considered a target of interest for mergers and acquisitions.",
+            "score": "full",
+            "thinking": 258,
+            "first": 2.2185888349777088
+          },
+          "recovered": {
+            "text": "The caller was asking if there is a path for Texas to be considered a target of interest for mergers and acquisitions.",
+            "score": "full",
+            "thinking": 258,
+            "first": 2.2185888349777088
+          },
+          "direct": {
+            "text": "The caller was asking if there is a path for Texas to be considered a target of interest for mergers and acquisitions.",
+            "score": "full",
+            "thinking": 258,
+            "first": 2.2185888349777088
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The caller asked whether Texas would be a target of interest for the company from an M&A perspective and what would need to change for that to happen.",
+            "score": "full",
+            "thinking": 315,
+            "first": 2.693769281031564
+          },
+          "original": {
+            "text": "The caller was asking whether there is any path for Texas to be considered a target of interest for a merger or acquisition.",
+            "score": "full",
+            "thinking": 253,
+            "first": 2.1734091519610956
+          },
+          "recovered": {
+            "text": "The caller was asking whether there is any path for Texas to be considered a target of interest for a merger or acquisition.",
+            "score": "full",
+            "thinking": 253,
+            "first": 2.1734091519610956
+          },
+          "direct": {
+            "text": "The caller was asking whether there is any path for Texas to be considered a target of interest for a merger or acquisition.",
+            "score": "full",
+            "thinking": 253,
+            "first": 2.1734091519610956
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The caller was asking if Texas could become a target of interest for M&A and what would need to change for that to happen.",
+            "score": "full",
+            "thinking": 272,
+            "first": 2.317993359058164
+          },
+          "original": {
+            "text": "The caller was asking if Texas could be a target of interest for the company from an M&A perspective.",
+            "score": "full",
+            "thinking": 239,
+            "first": 2.071738390950486
+          },
+          "recovered": {
+            "text": "The caller was asking if Texas could be a target of interest for the company from an M&A perspective.",
+            "score": "full",
+            "thinking": 239,
+            "first": 2.071738390950486
+          },
+          "direct": {
+            "text": "The caller was asking if Texas could be a target of interest for the company from an M&A perspective.",
+            "score": "full",
+            "thinking": 239,
+            "first": 2.071738390950486
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/4360674-1.flac"
+    },
+    {
+      "id": "4360674",
+      "corpus": "ConEC",
+      "version": 2,
+      "question": "Assistant, what was the caller asking about when their voice went muffled?",
+      "reference": "Whether the Florida utilities can keep cutting operations and maintenance costs at the current pace or the savings will slow.",
+      "source_speaker": "S8",
+      "source_spans": [
+        [
+          3305.0,
+          3324.42
+        ],
+        [
+          3515.84,
+          3541.97
+        ]
+      ],
+      "placement": [
+        3527.9,
+        3530.9
+      ],
+      "asr": [
+        "Got it. That's really helpful. Thank you so much for those comments. I just had one other quick MNA follow up. I was just wondering if is there any path for Texas to be a target of interest for you from an MNA perspective? Or what would need to change there?",
+        "Got it. And one other question, just on the Florida utilities. You have been the industry leader in terms of cost management. Do you think the pace of change and O and M cost declines at this level means year over year change or decline rates? Or do you think you're reaching a point where it'll start to flatten out, where the ability to continue to take out as much cost as you've done every year will start to slow?"
+      ],
+      "notes": [
+        {
+          "direct": "over year change or decline rates? Or do you think you're reaching",
+          "excerpt": 2,
+          "start": 11.75,
+          "end": 15.3,
+          "original": "",
+          "enhanced": "",
+          "speaker_recovered": true
+        }
+      ],
+      "answers": {
+        "23": {
+          "times": {
+            "text": "The caller was asking about the pace of O&M cost declines for Florida utilities and whether the rate of decline will continue or start to slow down.",
+            "score": "full",
+            "thinking": 300,
+            "first": 2.5648146980674937
+          },
+          "original": {
+            "text": "The caller was asking about the pace of O&M cost declines for Florida utilities and whether the rate of decline will continue or start to slow down.",
+            "score": "full",
+            "thinking": 300,
+            "first": 2.5648146980674937
+          },
+          "recovered": {
+            "text": "The caller was asking about the pace of O&M cost declines for Florida utilities and whether the rate of decline will continue or start to slow down.",
+            "score": "full",
+            "thinking": 300,
+            "first": 2.5648146980674937
+          },
+          "direct": {
+            "text": "The caller was asking about the pace of O&M cost declines for Florida utilities and whether the ability to continue reducing costs at the current rate will slow down.",
+            "score": "full",
+            "thinking": 276,
+            "first": 2.3625181230017915
+          }
+        },
+        "37": {
+          "times": {
+            "text": "The caller was asking whether the pace of decline in O&M costs for Florida utilities will continue at the current rate or if it will flatten out.",
+            "score": "full",
+            "thinking": 317,
+            "first": 2.7045375399757177
+          },
+          "original": {
+            "text": "The caller was asking whether the pace of decline in O&M costs for Florida utilities will continue at the current rate or if it will flatten out.",
+            "score": "full",
+            "thinking": 317,
+            "first": 2.7045375399757177
+          },
+          "recovered": {
+            "text": "The caller was asking whether the pace of decline in O&M costs for Florida utilities will continue at the current rate or if it will flatten out.",
+            "score": "full",
+            "thinking": 317,
+            "first": 2.7045375399757177
+          },
+          "direct": {
+            "text": "The caller was asking whether the pace of year-over-year cost declines would continue at the current level or if they were reaching a point where the ability to reduce costs would start to slow.",
+            "score": "full",
+            "thinking": 272,
+            "first": 2.350921442033723
+          }
+        },
+        "71": {
+          "times": {
+            "text": "The muffled voice was asking about the pace of O&M cost declines for Florida utilities.",
+            "score": "full",
+            "thinking": 296,
+            "first": 2.556703210924752
+          },
+          "original": {
+            "text": "The muffled voice was asking about the pace of O&M cost declines for Florida utilities.",
+            "score": "full",
+            "thinking": 296,
+            "first": 2.556703210924752
+          },
+          "recovered": {
+            "text": "The muffled voice was asking about the pace of O&M cost declines for Florida utilities.",
+            "score": "full",
+            "thinking": 296,
+            "first": 2.556703210924752
+          },
+          "direct": {
+            "text": "The caller was asking whether the pace of year-over-year cost declines for Florida utilities would continue or if it would start to flatten out.",
+            "score": "full",
+            "thinking": 259,
+            "first": 2.2156370020238683
+          }
+        }
+      },
+      "audio": "research/speaker-recovery/audio/4360674-2.flac"
+    }
+  ],
+  "stats": {
+    "23": {
+      "times": {
+        "recordings": 8,
+        "pairs": 4,
+        "thinking": 290.62,
+        "first": 2.773
+      },
+      "original": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 259.5,
+        "first": 2.242
+      },
+      "recovered": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 259.5,
+        "first": 2.242
+      },
+      "direct": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 256.5,
+        "first": 2.217
+      }
+    },
+    "37": {
+      "times": {
+        "recordings": 7,
+        "pairs": 3,
+        "thinking": 283.62,
+        "first": 2.429
+      },
+      "original": {
+        "recordings": 7,
+        "pairs": 3,
+        "thinking": 290.5,
+        "first": 2.83
+      },
+      "recovered": {
+        "recordings": 7,
+        "pairs": 3,
+        "thinking": 290.5,
+        "first": 2.83
+      },
+      "direct": {
+        "recordings": 7,
+        "pairs": 3,
+        "thinking": 284.88,
+        "first": 2.786
+      }
+    },
+    "71": {
+      "times": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 256.88,
+        "first": 2.547
+      },
+      "original": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 250.38,
+        "first": 2.178
+      },
+      "recovered": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 250.38,
+        "first": 2.178
+      },
+      "direct": {
+        "recordings": 6,
+        "pairs": 2,
+        "thinking": 245.75,
+        "first": 2.135
+      }
+    }
+  },
+  "coverage": {
+    "development": {
+      "recordings": 12,
+      "detected": 12,
+      "false_events": 2,
+      "old_labels": 7,
+      "new_labels": 9,
+      "old_quotes": 5,
+      "new_quotes": 6,
+      "extra_calls": 2,
+      "extra_thinking": 5693
+    },
+    "test": {
+      "recordings": 8,
+      "detected": 8,
+      "false_events": 0,
+      "old_labels": 6,
+      "new_labels": 7,
+      "old_quotes": 6,
+      "new_quotes": 6,
+      "extra_calls": 1,
+      "extra_thinking": 3072
+    }
+  },
+  "gate": {
+    "development": [
+      {
+        "id": "ES2013b",
+        "version": 1,
+        "speaker": "D",
+        "correct": true,
+        "quote": "D, stereo, remote control users out there, eighty percent would spend more",
+        "quote_speaker_checked": true,
+        "span": {
+          "text": "D, stereo, remote control users out there, eighty percent would spend more",
+          "start": 23.2,
+          "end": 27.6
+        },
+        "writer_issue": null
+      },
+      {
+        "id": "4341191",
+        "version": 1,
+        "speaker": "S11",
+        "correct": true,
+        "quote": "",
+        "quote_speaker_checked": null,
+        "span": null,
+        "writer_issue": "JSONDecodeError"
+      }
+    ],
+    "test": [
+      {
+        "id": "4360674",
+        "version": 2,
+        "speaker": "S8",
+        "correct": true,
+        "quote": "",
+        "quote_speaker_checked": null,
+        "span": null,
+        "writer_issue": "JSONDecodeError"
+      }
+    ]
+  },
+  "direct_review": {
+    "development": [
+      {
+        "id": "ES2013b",
+        "version": 1,
+        "quote": {
+          "text": "D V D, stereo, remote control users out there, eighty percent would",
+          "start": 22.88,
+          "end": 27.04
+        },
+        "correct_speaker": true
+      },
+      {
+        "id": "4341191",
+        "version": 1,
+        "quote": {
+          "text": "Minus sixty percent. Have we lost these? Or will these come back",
+          "start": 10.4,
+          "end": 16.240000000000002
+        },
+        "correct_speaker": true
+      }
+    ],
+    "test": [
+      {
+        "id": "4360674",
+        "version": 2,
+        "quote": {
+          "text": "over year change or decline rates? Or do you think you're reaching",
+          "start": 14.88,
+          "end": 18.080000000000002
+        },
+        "correct_speaker": true
+      }
+    ]
+  },
+  "controls": [
+    {
+      "id": "ES2011a",
+      "excerpt": 2,
+      "start": 6.0,
+      "kind": "intervening speaker",
+      "assigned": false
+    },
+    {
+      "id": "ES2014d",
+      "excerpt": 2,
+      "start": 7.5,
+      "kind": "speaker change",
+      "assigned": false
+    },
+    {
+      "id": "ES2014d",
+      "excerpt": 1,
+      "start": 1.5,
+      "kind": "speaker change",
+      "assigned": false
+    },
+    {
+      "id": "ES2014d",
+      "excerpt": 1,
+      "start": 9.0,
+      "kind": "speaker change",
+      "assigned": false
+    },
+    {
+      "id": "ES2014d",
+      "excerpt": 1,
+      "start": 17.0,
+      "kind": "speaker change",
+      "assigned": false
+    },
+    {
+      "id": "ES2015a",
+      "excerpt": 2,
+      "start": 24.0,
+      "kind": "intervening speaker",
+      "assigned": true
+    },
+    {
+      "id": "ES2016a",
+      "excerpt": 1,
+      "start": 1.5,
+      "kind": "intervening speaker",
+      "assigned": false
+    }
+  ],
+  "original_writer": {
+    "calls": 6,
+    "thinking": 1992
+  },
+  "distinct_calls": 45,
+  "reviewed": 43
+}
