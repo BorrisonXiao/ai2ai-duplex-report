@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "now": [
     {
       "id": "mu-text",
@@ -87,10 +87,17 @@
     },
     {
       "id": "replay-evidence-followup",
+      "status": "complete",
+      "text": "Direct answers, thinker-selected replay and a name-check rule each scored 29/36, and the rule reduced request-time thinking without reducing time to the first answer.",
+      "url": "experiments/exchange-coverage.html#choice",
+      "label": "Whole-exchange results"
+    },
+    {
+      "id": "identity-overlap-next",
       "status": "pending",
-      "text": "Adjust the saved windows to include the spoken name and the next reply, then verify name coverage on the source audio before testing the replay decision again.",
-      "url": "experiments/post-question-replay.html#next",
-      "label": "Next experiment and goal"
+      "text": "Test a short replay of the reply when speakers overlap, and compare it with replaying the whole exchange to see which preserves the requested detail.",
+      "url": "experiments/exchange-coverage.html#next",
+      "label": "Next test and goal"
     }
   ],
   "definition": {
@@ -459,6 +466,11 @@
             "text": "On four fresh recordings, showing independent name checks prompted one replay in 36 requests, and that replay recovered an activity while leaving the speaker’s name wrong.",
             "url": "experiments/post-question-replay.html#fresh",
             "label": "Replay decisions and name checks"
+          },
+          {
+            "text": "Direct answers, thinker-selected replay and a name-check rule each scored 29/36, and the rule reduced request-time thinking without reducing time to the first answer.",
+            "url": "experiments/exchange-coverage.html#choice",
+            "label": "Replay decisions and costs"
           }
         ]
       },
