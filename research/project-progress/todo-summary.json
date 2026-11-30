@@ -59,16 +59,30 @@
     },
     {
       "id": "selective-audio-replay",
-      "status": "pending",
-      "text": "Test replay on a larger held-out sample balanced between AMI and ConEC, and use a second name recognizer before replay to test whether selective replay preserves accuracy with less waiting.",
-      "url": "experiments/linked-turns.html#next",
-      "label": "Next test and goal"
+      "status": "complete",
+      "text": "Across 24 AMI and ConEC questions the thinker made no optional replay calls in 72 attempts, and an explicit two-action follow-up also produced no replays in 18 attempts.",
+      "url": "experiments/on-demand-replay.html#scores",
+      "label": "Review replay choices, scores and audio"
     },
     {
       "id": "pending-withdrawal",
       "status": "pending",
       "text": "Test delayed withdrawals alongside ordinary conversation that should leave an edit pending, then check whether the service can distinguish the two before committing the edit.",
       "url": "experiments/linked-turns.html#next",
+      "label": "Next test and goal"
+    },
+    {
+      "id": "replay-after-question",
+      "status": "pending",
+      "text": "On a development set, return one relevant clip or one equally long unrelated clip immediately after the same request to test whether a single post-question replay recovers the missing fact.",
+      "url": "experiments/on-demand-replay.html#next",
+      "label": "Next test and goal"
+    },
+    {
+      "id": "replay-name-evidence",
+      "status": "pending",
+      "text": "If a relevant clip helps, give the thinker an independent check on uncertain names and leave the replay decision to it. On new AMI and ConEC recordings, measure both missed opportunities and unnecessary calls alongside accuracy and latency.",
+      "url": "experiments/on-demand-replay.html#next",
       "label": "Next test and goal"
     }
   ],
@@ -423,6 +437,11 @@
             "text": "The task service applied all four corrections and suppressed duplicate writes, but a delayed edit revealed one missed withdrawal.",
             "url": "experiments/linked-turns.html#tasks",
             "label": "Compare the live outcomes and delayed writes"
+          },
+          {
+            "text": "Across 24 AMI and ConEC questions the thinker made no optional replay calls in 72 attempts, and an explicit two-action follow-up also produced no replays in 18 attempts.",
+            "url": "experiments/on-demand-replay.html#scores",
+            "label": "Review replay choices, scores and audio"
           }
         ]
       },
