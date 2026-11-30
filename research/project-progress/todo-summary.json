@@ -38,10 +38,24 @@
     },
     {
       "id": "role-followup",
+      "status": "complete",
+      "text": "Compare notes that quote the addressee on four new recordings and check the service on twelve new participant requests.",
+      "url": "experiments/addressee-evidence.html#examples",
+      "label": "Listen to the cases and compare answers"
+    },
+    {
+      "id": "recipient-evidence-next",
+      "text": "Test a note that links the spoken name to a short audio excerpt and the next speaker’s reply, and check whether it prevents incorrect or missing names on new AMI and ConEC recordings.",
       "status": "pending",
-      "text": "Test notes that save the exact spoken name of the addressee on new AMI and ConEC exchanges, and test the requester check on unseen corrections and cancellations.",
-      "url": "experiments/speaker-roles.html#speaker-notes",
-      "label": "Results and examples"
+      "url": "experiments/addressee-evidence.html#notes",
+      "label": "Evidence for this step"
+    },
+    {
+      "id": "request-state-next",
+      "text": "Track whether each requested edit is pending, replaced, withdrawn or saved, then test whether legitimate corrections succeed and each edit is applied only once on unseen conversations.",
+      "status": "pending",
+      "url": "experiments/addressee-evidence.html#service",
+      "label": "Evidence for this step"
     }
   ],
   "definition": {
@@ -375,6 +389,16 @@
             "text": "Transcript notes cut mean thinking after the question by 19%, with the same total number of fully correct answers across three runs.",
             "url": "experiments/speaker-roles.html#speaker-notes",
             "label": "Inspect the matched questions and answers"
+          },
+          {
+            "text": "On eight fresh AMI and ConEC questions, revised transcript notes cut mean request-time thinking from 964 to 662 tokens while losing fully correct answers.",
+            "url": "experiments/addressee-evidence.html#answers",
+            "label": "Scores, timing and saved notes"
+          },
+          {
+            "text": "Requester verification rejected two of four valid corrections in live conversations and admitted all four proposed duplicate writes in a separate service test.",
+            "url": "experiments/addressee-evidence.html#service",
+            "label": "Twelve live cases and twenty fixed decisions"
           }
         ]
       },
