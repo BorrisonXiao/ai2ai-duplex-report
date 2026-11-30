@@ -3911,6 +3911,24 @@
     "up": 0,
     "down": 1
   },
+  "thinking_without_recording": {
+    "ES2007b": {
+      "direct": 300.3333333333333,
+      "rule": 221.55555555555554
+    },
+    "ES2013a": {
+      "direct": 322.037037037037,
+      "rule": 322.7037037037037
+    },
+    "4382825": {
+      "direct": 394.962962962963,
+      "rule": 325.0740740740741
+    },
+    "4383161": {
+      "direct": 375.55555555555554,
+      "rule": 318.3333333333333
+    }
+  },
   "analysis": {
     "bullets": [
       [
@@ -3922,6 +3940,10 @@
         "Direct answers, thinker-selected replay and the name-check rule each gave 29 fully correct answers in 36 attempts."
       ],
       [
+        "choice",
+        "One AMI meeting accounted for the rule’s 15% reduction in average thinking tokens."
+      ],
+      [
         "examples",
         "The rule corrected who was filling in for whom on an earnings call, but chose the wrong exchange for two AMI questions."
       ]
@@ -3929,7 +3951,7 @@
     "length": "With the exchange selected from the reference, the earlier clips gave 33 fully correct answers and the whole exchanges gave 32, compared with 29 for direct answering. The only score change between clip lengths came from a question about overlapping AMI speech. The three questions for which the earlier writer had saved no relevant clip were already answered correctly in all nine runs.",
     "example": "In AMI ES2007b, Reissa says she is finishing her presentation while another speaker asks about internet shopping. Whisper captured the presentation in the 12-second clip but missed it in the longer mix. On the question that asked only about the activity, the thinker recovered the presentation in three runs with the short clip and two with the whole exchange. Some correct answers gave a weak explanation for the correct activity. The score covers the requested fact.",
     "decisions": "The thinker issued 36 valid answer-now calls. Replaying the source exchange could have corrected three direct answers. The rule recovered one and skipped the other two because the participant asked about an activity. Of its 18 replay calls, 12 selected the exchange containing the answer, and 14 were on attempts already answered correctly. The rule gained one full answer on ConEC and lost one on AMI.",
-    "cost": "The rule used about 15% fewer request-time thinking tokens than direct answering. Its estimated time to first final text rose from 2.54 to 2.72 seconds once question transcription was included. Asking the thinker to choose took 7.03 seconds. This pilot shows a token saving for the rule and no measured time saving.",
+    "cost": "The rule used about 15% fewer request-time thinking tokens than direct answering. Its estimated time to first final text rose from 2.54 to 2.72 seconds once question transcription was included. Asking the thinker to choose took 7.03 seconds. This pilot shows a token saving for the rule and no measured time saving. Leaving out AMI ES2013a gives 323 tokens with the rule and 322 with direct answering across the remaining three recordings.",
     "route_example": "On ConEC 4383161 the rule recovered that Antonio Hernandez was filling in for Benjamin Theurer. On AMI ES2007b it replayed the earlier check-in when the participant asked about Catherine. The answer added that she was connecting the remote control, although Catherine only said “just connecting this.” Under the frozen scoring this lost the activity point. Giving credit for the verb alone would raise the rule to 30/36 and leave direct answering at 29/36.",
     "next": [
       "Test a short replay of the reply when speakers overlap, and compare it with replaying the whole exchange to see which preserves the requested detail.",
