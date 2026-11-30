@@ -10975,7 +10975,7 @@
   "analysis": {
     "findings": [
       [
-        "The relevant 12-second clip recovered the first requested identity on 39/48 requests, compared with 30/48 for unrelated audio and 31/48 with no clip.",
+        "With a relevant 12-second clip, the thinker correctly identified the first requested speaker or group on 39/48 requests, compared with 30/48 for unrelated audio and 31/48 with no clip.",
         "scores",
         "Matched results"
       ],
@@ -10998,9 +10998,9 @@
     "fixed": [
       "Compared with the unrelated clip, the relevant clip recovered the first identity on 10 matched requests and lost it on 1. Its net first-identity score improved on 5 of eight recordings. The paired difference was +18.8 percentage points (95% interval +8.3 to +27.1, resampling recordings within each corpus).",
       "Compared with the empty result, a relevant replay reduced mean request-time thinking by 257 tokens and brought the first answer forward by 0.50 seconds on the 67 matched requests with an answer in all conditions. The paired 95% interval for the time change was -0.90 to -0.01 seconds. Locating the clip used reference evidence here, so this time excludes the cost of deciding where to replay.",
-      "When asked who wanted more features and which feature came up, the thinker named Pedro in all three runs with the relevant clip and in none with unrelated audio. On another question, every condition answered Ruth for Ruud. Whisper independently heard Ruud in that replay clip. Repeating a name was useful in some exchanges and left the same error in others."
+      "When asked who was asked to suggest more features and which feature came up, the thinker named Pedro in all three runs with the relevant clip and in none with unrelated audio. On another question, every condition answered Ruth for Ruud. Whisper independently heard Ruud in that replay clip. Repeating a name was useful in some exchanges and left the same error in others."
     ],
-    "fixed_milestone": "The relevant 12-second clip recovered the first requested identity on 39/48 requests, compared with 30/48 for unrelated audio and 31/48 with no clip.",
+    "fixed_milestone": "With a relevant 12-second clip, the thinker correctly identified the first requested speaker or group on 39/48 requests, compared with 30/48 for unrelated audio and 31/48 with no clip.",
     "compute": "Each job used one GPU: 6 on H100 NVL (95,830 MiB), 5 on H200 NVL (143,771 MiB), 9 on A100-SXM4-80GB (81,920 MiB), 1 on L40S (46,068 MiB). The audio encoder and thinker shared the evaluation worker’s GPU. Whisper separately checked all 32 development waveforms after clip selection. 5 allocations failed during startup before producing answers. Including those attempts, the study used 0.820 GPU-hours and at most 5 GPUs simultaneously. Fresh question synthesis and checking used F5 and the project’s sampled-noise mixer. The writer and independent recognizer ran sequentially on their own worker. The decision workers started after the notes, name checks and spoken questions were ready.",
     "next": [
       "Adjust the saved windows to include the spoken name and the next reply, then verify name coverage on the source audio before testing the replay decision again.",
