@@ -3,6 +3,7 @@ import json
 from build_navigation import ROOT, collection, refresh_page
 from build_reviewed_benchmark import e, table
 from site_navigation import experiment_subtabs
+import build_requester_followup as followup
 
 FOLDER='research/speaker-roles/'
 PAGE='experiments/speaker-roles.html'
@@ -19,10 +20,11 @@ def count_role(entries,source,key):
 def build():
     d=json.loads((ROOT/FOLDER/'results.json').read_text())
     rows=d['recordings'];sessions=d['sessions'];replays=d['replays']
-    body=['<ul>']
+    follow=followup.data()
+    body=['<ul>',followup.findings(follow)]
     for finding,anchor,label in d['findings']:
         body.append(f'<li>{e(finding)} <a href="#{e(anchor)}">{e(label)}</a></li>')
-    body.append('</ul><nav class="review-tabs secondary-tabs" aria-label="Role study sections"><a href="reviewed-benchmark.html">Full AMI and ConEC benchmark</a><a href="#recordings">Real recordings</a><a href="#replay">Same conversation and notes</a><a href="#sessions">Complete conversations</a></nav>')
+    body.append('</ul><nav class="review-tabs secondary-tabs" aria-label="Role study sections"><a href="reviewed-benchmark.html">Full AMI and ConEC benchmark</a><a href="#requester-check">Requester check</a><a href="#speaker-notes">Speaker-role notes</a><a href="#recordings">Earlier recording comparison</a><a href="#replay">Same conversation and notes</a><a href="#sessions">Complete conversations</a></nav>')
     body.append('<section id="recordings"><h2>Who said what in AMI and ConEC?</h2><p>Two AMI design meetings and two ConEC earnings calls each contribute two new questions. The eight form a separate semantic diagnostic. These held-out recordings appeared with different questions in the earlier 147-question evaluation. Each model saw or heard the same selected exchanges. The AMI examples use one continuous excerpt each. The earnings calls use two excerpts per call, in their original order.</p><p>Qwen3-30B-A3B-Thinking received the reference transcript with anonymous speaker labels and the written question. Qwen3-Omni-30B-A3B-Thinking heard the corresponding audio and a spoken question in the requester’s voice. Both answered directly from 66–80 seconds of earlier speech or its transcript, without notes or tools. The comparison changes both the model and its input.</p>')
     by_corpus=[]
     for mode,title in [('text','Speaker-labelled transcript'),('audio','Original audio')]:
@@ -94,6 +96,7 @@ def build():
                 body.append('<blockquote><b>Participant.</b> '+e(ex['participant'])+'</blockquote><blockquote><b>Next assistant reply.</b> '+e(ex['reply'] or 'No reply recorded.')+'</blockquote>')
     body.append('</details><p>'+e(d['interpretation'])+'</p></section><p><a href="../'+FOLDER+'results.json">Download all questions, answers, tool arguments and scores</a> · <a href="../todo.html#mu-text">Project checklist</a></p>')
     body.append('<details class="sample"><summary>Score recovery and compute</summary><p>One judge request timed out after the model returned too few rows for the tool calls. We repeated the evidence review on the same saved interaction, requiring one JSON row per call when repairing an invalid response. A previously scored control reproduced all six reported score fields. The final owner and date come from the original interaction in every case.</p><p>Each live session used two 80 GB GPUs, one for the thinker and one shared by the participant simulator and note writer. Three jobs used A100s and one used H100s. Scoring, text inference, audio inference and speech checks each used one A100 80 GB per job. Audio inference used the validated F5 questions. The initial audio process stopped during GPU initialization and was restarted before it had produced any answer. Total allocated time across this study was '+f"{d['resources']['gpu_hours']:.2f} GPU-hours, with a peak of {d['resources']['peak']} GPUs."+'</p></details>')
+    body.append(followup.render(follow))
     collection(PAGE,'experiments','Who asked, and who owns the task?','Speaker roles in AMI meetings, earnings calls and simulated task updates.',''.join(body),experiment_subtabs('reviewed'),'../')
     page=ROOT/PAGE;html=refresh_page(page,page.read_text(),navigation_only=True)
     css='<style>.sample{border:1px solid var(--line,currentColor);padding:.8rem;margin:1rem 0;border-radius:.5rem}.sample summary{cursor:pointer}.sample audio{max-width:100%}.sample code{overflow-wrap:anywhere}.table-scroll{overflow-x:auto}.table-scroll caption{text-align:left}.table-scroll table{width:100%}section[id],details[id]{scroll-margin-top:5rem}</style>'

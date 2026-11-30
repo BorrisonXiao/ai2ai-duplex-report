@@ -3,10 +3,10 @@
   "now": [
     {
       "id": "mu-text",
-      "text": "Compare the original and revised owner descriptions in simulated meetings and review speaker roles on AMI and ConEC.",
+      "text": "Test requester verification on tool calls and speaker-role notes on four new recordings.",
       "status": "complete",
-      "url": "experiments/speaker-roles.html",
-      "label": "Speaker roles and task updates"
+      "url": "experiments/speaker-roles.html#requester-check",
+      "label": "Reviewed tool and recording tests"
     },
     {
       "id": "uncertain-asr-quotes",
@@ -35,6 +35,13 @@
       "status": "complete",
       "url": "experiments/quote-challenge.html#attribution",
       "label": "Quote accuracy and source checks"
+    },
+    {
+      "id": "role-followup",
+      "status": "pending",
+      "text": "Test notes that save the exact spoken name of the addressee on new AMI and ConEC exchanges, and test the requester check on unseen corrections and cancellations.",
+      "url": "experiments/speaker-roles.html#speaker-notes",
+      "label": "Results and examples"
     }
   ],
   "definition": {
@@ -360,9 +367,14 @@
             "label": "Real conversation inputs and answers"
           },
           {
-            "text": "Next, test whether tying each proposed action to the speaker and exact request prevents unauthorized writes, and whether the same notes help recover addressees on fresh recordings.",
-            "url": "experiments/speaker-roles.html#sessions",
-            "label": "Completed conversation results"
+            "text": "Checking who actually requested an edit reduced premature writes from 7/8 to 0/8 conversations. The first check accepted the later correction in 6/8.",
+            "url": "experiments/speaker-roles.html#requester-check",
+            "label": "Compare attempted and executed writes"
+          },
+          {
+            "text": "Transcript notes cut mean thinking after the question by 19%, with the same total number of fully correct answers across three runs.",
+            "url": "experiments/speaker-roles.html#speaker-notes",
+            "label": "Inspect the matched questions and answers"
           }
         ]
       },
