@@ -99,8 +99,13 @@ def experiment_subtabs(current):
 def proposal_tabs(current, prefix=""):
     return tabs([
         ('overview', 'All proposals', 'proposals/index.html'),
+        ('streaming', 'Streaming transcripts and audio', 'proposals/streaming-transcripts.html'),
         ('prethinking', 'Amortized thinking', 'prethinking.html'),
     ], current, 'Proposal pages', prefix)
+
+
+def proposal_key(filename):
+    return {'prethinking.html': 'prethinking', 'streaming-transcripts.html': 'streaming'}.get(filename, 'overview')
 
 
 def progress_tabs(current, prefix=''):

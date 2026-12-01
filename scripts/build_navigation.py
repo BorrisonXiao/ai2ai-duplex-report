@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 
 from site_navigation import (
-    project_tabs, review_tabs, experiment_subtabs, proposal_tabs, progress_tabs,
+    project_tabs, review_tabs, experiment_subtabs, proposal_tabs, proposal_key, progress_tabs,
 )
 from project_language import prethinking_prose, thinker_prose, THINKER_REPORT_PAGES
 
@@ -109,8 +109,14 @@ def build_collections():
             ('Full-Duplex-Bench v2', 'The live multi-turn evaluation protocol, task prompts and reported results.', 'full-duplex-bench-v2.html'),
             ('Full-Duplex-Bench v3', 'Tool use during speech with hesitations, corrections and other disfluencies.', 'full-duplex-bench.html')]),
         review_tabs('benchmarks'))
+    build_proposals()
+
+
+def build_proposals():
     collection('proposals/index.html', 'proposal', 'Proposal',
         'Research plans and proposed experiments for speech assistants.',
+        section('Current stage', 'December 2026', [
+            ('Streaming transcripts and audio', 'Which speech pipeline keeps track of who said what, and when does a thinker still need the recording?', 'streaming-transcripts.html')]) +
         section('Amortized thinking', 'Preparing for a likely request while continuing to listen.', [
             ('Thinking before the request', 'Motivation, related work, model design and evaluation plan. This is a proposal, not a completed result.', '../prethinking.html'),
             ('Preliminary experiment', 'Read the separate pilot and its measured results under Experiments.', '../experiments/prethinking-pilot.html')]),
@@ -182,7 +188,7 @@ def refresh_page(path, original, navigation_only=False):
     elif path.parent == ROOT/'experiments':
         subnav = experiment_subtabs(EXPERIMENT_KEYS.get(path.name, 'archive'))
     elif category == 'proposal':
-        subnav = proposal_tabs('prethinking' if path.name == 'prethinking.html' else 'overview', prefix)
+        subnav = proposal_tabs(proposal_key(path.name), prefix)
     if subnav is not None:
         pattern = r'<nav\b[^>]*aria-label="(?:' + '|'.join(SUBNAV_LABELS) + r')"[^>]*>.*?</nav>'
         # Always put collection menus before the page title, including replays.

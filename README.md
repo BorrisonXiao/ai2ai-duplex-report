@@ -1,5 +1,7 @@
 # AI2AI Duplex research report
 
+- [Current-stage plan for streaming transcripts and audio](https://borrisonxiao.github.io/ai2ai-duplex-report/proposals/streaming-transcripts.html) covers AMI, ConEC, μ-Bench and Duplex-MPE.
+
 - Review question insertions with source audio and transcripts in the [ConEC appendix](experiments/recording-review.html?corpus=ConEC) and [AMI appendix](experiments/recording-review.html?corpus=AMI).
 
 - [Latest S2 results: answer quality and thinking cost](https://borrisonxiao.github.io/ai2ai-duplex-report/experiments/note-functions.html) compares the same 105 questions across text and audio thinkers.
