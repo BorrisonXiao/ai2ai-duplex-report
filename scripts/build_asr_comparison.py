@@ -100,8 +100,9 @@ def live_block_section(aligned):
     for corpus in CORPORA:
         a = baselines[corpus]
         assert a['requests']==base[corpus]['requests']==third[corpus]['requests']
-        rows.append([corpus,'Audio only',f"{num(a['fully_supported'])}/{num(a['requests'])} ({pct(a['accuracy'])})",
-                     '—','—',f"{a['mean_history_audio_s']:,.1f} s",num(a['awaiting_review'])])
+        corpus_rows = [[corpus,'Audio only',f"{num(a['fully_supported'])}/{num(a['requests'])} ({pct(a['accuracy'])})",
+                        '—','—',f"{a['mean_history_audio_s']:,.1f} s",num(a['awaiting_review'])]]
+        metric_values = [(a['fully_supported'], None, None)]
         for arm,label in [('streaming','Streaming ASR'),*CONDITIONS]:
             if arm=='streaming':
                 stats = a['streaming']
@@ -110,15 +111,25 @@ def live_block_section(aligned):
                 rec = third[corpus] if arm=='sentence_aligned' else base[corpus]
                 stats = rec['arms'][arm]
                 asr = aligned['history_counts'][corpus][arm]
-            rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(a['requests'])} ({pct(stats['accuracy'])})",
-                         f"{100*asr['errors']/asr['words']:.2f}%",f"{100*asr['speaker_errors']/asr['words']:.2f}%",
-                         f"{stats['mean_tail_s']:.1f} s",num(stats['awaiting_review'])])
+            wer = asr['errors'] / asr['words']
+            speaker_wer = asr['speaker_errors'] / asr['words']
+            metric_values.append((stats['fully_supported'], wer, speaker_wer))
+            corpus_rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(a['requests'])} ({pct(stats['accuracy'])})",
+                                f"{wer:.2%}",f"{speaker_wer:.2%}",f"{stats['mean_tail_s']:.1f} s",num(stats['awaiting_review'])])
+        for column, values in enumerate(zip(*metric_values), start=2):
+            distinct = sorted({v for v in values if v is not None}, reverse=(column == 2))
+            markup = dict(zip(distinct, ('strong', 'u')))
+            for row, value in zip(corpus_rows, values):
+                if value in markup:
+                    tag = markup[value]
+                    row[column] = f'<{tag}>{row[column]}</{tag}>'
+        rows.extend(corpus_rows)
     mpe = baselines['Duplex-MPE']
     def difference(arm):
         change = mpe['asr_minus_audio_only'][arm]
         lo,hi = change['ci95_pp']
         return f"{change['change_pp']:+.1f} points (95% interval {lo:+.1f} to {hi:+.1f})"
-    scores = table(3,'Held-out answer accuracy with audio only, streaming ASR and three ASR block settings.',
+    scores = table(3,'Held-out results by dataset. Bold marks the best value and underlining marks the next distinct value. Higher answer accuracy and lower word error rates rank first. Ties share a rank.',
                    ['Dataset','Conversation input','Fully supported answers','WER','Speaker-attributed WER','Mean conversation audio heard','Unresolved automatic grades'],rows)
     return section('live-blocks','Does transcribing the conversation help Omni answer?',
         '<p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> answered the same spoken requests in all five settings. With <strong>audio only</strong>, it heard the entire conversation followed by the request. With <strong>streaming or block-based ASR</strong>, it received three inputs in order.</p>'
