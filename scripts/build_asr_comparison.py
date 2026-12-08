@@ -101,7 +101,7 @@ def live_block_section(aligned):
         a = baselines[corpus]
         assert a['requests']==base[corpus]['requests']==third[corpus]['requests']
         rows.append([corpus,'Audio only',f"{num(a['fully_supported'])}/{num(a['requests'])} ({pct(a['accuracy'])})",
-                     num(a['awaiting_review']),'—','—',f"{a['mean_history_audio_s']:,.1f} s"])
+                     '—','—',f"{a['mean_history_audio_s']:,.1f} s",num(a['awaiting_review'])])
         for arm,label in [('streaming','Streaming ASR'),*CONDITIONS]:
             if arm=='streaming':
                 stats = a['streaming']
@@ -111,21 +111,26 @@ def live_block_section(aligned):
                 stats = rec['arms'][arm]
                 asr = aligned['history_counts'][corpus][arm]
             rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(a['requests'])} ({pct(stats['accuracy'])})",
-                         num(stats['awaiting_review']),f"{100*asr['errors']/asr['words']:.2f}%",
-                         f"{100*asr['speaker_errors']/asr['words']:.2f}%",f"{stats['mean_tail_s']:.1f} s"])
+                         f"{100*asr['errors']/asr['words']:.2f}%",f"{100*asr['speaker_errors']/asr['words']:.2f}%",
+                         f"{stats['mean_tail_s']:.1f} s",num(stats['awaiting_review'])])
     mpe = baselines['Duplex-MPE']
     def difference(arm):
         change = mpe['asr_minus_audio_only'][arm]
         lo,hi = change['ci95_pp']
         return f"{change['change_pp']:+.1f} points (95% interval {lo:+.1f} to {hi:+.1f})"
     scores = table(3,'Held-out answer accuracy with audio only, streaming ASR and three ASR block settings.',
-                   ['Dataset','Conversation input','Fully supported answers','Awaiting review','WER','Speaker-attributed WER','Mean conversation audio heard'],rows)
+                   ['Dataset','Conversation input','Fully supported answers','WER','Speaker-attributed WER','Mean conversation audio heard','Unresolved automatic grades'],rows)
     return section('live-blocks','Does transcribing the conversation help Omni answer?',
         '<p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> answered the same spoken requests in all five settings. With <strong>audio only</strong>, it heard the entire conversation followed by the request. With <strong>streaming or block-based ASR</strong>, it received three inputs in order.</p>'
         '<ol><li>The speaker-labelled ASR transcript available when the request began.</li><li>The original conversation audio from the end of that transcript to the start of the request.</li><li>The spoken request itself.</li></ol>'
         '<p>Streaming ASR used FastConformer CTC with Sortformer 2.1 for speaker labels. The three block settings used Parakeet TDT with eight-second speaker clustering. The streaming comparison therefore changes the recognizer, the speaker-labelling system and when the transcript becomes available.</p>'
-        '<p>Table 3 shows all 3,916 held-out requests. Qwen3-30B-A3B-Instruct-2507 graded each answer against a fact checklist. Full credit required all requested facts and no material error. Answers awaiting review remain in the denominator. WER and speaker-attributed WER (cpWER) use complete conversation histories, including the final audio transcribed for evaluation. Dashes mark WER measures that do not apply to audio-only input. The last column gives the mean conversation audio Omni heard, excluding the spoken request.</p>'
+        '<p>Table 3 reports the percentage of held-out requests whose answers covered every required fact. A separate text model, <strong>Qwen3-30B-A3B-Instruct-2507</strong>, judged Omni’s written reply. Each request counts once. Partial, incorrect and unresolved grades contribute zero to the percentage. The rightmost column counts unresolved grades.</p>'
         +'<div id="table-3">'+scores+'</div>'+
+        '<details id="table-3-scoring"><summary>How the automatic judge scores an answer</summary>'
+        '<p>All five settings used the same answer key for each question. The 81 AMI and 35 ConEC questions had reviewed lists of required facts. For the 3,800 Duplex-MPE questions, the judge made the lists from the question and reference answer before seeing Omni’s reply.</p>'
+        '<p>The judge reads the question, required facts and final reply as text. It marks each fact as covered, missing or wrong. Paraphrases count. For each covered fact, the judge quotes words from the reply and the scoring script verifies the quote. For an unambiguous numeric PIN, the script checks the digits directly. If a reply covers every fact but adds a claim, the judge checks the claim against the reference answer and source transcript. A confirmed contradiction reduces the grade to partial credit. If the judge reports that the source leaves the extra claim uncertain, the reply keeps full credit for the requested facts.</p>'
+        '<p>A missing quote or an ambiguous speaker identity can leave the automatic grade unresolved. For example, in the AMI audio-only row, 65 answers earned full credit, five were partial, ten were incorrect and one was unresolved. The rate is 65 out of 81, or 80.2%.</p></details>'
+        '<p class="small">WER and speaker-attributed WER (cpWER) use the complete conversation histories, including the last audio segment transcribed for evaluation. Dashes indicate audio-only input. The mean conversation audio duration excludes the spoken request.</p>'
         f'<p><strong>Does transcription help?</strong> On Duplex-MPE, the accuracy difference from audio only was {difference("streaming")} for streaming ASR and {difference("sentence_aligned")} for aligned sentences. Streaming left Omni {mpe["streaming"]["mean_tail_s"]:.1f} seconds of conversation to hear on average. These intervals resample the same 1,900 scenarios across settings.</p>'
         '<p>On AMI, fixed and aligned blocks each gained three fully supported answers over audio only. On ConEC, audio only and VAD silence tied at 29 of 35. The paired 95% intervals for every comparison with audio only on these two datasets include zero.</p>'
         '<p>On Duplex-MPE, aligned sentences gained 75 fully supported answers over fixed blocks (+1.97 percentage points, paired 95% interval +0.50 to +3.39) and 79 over VAD silence (+2.08 points, +0.68 to +3.50). Compared with fixed blocks, Omni heard 2.76 more seconds of conversation on average (+2.34 to +3.18). On AMI the aligned condition gained six answers and lost six. On ConEC it gained three and lost three.</p>'
