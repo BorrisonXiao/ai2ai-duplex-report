@@ -23,7 +23,7 @@ def chart(gaps):
     for c in CORPORA:
         v=gaps[c];lo,hi=v['ci95'];p=v['point']
         rows+=f'<div class="cirow"><strong>{c}</strong><svg viewBox="0 0 260 20" role="img" aria-label="{c}, {p:.1f} points, interval {lo:.1f} to {hi:.1f}"><path d="M1 10H256" class="axis"/><path d="M{2+23*lo:.1f} 10H{2+23*hi:.1f} M{2+23*lo:.1f} 5v10 M{2+23*hi:.1f} 5v10" class="interval"/><circle cx="{2+23*p:.1f}" cy="10" r="4.8"/></svg><span>{p:.1f} ({lo:.1f}–{hi:.1f})</span></div>'
-    return '<figure><figcaption>Figure 2. Reduction in held-out WER with eight-second blocks, in percentage points.</figcaption>'+rows+'<p class="small">The dot is the observed reduction. Bars show 95% intervals from 2,000 paired resamples of whole meetings, calls or Duplex-MPE scenarios. ConEC has seven held-out calls.</p></figure>'
+    return '<figure><figcaption>Figure 3. Reduction in held-out WER with eight-second blocks, in percentage points.</figcaption>'+rows+'<p class="small">The dot is the observed reduction. Bars show 95% intervals from 2,000 paired resamples of whole meetings, calls or Duplex-MPE scenarios. ConEC has seven held-out calls.</p></figure>'
 def samples():
     result=''
     for i,v in enumerate(load('examples.json')):
@@ -88,39 +88,65 @@ def word_cut_section(data):
         '<p><a href="../research/asr-comparison/word-cut-scores.csv" download>Download fixed and sentence-boundary scores by split</a> · <a href="../research/asr-comparison/word-cut-review.json">Counts, intervals and transcript excerpts</a></p>')
 
 
-def live_block_section(correlations):
+CONDITIONS = [('fixed30','Fixed 30 s'),('pause','VAD silence'),('sentence_aligned','Aligned sentences')]
+
+
+def live_block_section(aligned):
     data = load('live-block-scores.json')
-    rates = {(r['corpus'],r['arm']):r['wer'] for r in data['asr'] if r['split']=='test'}
+    base = {r['corpus']:r for r in data['results'] if r['split']=='test'}
+    third = {r['corpus']:r for r in aligned['scores'] if r['split']=='test'}
     rows = []
-    for rec in data['results']:
-        if rec['split'] != 'test':
-            continue
-        for arm,label in [('fixed30','Fixed 30 s'),('pause','VAD silence')]:
+    for corpus in CORPORA:
+        for arm,label in CONDITIONS:
+            rec = third[corpus] if arm=='sentence_aligned' else base[corpus]
+            asr = aligned['history_counts'][corpus][arm]
             stats = rec['arms'][arm]
-            asr = correlations['by_corpus'][rec['corpus']]['history_totals'][arm]
-            rows.append([rec['corpus'],label,f"{num(stats['fully_supported'])}/{num(rec['requests'])} ({pct(stats['accuracy'])})",
-                         num(stats['awaiting_review']),f"{100*rates[rec['corpus'],arm]:.2f}%",f"{100*asr['speaker_errors']/asr['words']:.2f}%",f"{stats['mean_tail_s']:.1f} s"])
-    scores = table(3,'Held-out QA with the Omni audio-language model. Both schedules supplied ASR text, the remaining audio and the spoken request.',
-                   ['Dataset','ASR blocks','Fully supported answers','Answers awaiting review','Conversation WER','Speaker-attributed WER','Mean remaining audio'],rows)
-    sample = data['input_example']
-    split = sample['fixed30']
-    examples=[]
-    for e in data['examples']:
-        turns = ''.join(f'<p><strong>{label}</strong> {escape(e["answers"][arm])}</p>' for arm,label in
-                        [('fixed30','Fixed 30 s.'),('pause','VAD silence.')])
-        examples.append(f'<article><h4>{escape(e["corpus"])} · {escape(e["question"])}</h4>{turns}<p><strong>Reference.</strong> {escape(e["reference"])}</p><p>{escape(e["review"])}</p></article>')
-    return section('live-blocks','Question answering with fixed blocks and VAD silence',
-        f'<p><strong>{escape(data["model"])}</strong> ran once when the participant asked and generated a text answer (the reactive setting). Its input had three parts, in this order.</p>'
-        '<ol><li><strong>Earlier conversation as text.</strong> The model read the ASR transcript available when the request began, with estimated timestamps and speaker labels. Text alone represented this part of the recording.</li>'
-        '<li><strong>Remaining conversation as audio.</strong> The model heard the original recording from the end of that transcript up to the start of the request.</li>'
-        '<li><strong>The participant’s request as audio.</strong> The final input was the recorded question itself.</li></ol>'
-        f'<p>For example, in ConEC call {escape(sample["case_id"].split("-")[0])}, the request began {sample["request_onset_s"]:.2f} seconds into the recording. With fixed blocks, Omni received text covering the first {split["transcript_through_s"]:.0f} seconds, then {split["history_audio_s"]:.2f} seconds of conversation audio, then the spoken question “{escape(sample["question"])}”</p>'
-        '<p>Table 3 reports the two scored QA conditions, fixed 30 s and VAD silence. The third condition uses aligned reference sentence boundaries. <a href="#three-cuts">See how all three choose a cut and which questions enter the comparison.</a></p>'
+            rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(rec['requests'])} ({pct(stats['accuracy'])})",
+                         num(stats['awaiting_review']),f"{100*asr['errors']/asr['words']:.2f}%",
+                         f"{100*asr['speaker_errors']/asr['words']:.2f}%",f"{stats['mean_tail_s']:.1f} s"])
+    scores = table(3,'Held-out answer accuracy, transcript errors and mean duration of the conversation heard as audio.',
+                   ['Dataset','ASR blocks','Fully supported answers','Awaiting review','WER','Speaker-attributed WER','Mean remaining audio'],rows)
+    return section('live-blocks','Does the ASR cut change the answer?',
+        '<p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> answered each spoken request once. All three conditions used the same model, recorded question and scoring rules. Each input had three parts.</p>'
+        '<ol><li>The speaker-labelled ASR transcript available when the request began.</li><li>The original conversation audio from the end of that transcript to the start of the request.</li><li>The spoken request itself.</li></ol>'
+        '<p>Table 3 shows all 3,916 held-out requests. Qwen3-30B-A3B-Instruct-2507 graded each answer against a fact checklist. Full credit required all requested facts and no material error. Answers awaiting review remain in the denominator. WER and speaker-attributed WER (cpWER) use complete conversation histories, including the final audio transcribed for evaluation. Mean remaining audio measures input duration in seconds.</p>'
         +scores+
-        '<p>A separate text model, Qwen3-30B-A3B-Instruct-2507, scored the generated answers against the answer keys. Full credit required every requested fact and no material error. All requests enter the denominator, including unresolved judgments. On Duplex-MPE, VAD silence left 2.4 fewer seconds of audio at request time. Answer accuracy changed by −0.1 percentage points (paired 95% interval −1.6 to +1.3). The corresponding differences were −4.9 points on AMI (−12.1 to +1.7) and +5.7 on ConEC (0.0 to +15.0).</p>'
-        '<details><summary>Four scored questions with both answers and the reference</summary>'
-        '<p>The Duplex-MPE examples show changes in arithmetic answers. The AMI and ConEC examples show how the scorer sometimes graded similar answers differently.</p>'+''.join(examples)+'</details>'
-        '<p><a href="../research/asr-comparison/live-block-scores.json">Model inputs, scores by split and reviewed answers</a></p>')
+        '<p>On Duplex-MPE, aligned sentences gained 75 fully supported answers over fixed blocks (+1.97 percentage points, paired 95% interval +0.50 to +3.39) and 79 over VAD silence (+2.08 points, +0.68 to +3.50). Compared with fixed blocks, Omni heard 2.76 more seconds of conversation on average (+2.34 to +3.18). On AMI the aligned condition gained six answers and lost six. On ConEC it gained three and lost three.</p>'
+        '<figure><figcaption>Figure 1. Change from fixed 30-second blocks in answer accuracy and remaining conversation audio.</figcaption>'
+        '<picture><source media="(max-width:680px)" srcset="../research/asr-comparison/qa-block-differences-mobile.svg"><img src="../research/asr-comparison/qa-block-differences.svg" class="asr-qa-plot" alt="Aligned sentences improved Duplex-MPE accuracy by about two points and added about three seconds of audio. The corresponding accuracy changes on AMI and ConEC were zero."></picture>'
+        '<p class="small">Zero is the fixed-block result. Points to the right mean more fully supported answers in the first panel and more conversation heard as audio in the second. Bars are paired 95% intervals from 2,000 resamples of meetings, calls or scenarios.</p></figure>'
+        '<p class="small">Table 3 and the QA correlations use the ASR output from the QA replay. Compared with the earlier aligned ASR run in Tables 1 and 2, the replay had three additional word errors across 89,600 AMI reference words and two fewer speaker-attributed errors across 299,722 Duplex-MPE reference words.</p>'
+        '<p><a href="../research/asr-comparison/sentence-qa-results.json">Aligned scores, counts and paired intervals for all splits</a> · <a href="../research/asr-comparison/live-block-scores.json">Fixed and VAD scores, sample inputs and earlier reviewed answers</a></p>')
+
+
+def grade_review(review):
+    index={r['tag']:r for r in review['cases']}
+    grades={'fully_supported':'full credit','incorrect':'incorrect','partial':'partial credit','needs_review':'awaiting review'}
+    def example(tag):
+        r=index[tag]
+        items=''
+        for arm,name in CONDITIONS:
+            c=r['conditions'][arm]
+            items+=f'<p><b>{name}</b> ({grades[c["label"]]}) · {escape(c["answer"])}</p>'
+        source=''
+        if 'clip' in r:
+            c=r['clip']
+            cut=r['conditions']['fixed30']['audio_from_s']-c['start']
+            source=(f'<p><b>Source turn</b> · {c["start"]:.2f}–{c["end"]:.2f} s. The fixed-block transcript ends {cut:.2f} s into this clip.</p>'
+                    f'<audio controls preload="none" aria-label="Source turn giving the pairing PIN" src="{ASSET}{c["file"]}"></audio><p>{escape(c["transcript"])}</p>')
+        return (f'<details class="review-case" id="review-{r["tag"]}"><summary>{escape(r["corpus"])} · {escape(r["review_title"])}</summary>'
+                f'<p><b>Request</b> · {escape(r["question"])}</p><p><b>Reference</b> · {escape(r["reference"])}</p>{items}{source}<p><b>Source check</b> · {escape(r["review"])}</p></details>')
+    featured=['duplex_mpe_1713_explicit','duplex_mpe_1236_implicit','duplex_mpe_0523_explicit','duplex_mpe_1727_implicit','9e5745230711f476','7afc3f1e1e64a6c4']
+    return section('answer-review','Why did individual grades change?',
+        '<p>Across the 3,800 held-out Duplex-MPE requests, aligned boundaries gained full credit on 371 questions and lost it on 296 against fixed blocks. Gains occurred with both longer and shorter audio inputs.</p>'
+        '<ul>'+''.join(f'<li><strong>{label}</strong> · {num(t["cases"])} requests, {t["gains"]} gains and {t["losses"]} losses (net +{t["net"]}).</li>'
+                 for key,label in [('longer','Longer final audio'),('shorter','Shorter final audio'),('same','Same final audio duration')] for t in [review['tails'][key]])+'</ul>'
+        '<p>We checked 12 grade changes against the source turns, the actual ASR text and the audio start time in both conditions. The sample included six gains and six losses, with equal coverage of longer, shorter and equal audio duration and of requests that named Aria or addressed it through context.</p>'
+        '<p>In these 12, we found no required number that moved entirely from text to audio or from audio to text. One transcript did change an expense from “18.50” to “$18.50” in a conversation about pounds. Four replies repeated the request while the other condition answered. In one case both answers gave the correct total, but the scorer required the individual charges. The sample describes these cases. Its counts cannot estimate how often each explanation occurs across the benchmark.</p>'
+        '<p>We also selected two Duplex-MPE cases to inspect a spoken identifier and a scoring error, and three AMI/ConEC cases to check speaker labels and numerical answers. The table retains the original automatic grades. Open an example to compare all three answers with the source.</p>'
+        +''.join(example(k) for k in featured)+
+        '<details id="remaining-reviews"><summary>Eleven more reviewed questions</summary>'+''.join(example(k) for k in index if k not in featured)+'</details>'
+        '<p><a href="../research/asr-comparison/sentence-qa-review.json">All 17 reviews, model answers, grading reasons and ASR inputs or excerpts</a></p>')
 
 
 def correlation_section(data):
@@ -143,19 +169,19 @@ def correlation_section(data):
     attributed = mpe['across_questions']['cpwer_qa']['rho']
     change = mpe['within_question_changes']
     return section('qa-correlation','Do transcript errors track answer accuracy?',
-        '<p>We matched both transcript error rates to Omni’s answer on each of 3,916 held-out requests. These were 81 AMI, 35 ConEC and 3,800 Duplex-MPE requests. Each request contributed one answer with fixed 30-second blocks and one with VAD silence. WER measures word errors. Speaker-attributed WER (cpWER) also accounts for which speaker said the words. Both scores cover the conversation up to the request, including the final stretch that Omni heard as audio.</p>'
-        '<figure><figcaption>Figure 1. Fully supported answers by transcript error rate for fixed 30 s and VAD silence.</figcaption>'
-        '<picture><source media="(max-width:680px)" srcset="../research/asr-comparison/qa-asr-accuracy-mobile.svg">'
-        '<img src="../research/asr-comparison/qa-asr-accuracy.svg" class="asr-qa-plot" alt="Accuracy generally declines across the three WER groups for AMI and Duplex-MPE. The ConEC groups fluctuate and have wide intervals. The speaker-attributed WER pattern is weaker on Duplex-MPE."></picture>'
+        '<p>We matched both transcript error rates to Omni’s answer on each of 3,916 held-out requests. These were 81 AMI, 35 ConEC and 3,800 Duplex-MPE requests. Each request contributed one answer with fixed 30-second blocks and one with aligned sentence boundaries. WER measures word errors. Speaker-attributed WER (cpWER) also accounts for which speaker said the words. Both scores cover the conversation up to the request, including the final stretch that Omni heard as audio.</p>'
+        '<figure><figcaption>Figure 2. Fully supported answers by transcript error rate for fixed 30 s and aligned sentences.</figcaption>'
+        '<picture><source media="(max-width:680px)" srcset="../research/asr-comparison/fixed-and-sentence-qa-mobile.svg">'
+        '<img src="../research/asr-comparison/fixed-and-sentence-qa.svg" class="asr-qa-plot" alt="Accuracy generally declines across the three WER groups for AMI and Duplex-MPE. ConEC has wide intervals. The speaker-attributed WER pattern is weaker on Duplex-MPE."></picture>'
         '<p class="small">For each line, we sorted answers by the corresponding error rate and formed three roughly equal groups, keeping ties together. Each point shows the group’s mean error rate and percentage of fully supported answers. Bars show 95% intervals from 2,000 resamples of whole meetings, calls or scenarios. Each resample keeps both schedules together and uses the original group boundaries.</p></figure>'
-        f'<p>On Duplex-MPE, QA accuracy fell from <strong>{bins[0]["accuracy"]:.1%} to {bins[-1]["accuracy"]:.1%}</strong> between the lowest and highest WER groups. Across individual answers, the rank correlations with correctness were {lexical:.2f} for WER and {attributed:.2f} for cpWER. WER and cpWER rose together in all three datasets (rank correlations 0.46 to 0.91). The ConEC estimates come from seven held-out calls.</p>'
-        f'<p><strong>What changed on the same question?</strong> Switching from fixed blocks to VAD silence sometimes changed both the transcript and the answer. On Duplex-MPE, the correlation between those changes was {change["wer_qa"]["rho"]:.3f} for WER and {change["cpwer_qa"]["rho"]:.3f} for cpWER. A lower whole-history error rate gave little indication of which answer would improve.</p>'
+        f'<p>On Duplex-MPE, QA accuracy fell from <strong>{bins[0]["accuracy"]:.1%} to {bins[-1]["accuracy"]:.1%}</strong> between the lowest and highest WER groups. Across individual answers, the rank correlations with correctness were {lexical:.2f} for WER and {attributed:.2f} for cpWER. WER and cpWER rose together in all three datasets (rank correlations 0.46 to 0.93). The ConEC estimates come from seven held-out calls.</p>'
+        f'<p><strong>What changed on the same question?</strong> Switching from fixed blocks to aligned sentences sometimes changed both the transcript and the answer. On Duplex-MPE, the correlation between those changes was {change["wer_qa"]["rho"]:.3f} for WER and {change["cpwer_qa"]["rho"]:.3f} for cpWER. A lower whole-history error rate gave little indication of which answer would improve.</p>'
         '<details><summary>Correlations for all three metrics and how to read them</summary>'
         '<p>Table 4 uses individual answer grades, with 1 for fully supported and 0 for every other grade, including unresolved cases. A negative error–QA correlation means higher transcript error tends to accompany lower answer accuracy. Zero indicates little association in rank order. A positive correlation between the error rates means they tend to rise together.</p>'
         +stats+
-        '<p>“Both schedules” pools the two observations per question within each corpus. “Change on the same question” uses the VAD silence value minus the fixed-block value for each metric. The calculations use the individual observations underlying Figure 1. Intervals resample conversations and exclude draws where a metric is constant and its correlation is undefined.</p></details>'
-        '<p><a href="../research/asr-comparison/qa-asr-pairs.csv" download>Per-question word counts, error counts and QA grades (CSV)</a> · '
-        '<a href="../research/asr-comparison/qa-asr-correlations.json">Values for each plotted point and correlation</a></p>')
+        '<p>“Both schedules” pools the two observations per question within each corpus. “Change on the same question” uses the aligned-sentence value minus the fixed-block value for each metric. The calculations use the individual observations underlying Figure 2. Intervals resample conversations and exclude draws where a metric is constant and its correlation is undefined.</p></details>'
+        '<p><a href="../research/asr-comparison/three-condition-qa-asr.csv" download>Per-question word counts, errors, QA grades and remaining audio (CSV)</a> · '
+        '<a href="../research/asr-comparison/sentence-qa-results.json">Values for each plotted point and correlation</a> · <a href="../research/asr-comparison/qa-asr-accuracy.svg">Earlier fixed and VAD silence figure</a> · <a href="../research/asr-comparison/qa-asr-correlations.json">Fixed and VAD silence correlations</a></p>')
 
 
 def boundary_study():
@@ -165,7 +191,7 @@ def boundary_study():
         '<li><strong>Aligned sentence boundaries.</strong> After 25 seconds on the decision clock, look for a reference sentence ending of at least four words. Use the aligned word times of all speakers to avoid splitting a word. At 40 seconds, schedule a fallback. If no safe word edge is available by the decision time, carry the audio into the next block.</li></ol>'
         '<p>For example, around the fourth minute of AMI meeting EN2006b, VAD silence cut at 236.256 s after hearing audio through 236.448 s. The aligned sentence ended at 237.430 s and became eligible at 238.000 s. The fixed clock cut at 240.000 s. In the third condition, the reference transcript guides the timing. Omni reads words produced by ASR.</p>'
         '<p><strong>Evaluation.</strong> The run covers 4,143 spoken requests across AMI (100), ConEC (43) and Duplex-MPE (4,000). The main comparison uses the same 3,916 held-out requests in every condition. All three use the same recognizer, speaker labels, Omni checkpoint, recorded questions and answer keys. A completed block enters the text input only after both its ASR output and its speaker labels are available. Omni hears the remaining conversation as audio. The aligned condition uses reference annotations to choose the cuts, so its timing excludes the cost of predicting a sentence end in a live system.</p>'
-        '<p><strong>Run status, 8 December.</strong> We checked the aligned ASR inputs on six histories and Omni generated a text answer on each of four development requests. The full run is scheduled to score all 4,143 requests. Tables 1 and 2 contain measured ASR scores for this condition. Table 3 and Figure 1 contain the two previously scored QA conditions.</p>')
+        '<p>All 4,143 requests have a saved answer and grade in each condition. Two aligned inputs matched fixed-block inputs exactly and reused their answers. <a href="#live-blocks">Held-out results for the three conditions</a></p>')
 
 
 def boundary_literature():
@@ -179,7 +205,8 @@ def boundary_literature():
 def main():
     data=load('review.json');primary=data['primary']
     cut_data=load('word-cut-review.json')
-    correlations=load('qa-asr-correlations.json')
+    aligned=load('sentence-qa-results.json')
+    review=load('sentence-qa-review.json')
     with (BASE/'pipeline-scores.csv').open() as f:csv_rows=list(csv.DictReader(f))
     def item(c,n,split='test'):return next(v for v in csv_rows if (v['corpus'],v['pipeline'],v['split'])==(c,n,split))
     wer=[];alignment=[];der=[];delays=[]
@@ -193,10 +220,11 @@ def main():
                 k=v['counts'];der.append([label,*[pct(k[col]/k['ref']) for col in ('miss','false_alarm','confusion')],pct(float(m['der']))])
             tail=v['latency'];delays.append([c,label,f'{float(m["delay95"]):.2f} s',f'{tail["median"]:.2f} s',f'{tail["p95"]:.2f} s'])
     hero='''<header class="hero"><p class="eyebrow">Speech processing · December 2026</p><h1>ASR chunking and spoken question answering</h1><ul>
-<li>Aligned sentence boundaries gave slightly lower word error rates on AMI and Duplex-MPE, while fixed 30-second blocks scored better on ConEC. <a href="#word-boundaries">Fixed vs. sentence-boundary ASR</a></li>
-<li>The QA scores come from an audio-language model reading the available ASR text and listening to the remaining audio and the spoken request. <a href="#live-blocks">QA inputs and results</a></li>
-<li>On Duplex-MPE, higher word error rates tended to accompany slightly lower answer accuracy. <a href="#qa-correlation">Transcript errors and QA accuracy by dataset</a></li></ul>
-<nav class="jump" aria-label="Speech report sections"><a href="#three-cuts">Three QA conditions</a><a href="#chunking-research">Research on choosing cuts</a><a href="#systems">Streaming and block-wise ASR</a><a href="#examples">Listen to four examples</a><a href="#controls">Matched systems</a><a href="#all-configs">All 24 settings</a></nav></header>'''
+<li>On Duplex-MPE, aligned sentence boundaries raised answer accuracy from 50.4% to 52.4% and left Omni 2.8 more seconds of audio to hear on average. <a href="#live-blocks">Three-condition comparison</a></li>
+<li>Fixed blocks and aligned sentences each gave 68 fully supported answers on AMI and 27 on ConEC. <a href="#live-blocks">Results by dataset</a></li>
+<li>On Duplex-MPE, gains occurred with both longer and shorter audio, and some grades changed even when both answers gave the correct total. <a href="#answer-review">Reviewed answers and source inputs</a></li>
+<li>Whole-history word error gave little indication of which answer would improve on the same request. <a href="#qa-correlation">WER, speaker-attributed WER and QA</a></li></ul>
+<nav class="jump" aria-label="Speech report sections"><a href="#three-cuts">Three QA conditions</a><a href="#word-boundaries">Word errors by cut</a><a href="#chunking-research">Research on choosing cuts</a><a href="#systems">Streaming and block-wise ASR</a><a href="#examples">Listen to four examples</a><a href="#controls">Matched systems</a><a href="#all-configs">All 24 settings</a></nav></header>'''
     design=section('systems','Earlier comparison of streaming and eight-second ASR','''<p>Both systems processed the same single-channel recording, in order, up to the user request. Table 5 scores the final transcript of the conversation and, separately, the spoken request. We selected one system per family on development data before comparing the held-out recordings.</p>
 <div class="pair"><div><h3>Streaming</h3><p>NVIDIA FastConformer with a CTC decoder carries its encoder state between updates. Streaming Sortformer 2.1 assigns speech to up to four anonymous speaker channels. It updates every 480 ms with up to 560 ms of future audio, charged to the delay.</p></div>
 <div><h3>Eight-second blocks</h3><p>Parakeet-TDT-0.6B-v2 recognizes each eight-second block with up to two preceding seconds for context. Sortformer estimates who is active, TitaNet extracts voice embeddings, and diart matches speakers across blocks, with up to 20 clusters.</p></div></div>
@@ -233,8 +261,8 @@ def main():
 <details><summary>All 24 settings, splits and underlying counts</summary><p>The study compared four streaming and 20 block-wise combinations, including two- and eight-second blocks, Whisper with native or forced alignment, and alternative speaker clustering. The CSV gives one row per setting, corpus and split (development, held-out, and combined). WER, cpWER and DER are fractions. Empty entries mean a metric was unavailable. The original timing summary rounds absolute word-end differences up to 50 ms bins; Table 7 uses raw timestamps.</p>
 <p><a href="../research/asr-comparison/pipeline-scores.csv" download>All pipeline scores (CSV)</a> · <a href="../research/asr-comparison/review.json">Counts, paired intervals and timing definitions</a> · <a href="../research/asr-comparison/examples.json">Example transcripts and source times</a> · <a href="../proposals/streaming-transcripts.html#speech">Experiment plan</a></p></details>
 <p class="small">Audio excerpts are cropped from the <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0), <a href="https://github.com/revdotcom/speech-datasets/tree/main/earnings21">Earnings-21</a> (CC BY-SA 4.0, excerpt under the same license) with <a href="https://github.com/huangruizhe/ConEC">ConEC transcripts</a>, and <a href="https://huggingface.co/datasets/ChengqianMa/Duplex-MPE">Duplex-MPE</a> (CC BY 4.0). Times for the two meeting corpora refer to the source recording. Duplex-MPE times refer to the replay including its opening instruction.</p>''')
-    next_steps=section('next','Next checks','<ul><li>Score the submitted aligned-boundary run and compare the three conditions on identical requests to measure the effect of chunking on answers.</li><li>Review the AMI and ConEC questions where the two schedules received different grades to check how often the answer itself changed.</li><li>Review the AMI intervals counted as missed speech, especially brief replies and overlap, to see how much of the error comes from the annotated segment boundaries.</li><li>Check speaker handovers on longer ConEC calls to see which label changes are worth the additional delay before using the transcript to answer a question.</li></ul>')
-    style='''<style>main.asr{max-width:960px;padding-bottom:4rem}.asr .hero{padding:2rem 0 .5rem}.asr h1{font-size:clamp(2rem,5vw,3.25rem);max-width:24ch;line-height:1.09}.asr h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}.asr section{margin-top:2rem}.asr p,.asr li{max-width:90ch}.asr li{margin:.4rem 0}.jump{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}.asr .scroll{overflow-x:auto;max-width:100%;margin:.8rem 0 1rem}.asr table{width:100%;border-collapse:collapse;font-size:.92rem}.asr th,.asr td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.asr th{line-height:1.35}.asr td{font-variant-numeric:tabular-nums}.asr caption,.asr figcaption{font-weight:700;text-align:left;margin:.4rem 0}.asr details,.asr figure,.example,.pair>div{border:1px solid var(--border);background:var(--surface);padding:1rem;border-radius:10px}.asr figure{margin:1rem 0}.asr summary{font-weight:650;cursor:pointer;color:var(--accent)}.asr .pair,.transcripts{display:grid;gap:1rem}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.asr .pair h3,.asr .example h3{margin:.1rem 0}.asr .small{font-size:.88rem;color:var(--muted)}.asr .cirow{display:grid;grid-template-columns:7rem minmax(100px,270px) auto;align-items:center;gap:.5rem}.cirow svg{width:100%;stroke:var(--accent);fill:var(--accent)}.cirow .axis{stroke:var(--border)}.cirow .interval{stroke-width:2.2}.asr audio{display:block;width:min(100%,470px);margin:.7rem 0}.example{margin:1rem 0}.transcripts{grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.45}.transcripts h4{margin:.5rem 0}.transcripts p{margin:.35rem 0}.transcripts b{background:var(--surface-2);padding:0 .24rem;border-radius:.2rem;font-size:.85em}.asr .example .small{margin:0}.asr .eyebrow{color:var(--accent)}@media(max-width:680px){.asr .pair,.transcripts{grid-template-columns:1fr;gap:.3rem}.asr .cirow{grid-template-columns:5.5rem minmax(55px,1fr) auto;font-size:.82rem}.asr table{min-width:560px}.asr .scroll{border:1px solid var(--border)}.asr figcaption{font-size:.93rem}}.asr .asr-qa-plot{display:block;width:100%;height:auto;max-width:960px;margin:.5rem auto;background:white} @media(max-width:680px){.asr .asr-qa-plot{aspect-ratio:390/780;max-width:400px}}</style>'''
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Compare fixed blocks and aligned sentence boundaries for ASR, and see which audio and transcript the Omni model received for question answering."><title>ASR chunking and spoken question answering · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97">'+style+'</head><body><a class="skip-link" href="#main">Skip to results</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a>'+project_tabs('experiments','../')+'</div></header><div class="container">'+experiment_subtabs('asr-comparison')+'</div><main class="asr container" id="main">'+hero+boundary_study()+word_cut_section(cut_data)+live_block_section(correlations)+correlation_section(correlations)+boundary_literature()+design+recognition+speakers+alignment_sec+delay+examples+controls+all_settings(csv_rows)+next_steps+'</main></body></html>\n'
+    next_steps=section('next','Next checks','<ul><li>On development recordings, compare a live sentence-end predictor with the same duration targets and measure the delay from confirming each cut.</li><li>Test a shared text–audio split on the same requests to separate changes in the transcript from changes in the amount of audio. Check scorer consistency on totals and speaker identities before interpreting smaller differences.</li><li>Review the AMI intervals counted as missed speech, especially brief replies and overlap, to see how much of the error comes from the annotated segment boundaries.</li><li>Check speaker handovers on longer ConEC calls to see which label changes are worth the additional delay before using the transcript to answer a question.</li></ul>')
+    style='''<style>main.asr{max-width:960px;padding-bottom:4rem}.asr .hero{padding:2rem 0 .5rem}.asr h1{font-size:clamp(2rem,5vw,3.25rem);max-width:24ch;line-height:1.09}.asr h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}.asr section{margin-top:2rem}.asr p,.asr li{max-width:90ch}.asr li{margin:.4rem 0}.jump{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}.asr .scroll{overflow-x:auto;max-width:100%;margin:.8rem 0 1rem}.asr table{width:100%;border-collapse:collapse;font-size:.92rem}.asr th,.asr td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.asr th{line-height:1.35}.asr td{font-variant-numeric:tabular-nums}.asr caption,.asr figcaption{font-weight:700;text-align:left;margin:.4rem 0}.asr details,.asr figure,.example,.pair>div{border:1px solid var(--border);background:var(--surface);padding:1rem;border-radius:10px}.asr figure{margin:1rem 0}.asr .review-case{margin:.6rem 0}.asr summary{font-weight:650;cursor:pointer;color:var(--accent)}.asr .pair,.transcripts{display:grid;gap:1rem}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.asr .pair h3,.asr .example h3{margin:.1rem 0}.asr .small{font-size:.88rem;color:var(--muted)}.asr .cirow{display:grid;grid-template-columns:7rem minmax(100px,270px) auto;align-items:center;gap:.5rem}.cirow svg{width:100%;stroke:var(--accent);fill:var(--accent)}.cirow .axis{stroke:var(--border)}.cirow .interval{stroke-width:2.2}.asr audio{display:block;width:min(100%,470px);margin:.7rem 0}.example{margin:1rem 0}.transcripts{grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.45}.transcripts h4{margin:.5rem 0}.transcripts p{margin:.35rem 0}.transcripts b{background:var(--surface-2);padding:0 .24rem;border-radius:.2rem;font-size:.85em}.asr .example .small{margin:0}.asr .eyebrow{color:var(--accent)}@media(max-width:680px){.asr .pair,.transcripts{grid-template-columns:1fr;gap:.3rem}.asr .cirow{grid-template-columns:5.5rem minmax(55px,1fr) auto;font-size:.82rem}.asr table{min-width:560px}.asr .scroll{border:1px solid var(--border)}.asr figcaption{font-size:.93rem}}.asr .asr-qa-plot{display:block;width:100%;height:auto;max-width:960px;margin:.5rem auto;background:white} @media(max-width:680px){.asr .asr-qa-plot{aspect-ratio:390/780;max-width:400px}}</style>'''
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Compare fixed blocks and aligned sentence boundaries for ASR, and see which audio and transcript the Omni model received for question answering."><title>ASR chunking and spoken question answering · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97">'+style+'</head><body><a class="skip-link" href="#main">Skip to results</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a>'+project_tabs('experiments','../')+'</div></header><div class="container">'+experiment_subtabs('asr-comparison')+'</div><main class="asr container" id="main">'+hero+boundary_study()+word_cut_section(cut_data)+live_block_section(aligned)+grade_review(review)+correlation_section(aligned)+boundary_literature()+design+recognition+speakers+alignment_sec+delay+examples+controls+all_settings(csv_rows)+next_steps+'</main></body></html>\n'
     (SITE/'experiments/asr-comparison.html').write_text(html)
 if __name__=='__main__':main()
