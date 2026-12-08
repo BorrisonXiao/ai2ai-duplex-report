@@ -1,5 +1,7 @@
 # AI2AI Duplex research report
 
+- [Block ASR at word boundaries](experiments/asr-comparison.html#word-boundaries) compares fixed blocks and sentence-based cuts on AMI, ConEC and Duplex-MPE.
+
 - [Current-stage plan for streaming transcripts and audio](https://borrisonxiao.github.io/ai2ai-duplex-report/proposals/streaming-transcripts.html) covers AMI, ConEC and Duplex-MPE.
 
 - Review question insertions with source audio and transcripts in the [ConEC appendix](experiments/recording-review.html?corpus=ConEC) and [AMI appendix](experiments/recording-review.html?corpus=AMI).
