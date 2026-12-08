@@ -1,6 +1,7 @@
 # AI2AI Duplex research report
 
 - [Fixed blocks and aligned sentence boundaries](experiments/asr-comparison.html#word-boundaries) compares transcription accuracy on AMI, ConEC and Duplex-MPE.
+- [Transcript errors and QA accuracy](experiments/asr-comparison.html#qa-correlation) compares WER, speaker-attributed WER and answer correctness on the same held-out questions.
 - [Omni QA inputs and results](experiments/asr-comparison.html#live-blocks) shows what the audio-language model read and heard on 4,143 requests with fixed or pause-based blocks.
 
 - [Current-stage plan for streaming transcripts and audio](https://borrisonxiao.github.io/ai2ai-duplex-report/proposals/streaming-transcripts.html) covers AMI, ConEC and Duplex-MPE.
