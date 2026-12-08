@@ -13,7 +13,7 @@ CORPORA = ('AMI','ConEC','Duplex-MPE')
 STYLES = [('wer','WER','#145784','o','-'),('cpwer','Speaker-attributed WER','#a74416','s','--')]
 
 
-def draw(data, stacked):
+def draw(data, stacked, directory=BASE, name="qa-asr-accuracy"):
     shape = (3,1) if stacked else (1,3)
     size = (3.9,7.8) if stacked else (9.6,3.65)
     fig,axes = plt.subplots(*shape,figsize=size,sharex=True,sharey=True)
@@ -53,8 +53,8 @@ def draw(data, stacked):
         fig.subplots_adjust(left=.083,right=.985,top=.76,bottom=.20,wspace=.18)
         axes[0].set_ylabel('Fully supported answers (%)',fontsize=10)
         fig.supxlabel('Mean transcript error rate (%)',y=.048,fontsize=10)
-    filename = 'qa-asr-accuracy-mobile.svg' if stacked else 'qa-asr-accuracy.svg'
-    path = BASE/filename
+    filename = name + ("-mobile.svg" if stacked else ".svg")
+    path = directory/filename
     fig.savefig(path,format='svg',facecolor='white',metadata={'Date':None})
     path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
     plt.close(fig)
