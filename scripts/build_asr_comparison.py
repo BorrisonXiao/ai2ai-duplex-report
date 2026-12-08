@@ -92,31 +92,48 @@ CONDITIONS = [('fixed30','Fixed 30 s'),('pause','VAD silence'),('sentence_aligne
 
 
 def live_block_section(aligned):
+    baselines = load('qa-input-baselines.json')['by_corpus']
     data = load('live-block-scores.json')
     base = {r['corpus']:r for r in data['results'] if r['split']=='test'}
     third = {r['corpus']:r for r in aligned['scores'] if r['split']=='test'}
     rows = []
     for corpus in CORPORA:
-        for arm,label in CONDITIONS:
-            rec = third[corpus] if arm=='sentence_aligned' else base[corpus]
-            asr = aligned['history_counts'][corpus][arm]
-            stats = rec['arms'][arm]
-            rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(rec['requests'])} ({pct(stats['accuracy'])})",
+        a = baselines[corpus]
+        assert a['requests']==base[corpus]['requests']==third[corpus]['requests']
+        rows.append([corpus,'Audio only',f"{num(a['fully_supported'])}/{num(a['requests'])} ({pct(a['accuracy'])})",
+                     num(a['awaiting_review']),'—','—',f"{a['mean_history_audio_s']:,.1f} s"])
+        for arm,label in [('streaming','Streaming ASR'),*CONDITIONS]:
+            if arm=='streaming':
+                stats = a['streaming']
+                asr = stats['history_counts']
+            else:
+                rec = third[corpus] if arm=='sentence_aligned' else base[corpus]
+                stats = rec['arms'][arm]
+                asr = aligned['history_counts'][corpus][arm]
+            rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(a['requests'])} ({pct(stats['accuracy'])})",
                          num(stats['awaiting_review']),f"{100*asr['errors']/asr['words']:.2f}%",
                          f"{100*asr['speaker_errors']/asr['words']:.2f}%",f"{stats['mean_tail_s']:.1f} s"])
-    scores = table(3,'Held-out answer accuracy, transcript errors and mean duration of the conversation heard as audio.',
-                   ['Dataset','ASR blocks','Fully supported answers','Awaiting review','WER','Speaker-attributed WER','Mean remaining audio'],rows)
-    return section('live-blocks','Does the ASR cut change the answer?',
-        '<p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> answered each spoken request once. All three conditions used the same model, recorded question and scoring rules. Each input had three parts.</p>'
+    mpe = baselines['Duplex-MPE']
+    def difference(arm):
+        change = mpe['asr_minus_audio_only'][arm]
+        lo,hi = change['ci95_pp']
+        return f"{change['change_pp']:+.1f} points (95% interval {lo:+.1f} to {hi:+.1f})"
+    scores = table(3,'Held-out answer accuracy with audio only, streaming ASR and three ASR block settings.',
+                   ['Dataset','Conversation input','Fully supported answers','Awaiting review','WER','Speaker-attributed WER','Mean conversation audio heard'],rows)
+    return section('live-blocks','Does transcribing the conversation help Omni answer?',
+        '<p><strong>Qwen3-Omni-30B-A3B-Instruct</strong> answered the same spoken requests in all five settings. With <strong>audio only</strong>, it heard the entire conversation followed by the request. With <strong>streaming or block-based ASR</strong>, it received three inputs in order.</p>'
         '<ol><li>The speaker-labelled ASR transcript available when the request began.</li><li>The original conversation audio from the end of that transcript to the start of the request.</li><li>The spoken request itself.</li></ol>'
-        '<p>Table 3 shows all 3,916 held-out requests. Qwen3-30B-A3B-Instruct-2507 graded each answer against a fact checklist. Full credit required all requested facts and no material error. Answers awaiting review remain in the denominator. WER and speaker-attributed WER (cpWER) use complete conversation histories, including the final audio transcribed for evaluation. Mean remaining audio measures input duration in seconds.</p>'
-        +scores+
+        '<p>Streaming ASR used FastConformer CTC with Sortformer 2.1 for speaker labels. The three block settings used Parakeet TDT with eight-second speaker clustering. The streaming comparison therefore changes the recognizer, the speaker-labelling system and when the transcript becomes available.</p>'
+        '<p>Table 3 shows all 3,916 held-out requests. Qwen3-30B-A3B-Instruct-2507 graded each answer against a fact checklist. Full credit required all requested facts and no material error. Answers awaiting review remain in the denominator. WER and speaker-attributed WER (cpWER) use complete conversation histories, including the final audio transcribed for evaluation. Dashes mark WER measures that do not apply to audio-only input. The last column gives the mean conversation audio Omni heard, excluding the spoken request.</p>'
+        +'<div id="table-3">'+scores+'</div>'+
+        f'<p><strong>Does transcription help?</strong> On Duplex-MPE, the accuracy difference from audio only was {difference("streaming")} for streaming ASR and {difference("sentence_aligned")} for aligned sentences. Streaming left Omni {mpe["streaming"]["mean_tail_s"]:.1f} seconds of conversation to hear on average. These intervals resample the same 1,900 scenarios across settings.</p>'
+        '<p>On AMI, fixed and aligned blocks each gained three fully supported answers over audio only. On ConEC, audio only and VAD silence tied at 29 of 35. The paired 95% intervals for every comparison with audio only on these two datasets include zero.</p>'
         '<p>On Duplex-MPE, aligned sentences gained 75 fully supported answers over fixed blocks (+1.97 percentage points, paired 95% interval +0.50 to +3.39) and 79 over VAD silence (+2.08 points, +0.68 to +3.50). Compared with fixed blocks, Omni heard 2.76 more seconds of conversation on average (+2.34 to +3.18). On AMI the aligned condition gained six answers and lost six. On ConEC it gained three and lost three.</p>'
         '<figure><figcaption>Figure 1. Change from fixed 30-second blocks in answer accuracy and remaining conversation audio.</figcaption>'
         '<picture><source media="(max-width:680px)" srcset="../research/asr-comparison/qa-block-differences-mobile.svg"><img src="../research/asr-comparison/qa-block-differences.svg" class="asr-qa-plot" alt="Aligned sentences improved Duplex-MPE accuracy by about two points and added about three seconds of audio. The corresponding accuracy changes on AMI and ConEC were zero."></picture>'
         '<p class="small">Zero is the fixed-block result. Points to the right mean more fully supported answers in the first panel and more conversation heard as audio in the second. Bars are paired 95% intervals from 2,000 resamples of meetings, calls or scenarios.</p></figure>'
-        '<p class="small">Table 3 and the QA correlations use the ASR output from the QA replay. Compared with the earlier aligned ASR run in Tables 1 and 2, the replay had three additional word errors across 89,600 AMI reference words and two fewer speaker-attributed errors across 299,722 Duplex-MPE reference words.</p>'
-        '<p><a href="../research/asr-comparison/sentence-qa-results.json">Aligned scores, counts and paired intervals for all splits</a> · <a href="../research/asr-comparison/live-block-scores.json">Fixed and VAD scores, sample inputs and earlier reviewed answers</a></p>')
+        '<p class="small">The block-based rows in Table 3 and the QA correlations use ASR output from the QA replay. Compared with the earlier aligned ASR run in Tables 1 and 2, the replay had three additional word errors across 89,600 AMI reference words and two fewer speaker-attributed errors across 299,722 Duplex-MPE reference words.</p>'
+        '<p><a href="../research/asr-comparison/qa-input-baselines.json">Audio-only and streaming scores, with paired intervals for every ASR setting against audio only</a> · <a href="../research/asr-comparison/sentence-qa-results.json">Aligned scores, counts and paired intervals for all splits</a> · <a href="../research/asr-comparison/live-block-scores.json">Fixed and VAD scores, sample inputs and earlier reviewed answers</a></p>')
 
 
 def grade_review(review):
@@ -185,13 +202,13 @@ def correlation_section(data):
 
 
 def boundary_study():
-    return section('three-cuts','How the three conditions choose a cut',
+    return section('three-cuts','How the three block settings choose a cut',
         '<ol><li><strong>Fixed 30 s.</strong> Send the recognizer a block every 30 seconds.</li>'
         '<li><strong>VAD silence.</strong> After 26 seconds, look for 12 consecutive 32 ms frames that Silero voice activity detection (VAD) classifies as quiet. Place the cut in the middle of those 384 ms. If speech continues, close the block at about 40 seconds.</li>'
         '<li><strong>Aligned sentence boundaries.</strong> After 25 seconds on the decision clock, look for a reference sentence ending of at least four words. Use the aligned word times of all speakers to avoid splitting a word. At 40 seconds, schedule a fallback. If no safe word edge is available by the decision time, carry the audio into the next block.</li></ol>'
         '<p>For example, around the fourth minute of AMI meeting EN2006b, VAD silence cut at 236.256 s after hearing audio through 236.448 s. The aligned sentence ended at 237.430 s and became eligible at 238.000 s. The fixed clock cut at 240.000 s. In the third condition, the reference transcript guides the timing. Omni reads words produced by ASR.</p>'
         '<p><strong>Evaluation.</strong> The run covers 4,143 spoken requests across AMI (100), ConEC (43) and Duplex-MPE (4,000). The main comparison uses the same 3,916 held-out requests in every condition. All three use the same recognizer, speaker labels, Omni checkpoint, recorded questions and answer keys. A completed block enters the text input only after both its ASR output and its speaker labels are available. Omni hears the remaining conversation as audio. The aligned condition uses reference annotations to choose the cuts, so its timing excludes the cost of predicting a sentence end in a live system.</p>'
-        '<p>All 4,143 requests have a saved answer and grade in each condition. Two aligned inputs matched fixed-block inputs exactly and reused their answers. <a href="#live-blocks">Held-out results for the three conditions</a></p>')
+        '<p>All 4,143 requests have a saved answer and grade in each of the three block settings. Table 3 also gives the audio-only and streaming ASR baselines on the same 3,916 held-out requests. Two aligned inputs matched fixed-block inputs exactly and reused their answers. <a href="#live-blocks">All five input settings</a></p>')
 
 
 def boundary_literature():
@@ -220,11 +237,11 @@ def main():
                 k=v['counts'];der.append([label,*[pct(k[col]/k['ref']) for col in ('miss','false_alarm','confusion')],pct(float(m['der']))])
             tail=v['latency'];delays.append([c,label,f'{float(m["delay95"]):.2f} s',f'{tail["median"]:.2f} s',f'{tail["p95"]:.2f} s'])
     hero='''<header class="hero"><p class="eyebrow">Speech processing · December 2026</p><h1>ASR chunking and spoken question answering</h1><ul>
-<li>On Duplex-MPE, aligned sentence boundaries raised answer accuracy from 50.4% to 52.4% and left Omni 2.8 more seconds of audio to hear on average. <a href="#live-blocks">Three-condition comparison</a></li>
+<li>On Duplex-MPE, Omni scored 53.3% with audio only, 52.4% with aligned sentence blocks and 44.2% with streaming ASR. <a href="#live-blocks">Compare all five input settings in Table 3</a></li>
 <li>Fixed blocks and aligned sentences each gave 68 fully supported answers on AMI and 27 on ConEC. <a href="#live-blocks">Results by dataset</a></li>
 <li>On Duplex-MPE, gains occurred with both longer and shorter audio, and some grades changed even when both answers gave the correct total. <a href="#answer-review">Reviewed answers and source inputs</a></li>
 <li>Whole-history word error gave little indication of which answer would improve on the same request. <a href="#qa-correlation">WER, speaker-attributed WER and QA</a></li></ul>
-<nav class="jump" aria-label="Speech report sections"><a href="#three-cuts">Three QA conditions</a><a href="#word-boundaries">Word errors by cut</a><a href="#chunking-research">Research on choosing cuts</a><a href="#systems">Streaming and block-wise ASR</a><a href="#examples">Listen to four examples</a><a href="#controls">Matched systems</a><a href="#all-configs">All 24 settings</a></nav></header>'''
+<nav class="jump" aria-label="Speech report sections"><a href="#three-cuts">Three ASR cut rules</a><a href="#word-boundaries">Word errors by cut</a><a href="#chunking-research">Research on choosing cuts</a><a href="#systems">Streaming and block-wise ASR</a><a href="#examples">Listen to four examples</a><a href="#controls">Matched systems</a><a href="#all-configs">All 24 settings</a></nav></header>'''
     design=section('systems','Earlier comparison of streaming and eight-second ASR','''<p>Both systems processed the same single-channel recording, in order, up to the user request. Table 5 scores the final transcript of the conversation and, separately, the spoken request. We selected one system per family on development data before comparing the held-out recordings.</p>
 <div class="pair"><div><h3>Streaming</h3><p>NVIDIA FastConformer with a CTC decoder carries its encoder state between updates. Streaming Sortformer 2.1 assigns speech to up to four anonymous speaker channels. It updates every 480 ms with up to 560 ms of future audio, charged to the delay.</p></div>
 <div><h3>Eight-second blocks</h3><p>Parakeet-TDT-0.6B-v2 recognizes each eight-second block with up to two preceding seconds for context. Sortformer estimates who is active, TitaNet extracts voice embeddings, and diart matches speakers across blocks, with up to 20 clusters.</p></div></div>
