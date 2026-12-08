@@ -1,7 +1,7 @@
 # AI2AI Duplex research report
 
-- [Pause-based ASR and answer accuracy](experiments/asr-comparison.html#live-blocks) compares fixed and pause-based blocks on 4,143 spoken requests.
-- [Block ASR at word boundaries](experiments/asr-comparison.html#word-boundaries) compares fixed blocks and sentence-based cuts on AMI, ConEC and Duplex-MPE.
+- [Fixed blocks and aligned sentence boundaries](experiments/asr-comparison.html#word-boundaries) compares transcription accuracy on AMI, ConEC and Duplex-MPE.
+- [Omni QA inputs and results](experiments/asr-comparison.html#live-blocks) shows what the audio-language model read and heard on 4,143 requests with fixed or pause-based blocks.
 
 - [Current-stage plan for streaming transcripts and audio](https://borrisonxiao.github.io/ai2ai-duplex-report/proposals/streaming-transcripts.html) covers AMI, ConEC and Duplex-MPE.
 
