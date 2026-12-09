@@ -133,20 +133,20 @@ def text_input_findings(data):
         return ''
     tests=rec['paired']
     reference='reference-text'
-    asr='complete-asr-question'
+    asr='offline-asr-question'
     def points(key):
         return f"{tests[key]['change_pp']:+.1f}"
     ref_text=points('Omni minus text/thinking/'+reference)
     ref_lo,ref_hi=tests['Omni minus text/thinking/'+reference]['ci95_pp']
-    return (f'<p><strong>Does the backbone matter when both read the same words?</strong> On the 3,800 Duplex-MPE requests, Omni minus text accuracy with reference transcripts was {points("Omni minus text/instruct/"+reference)} percentage points for Instruct and {ref_text} for Thinking (Thinking paired 95% interval {ref_lo:+.1f} to {ref_hi:+.1f}). With complete ASR transcripts the corresponding differences were {points("Omni minus text/instruct/"+asr)} and {points("Omni minus text/thinking/"+asr)} points.</p>'
-            f'<p><strong>What does the input change?</strong> For Omni Thinking on the same scenarios, reference text scored {points("omni-thinking/"+reference+" minus full-audio")} points relative to audio only. Complete ASR text scored {points("omni-thinking/"+asr+" minus full-audio")} points relative to audio only. Intervals resample pairs of requests from the same scenario together. AMI and ConEC cover 25 meetings and seven calls.</p>')
+    return (f'<p><strong>Does the backbone matter when both read the same words?</strong> On the 3,800 Duplex-MPE requests, Omni minus text accuracy with reference transcripts was {points("Omni minus text/instruct/"+reference)} percentage points for Instruct and {ref_text} for Thinking (Thinking paired 95% interval {ref_lo:+.1f} to {ref_hi:+.1f}). With offline ASR transcripts the corresponding differences were {points("Omni minus text/instruct/"+asr)} and {points("Omni minus text/thinking/"+asr)} points.</p>'
+            f'<p><strong>What does the input change?</strong> For Omni Thinking on the same scenarios, reference text scored {points("omni-thinking/"+reference+" minus full-audio")} points relative to audio only. Offline ASR text scored {points("omni-thinking/"+asr+" minus full-audio")} points relative to audio only. Intervals resample pairs of requests from the same scenario together. AMI and ConEC cover 25 meetings and seven calls.</p>')
 
 
 def text_input_example(example):
     def quote(value):
         return '“'+escape(value)+'”'
     labeled=[]
-    for heading,turn in [('Reference transcript',example['ref_turn']),('ASR transcript',example['asr_turn'])]:
+    for heading,turn in [('Reference transcript',example['ref_turn']),('Offline ASR transcript',example['asr_turn'])]:
         speaker,start,end,line=turn
         labeled.append(f'<p><b>{heading}</b> · {escape(speaker)}, {start:.1f}–{end:.1f} s · {quote(line)}</p>')
     answers=''.join(f'<li><b>{label}</b> · {quote(example["answers"][model])}</li>' for model,label in
@@ -154,7 +154,7 @@ def text_input_example(example):
     return ('<details id="text-pin-example"><summary>A pairing code in the ASR transcript and four models’ answers</summary>'
             +'<p><b>Duplex-MPE scenario 0548.</b> The reference gives the pairing PIN as 4829.</p>'
             +''.join(labeled)+f'<p><b>Spoken question, transcribed by ASR</b> · {quote(example["asr_question"])}</p>'
-            +'<p>All four models received that question and the same complete ASR transcript as text.</p><ul>'+answers+'</ul></details>')
+            +'<p>All four models received that question and the same offline ASR transcript as text.</p><ul>'+answers+'</ul></details>')
 
 
 def text_input_section(data):
@@ -175,25 +175,27 @@ def text_input_section(data):
                         scores.append(pct(marks.get('fully_supported',0)/n))
                 rows.append([f'{corpus} ({num(n)})',label,*scores])
         return rows
-    main = build_rows([('reference-text','Reference text'),('complete-asr-question','Complete ASR text'),('full-audio','Audio only')])
-    controls = build_rows([('ready-reference-question','Available ASR + reference question'),
+    main = build_rows([('reference-text','Reference text'),('offline-asr-question','Offline ASR text'),('full-audio','Audio only')])
+    controls = build_rows([('complete-asr-question','Complete aligned-sentence ASR + ASR question'),
+                           ('ready-reference-question','Available ASR + reference question'),
                            ('ready-asr-question','Available ASR + ASR question')])
     n=data['matched_requests']
     scope = ('All conditions cover the same 3,916 held-out requests as Table 3 (81 AMI, 35 ConEC and 3,800 Duplex-MPE).'
              if data['complete'] else 'The full evaluation uses the same 3,916 held-out requests as Table 3. A percentage appears once every request for that dataset and condition has a verified grade. Pending cells are under evaluation.')
     download = 'Full-credit counts and unresolved grades by dataset, input and model'
-    history_source = 'aligned-sentence' if data['source']=='sentence_aligned' else 'fixed-block'
+    assert data['source'] == 'offline_parakeet_titanet'
     return section('text-only-inputs','How do text and Omni models answer from the same transcripts?',
         f'<p>We compared the Instruct and Thinking versions of <strong>Qwen3-30B-A3B-2507</strong> and <strong>Qwen3-Omni-30B-A3B</strong>. {scope} Table 4 uses the same full-credit rule as Table 3.</p>'
         '<ul><li><b>Reference text.</b> The model reads the complete speaker-labelled reference transcript and written reference question.</li>'
-        f'<li><b>Complete ASR text.</b> All four read the same complete speaker-labelled {history_source} ASR transcript and the ASR transcription of the spoken question. This setting waits for transcription to finish.</li>'
+        '<li><b>Offline ASR text.</b> Parakeet transcribes the entire conversation up to the request in one pass. NeMo estimates speaker activity and clusters TitaNet voice embeddings across that recording. Parakeet transcribes the spoken request separately. Each Qwen model reads the same resulting text.</li>'
         '<li><b>Audio only.</b> Both Omni models hear the full conversation and spoken question. The text models accept only text.</li></ul>'
         '<p>Both transcript rows supply timestamps and zero audio. Reference transcripts identify speakers using the dataset labels. ASR assigns anonymous speaker numbers. Moving from reference to ASR can change the words, the speaker identities and the question itself.</p>'
+        '<details><summary>How the offline input is built</summary><p>Each history ends where the request begins in Table 3. The recognizer receives one waveform and keeps its decoder state across it. For histories longer than ten minutes it uses local attention in both directions to fit the recording in memory. Speaker clustering uses the whole prefix without a reference speaker count. This comparison measures answer accuracy after transcription has finished.</p></details>'
         +table(4,f'Fully supported answers on {num(n)} held-out requests. Compare models across a row and inputs down each model column.',headers,main)
         +text_input_findings(data)+(text_input_example(data['example']) if data.get('example') else '')+
-        '<details id="text-question-controls"><summary>What changes when ASR also transcribes the question?</summary>'
-        '<p>Table 5 holds the conversation text fixed at the last speaker-labelled words available when the request began. Both rows omit the unfinished conversation audio. Only the question changes, from the written reference to Parakeet’s transcription of the recorded request.</p>'
-        +table(5,'Fully supported answers with the same available conversation transcript and two sources of question text.',headers,controls)
+        '<details id="text-question-controls"><summary>Additional comparison with aligned-sentence ASR</summary>'
+        '<p>Table 5 uses Table 3’s aligned-sentence recognitions and speaker labels. The first row per dataset uses all transcribed words through request onset. The other two rows use only words available when the question began and vary the written question. All ASR-question rows in both tables use the same offline transcription of that request. The offline and aligned systems also use different speaker labelling procedures.</p>'
+        +table(5,'Fully supported answers with aligned-sentence ASR. Complete and available refer to the conversation transcript at request onset.',headers,controls)
         +f'</details><p><a href="../research/asr-comparison/qa-text-audio.json">{download}</a></p>')
 
 
