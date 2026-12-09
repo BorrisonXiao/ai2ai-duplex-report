@@ -13,10 +13,24 @@ CORPORA=['AMI','ConEC','Duplex-MPE']
 def load(name):return json.loads((BASE/name).read_text())
 def pct(x):return f'{100*x:.1f}%'
 def num(x):return f'{x:,}'
-def table(n,title,cols,rows):
+def table(n,title,cols,rows,groups=()):
     head=''.join(f'<th scope="col">{x}</th>' for x in cols)
     body=''.join('<tr>'+''.join(f'<th scope="row">{x}</th>' if i==0 else f'<td>{x}</td>' for i,x in enumerate(row))+'</tr>' for row in rows)
-    return f'<div class="scroll" role="region" aria-label="{escape(title)}" tabindex="0"><table><caption>Table {n}. {title}</caption><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+    colgroups=''.join(f'<colgroup span="{span}"></colgroup>' for _,span in groups)
+    grouped_head=''
+    if groups:
+        assert sum(span for _,span in groups)==len(cols)
+        grouped_head='<tr>'+''.join(f'<th scope="colgroup" colspan="{span}">{label}</th>' for label,span in groups)+'</tr>'
+    return f'<div class="scroll" role="region" aria-label="{escape(title)}" tabindex="0"><table><caption>Table {n}. {title}</caption>{colgroups}<thead>{grouped_head}<tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def highlight_ranks(rows, column, values, higher_is_better):
+    distinct = sorted({v for v in values if v is not None}, reverse=higher_is_better)
+    tags = dict(zip(distinct, ('strong','u')))
+    for row, value in zip(rows, values):
+        if value in tags:
+            tag = tags[value]
+            row[column] = f'<{tag}>{row[column]}</{tag}>'
 def section(key,title,body):return f'<section id="{key}"><h2>{title}</h2>{body}</section>'
 def samples():
     result=''
@@ -92,12 +106,7 @@ def live_block_section(aligned):
             corpus_rows.append([corpus,label,f"{num(stats['fully_supported'])}/{num(a['requests'])} ({pct(stats['accuracy'])})",
                                 f"{wer:.2%}",f"{speaker_wer:.2%}",f"{stats['mean_tail_s']:.1f} s",num(stats['awaiting_review'])])
         for column, values in enumerate(zip(*metric_values), start=2):
-            distinct = sorted({v for v in values if v is not None}, reverse=(column == 2))
-            markup = dict(zip(distinct, ('strong', 'u')))
-            for row, value in zip(corpus_rows, values):
-                if value in markup:
-                    tag = markup[value]
-                    row[column] = f'<{tag}>{row[column]}</{tag}>'
+            highlight_ranks(corpus_rows, column, values, higher_is_better=(column==2))
         rows.extend(corpus_rows)
     mpe = baselines['Duplex-MPE']
     def difference(arm):
@@ -127,7 +136,7 @@ def live_block_section(aligned):
         '<p><a href="../research/asr-comparison/qa-input-baselines.json">Audio-only and streaming scores, with paired intervals for every ASR setting against audio only</a> · <a href="../research/asr-comparison/sentence-qa-results.json">Aligned scores, counts and paired intervals for all splits</a> · <a href="../research/asr-comparison/live-block-scores.json">Fixed and VAD scores, sample inputs and earlier reviewed answers</a></p>')
 
 
-def text_input_findings(data):
+def text_input_findings(data, errors):
     rec=data['by_corpus']['Duplex-MPE']
     if not data['complete']:
         return ''
@@ -138,7 +147,10 @@ def text_input_findings(data):
         return f"{tests[key]['change_pp']:+.1f}"
     ref_text=points('Omni minus text/thinking/'+reference)
     ref_lo,ref_hi=tests['Omni minus text/thinking/'+reference]['ci95_pp']
-    return (f'<p><strong>Does the backbone matter when both read the same words?</strong> On the 3,800 Duplex-MPE requests, Omni minus text accuracy with reference transcripts was {points("Omni minus text/instruct/"+reference)} percentage points for Instruct and {ref_text} for Thinking (Thinking paired 95% interval {ref_lo:+.1f} to {ref_hi:+.1f}). With offline ASR transcripts the corresponding differences were {points("Omni minus text/instruct/"+asr)} and {points("Omni minus text/thinking/"+asr)} points.</p>'
+    aligned=errors['Duplex-MPE']['complete-asr-question']
+    offline=errors['Duplex-MPE'][asr]
+    return (f'<p><strong>Which ASR transcript gave better answers?</strong> On Duplex-MPE, whole-recording ASR had {offline["speaker_errors"]/offline["words"]:.2%} cpWER and aligned-sentence ASR had {aligned["speaker_errors"]/aligned["words"]:.2%}. Each transcript gave higher answer accuracy for two of the four thinkers.</p>'
+            f'<p><strong>Does the backbone matter when both read the same words?</strong> On the 3,800 Duplex-MPE requests, Omni minus text accuracy with reference transcripts was {points("Omni minus text/instruct/"+reference)} percentage points for Instruct and {ref_text} for Thinking (Thinking paired 95% interval {ref_lo:+.1f} to {ref_hi:+.1f}). With offline ASR transcripts the corresponding differences were {points("Omni minus text/instruct/"+asr)} and {points("Omni minus text/thinking/"+asr)} points.</p>'
             f'<p><strong>What does the input change?</strong> For Omni Thinking on the same scenarios, reference text scored {points("omni-thinking/"+reference+" minus full-audio")} points relative to audio only. Offline ASR text scored {points("omni-thinking/"+asr+" minus full-audio")} points relative to audio only. Intervals resample pairs of requests from the same scenario together. AMI and ConEC cover 25 meetings and seven calls.</p>')
 
 
@@ -159,26 +171,41 @@ def text_input_example(example):
 
 def text_input_section(data):
     models = ('text-instruct','omni-instruct','text-thinking','omni-thinking')
-    headers = ['Dataset (requests)','Conversation and request','Qwen Instruct','Omni Instruct','Qwen Thinking','Omni Thinking']
-    def build_rows(conditions):
+    inputs = ['Dataset (requests)','Input']
+    model_headers = ['Qwen Instruct','Omni Instruct','Qwen Thinking','Omni Thinking']
+    errors = load('text-input-word-errors.json')['by_corpus']
+    def build_rows(conditions, with_word_errors=False):
         rows = []
         for corpus in CORPORA:
             rec = data['by_corpus'][corpus]
             n = rec['matched_requests']
+            corpus_rows, numeric_rows = [], []
             for arm,label in conditions:
-                scores = []
+                cells, values = [], []
+                if with_word_errors:
+                    asr = errors[corpus].get(arm)
+                    for field in ('errors','speaker_errors'):
+                        value = asr[field]/asr['words'] if asr else None
+                        values.append(value)
+                        cells.append(f'{value:.2%}' if asr else '—')
                 for m in models:
                     marks = rec['scores'][m].get(arm)
+                    count = marks.get('fully_supported',0) if marks is not None else None
+                    values.append(count)
                     if marks is None:
-                        scores.append('—' if arm=='full-audio' and m.startswith('text-') else 'Pending')
+                        cells.append('—' if arm=='full-audio' and m.startswith('text-') else 'Pending')
                     else:
-                        scores.append(pct(marks.get('fully_supported',0)/n))
-                rows.append([f'{corpus} ({num(n)})',label,*scores])
+                        cells.append(pct(count/n))
+                corpus_rows.append([f'{corpus} ({num(n)})',label,*cells])
+                numeric_rows.append(values)
+            if with_word_errors:
+                for col, values in enumerate(zip(*numeric_rows), start=2):
+                    highlight_ranks(corpus_rows, col, values, higher_is_better=col>=4)
+            rows.extend(corpus_rows)
         return rows
-    main = build_rows([('reference-text','Reference text'),('offline-asr-question','Offline ASR text'),('full-audio','Audio only')])
-    controls = build_rows([('complete-asr-question','Complete aligned-sentence ASR + ASR question'),
-                           ('ready-reference-question','Available ASR + reference question'),
-                           ('ready-asr-question','Available ASR + ASR question')])
+    main = build_rows([('reference-text','Reference text'),('offline-asr-question','Whole-recording ASR (offline)'),
+                       ('complete-asr-question','Aligned-sentence ASR'),('full-audio','Audio only')], with_word_errors=True)
+    controls = build_rows([('ready-reference-question','Reference question'),('ready-asr-question','ASR question')])
     n=data['matched_requests']
     scope = ('All conditions cover the same 3,916 held-out requests as Table 3 (81 AMI, 35 ConEC and 3,800 Duplex-MPE).'
              if data['complete'] else 'The full evaluation uses the same 3,916 held-out requests as Table 3. A percentage appears once every request for that dataset and condition has a verified grade. Pending cells are under evaluation.')
@@ -187,16 +214,21 @@ def text_input_section(data):
     return section('text-only-inputs','How do text and Omni models answer from the same transcripts?',
         f'<p>We compared the Instruct and Thinking versions of <strong>Qwen3-30B-A3B-2507</strong> and <strong>Qwen3-Omni-30B-A3B</strong>. {scope} Table 4 uses the same full-credit rule as Table 3.</p>'
         '<ul><li><b>Reference text.</b> The model reads the complete speaker-labelled reference transcript and written reference question.</li>'
-        '<li><b>Offline ASR text.</b> Parakeet transcribes the entire conversation up to the request in one pass. NeMo estimates speaker activity and clusters TitaNet voice embeddings across that recording. Parakeet transcribes the spoken request separately. Each Qwen model reads the same resulting text.</li>'
+        '<li><b>Whole-recording ASR (offline).</b> Parakeet transcribes the conversation up to the request in one pass. NeMo assigns speakers by clustering TitaNet voice embeddings across that recording.</li>'
+        '<li><b>Aligned-sentence ASR.</b> Parakeet transcribes one sentence-aligned block at a time, using the block boundaries and incremental speaker labels from Table 3. The model reads the complete transcript, including the final block.</li>'
         '<li><b>Audio only.</b> Both Omni models hear the full conversation and spoken question. The text models accept only text.</li></ul>'
-        '<p>Both transcript rows supply timestamps and zero audio. Reference transcripts identify speakers using the dataset labels. ASR assigns anonymous speaker numbers. Moving from reference to ASR can change the words, the speaker identities and the question itself.</p>'
+        '<p>All three text inputs include timestamps and speaker labels. Reference text uses the dataset’s speaker identities. Both ASR inputs use anonymous speaker numbers and the same separate Parakeet transcription of the spoken question.</p>'
         '<details><summary>How the offline input is built</summary><p>Each history ends where the request begins in Table 3. The recognizer receives one waveform and keeps its decoder state across it. For histories longer than ten minutes it uses local attention in both directions to fit the recording in memory. Speaker clustering uses the whole prefix without a reference speaker count. This comparison measures answer accuracy after transcription has finished.</p></details>'
-        +table(4,f'Fully supported answers on {num(n)} held-out requests. Compare models across a row and inputs down each model column.',headers,main)
-        +text_input_findings(data)+(text_input_example(data['example']) if data.get('example') else '')+
-        '<details id="text-question-controls"><summary>Additional comparison with aligned-sentence ASR</summary>'
-        '<p>Table 5 uses Table 3’s aligned-sentence recognitions and speaker labels. The first row per dataset uses all transcribed words through request onset. The other two rows use only words available when the question began and vary the written question. All ASR-question rows in both tables use the same offline transcription of that request. The offline and aligned systems also use different speaker labelling procedures.</p>'
-        +table(5,'Fully supported answers with aligned-sentence ASR. Complete and available refer to the conversation transcript at request onset.',headers,controls)
-        +f'</details><p><a href="../research/asr-comparison/qa-text-audio.json">{download}</a></p>')
+        '<p>Word error rate (WER) measures errors in the conversation before the request. Speaker-attributed WER (cpWER) groups words by speaker and finds the speaker matching with the fewest errors. As in Table 3, we pool word counts over the longest history for each distinct sequence of recordings. Answer accuracy counts every held-out request.</p>'
+        '<div id="table-4"><p>Read down each column within a dataset. <strong>Bold</strong> marks the best value and <u>underlining</u> marks the next distinct value, including ties. Dashes indicate an input without an ASR transcript or a text model that cannot take audio.</p>'
+        +table(4,f'Conversation transcription errors and fully supported answers on {num(n)} held-out requests.',
+               inputs+['WER','cpWER']+model_headers,main,
+               groups=[('Evaluation setting',2),('Word errors ↓',2),('Fully supported answers ↑',4)])+'</div>'
+        +text_input_findings(data, errors)+(text_input_example(data['example']) if data.get('example') else '')+
+        '<details id="text-question-controls"><summary>Does transcribing the question change the answer?</summary>'
+        '<p>Both rows use the words that aligned-sentence ASR had delivered when the question began. The thinker reads either the written reference question or the same ASR question used in Table 4.</p>'
+        +table(5,'Fully supported answers when only the source of the written question changes.',['Dataset (requests)','Written question']+model_headers,controls)
+        +f'</details><p><a href="../research/asr-comparison/qa-text-audio.json">{download}</a> · <a href="../research/asr-comparison/text-input-word-errors.json">Word and speaker-attributed error counts for Table 4</a></p>')
 
 
 def grade_review(review):
@@ -317,7 +349,7 @@ def main():
     examples=section('examples','Listen to the same audio and compare transcripts','''<p>Each excerpt comes from the original recording. Compare the reference with streaming ASR and ASR using aligned sentence boundaries. Recognized words come from the saved ASR outputs for the same time span. Speaker numbers belong to the system that produced them. “Unknown” means no speaker was assigned. AMI reference lines can overlap in time.</p>'''+samples())
     attribution='<p class="small">Audio excerpts are cropped from the <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0), <a href="https://github.com/revdotcom/speech-datasets/tree/main/earnings21">Earnings-21</a> (CC BY-SA 4.0, excerpt under the same license) with <a href="https://github.com/huangruizhe/ConEC">ConEC transcripts</a>, and <a href="https://huggingface.co/datasets/ChengqianMa/Duplex-MPE">Duplex-MPE</a> (CC BY 4.0). Times for the two meeting corpora refer to the source recording. Duplex-MPE times refer to the replay including its opening instruction.</p>'
     next_steps=section('next','Next checks','<ul><li>On development recordings, compare a live sentence-end predictor with the same duration targets and measure the delay from confirming each cut.</li><li>Test a shared text–audio split on the same requests to separate changes in the transcript from changes in the amount of audio. Check scorer consistency on totals and speaker identities before interpreting smaller differences.</li><li>Review the AMI intervals counted as missed speech, especially brief replies and overlap, to see how much of the error comes from the annotated segment boundaries.</li><li>Check speaker handovers on longer ConEC calls to see which label changes are worth the additional delay before using the transcript to answer a question.</li></ul>')
-    style='''<style>main.asr{max-width:960px;padding-bottom:4rem}.asr .hero{padding:2rem 0 .5rem}.asr h1{font-size:clamp(2rem,5vw,3.25rem);max-width:24ch;line-height:1.09}.asr h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}.asr section{margin-top:2rem}.asr p,.asr li{max-width:90ch}.asr li{margin:.4rem 0}.jump{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}.asr .scroll{overflow-x:auto;max-width:100%;margin:.8rem 0 1rem}.asr table{width:100%;border-collapse:collapse;font-size:.92rem}.asr th,.asr td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.asr th{line-height:1.35}.asr td{font-variant-numeric:tabular-nums}.asr caption,.asr figcaption{font-weight:700;text-align:left;margin:.4rem 0}.asr details,.asr figure,.example,.pair>div{border:1px solid var(--border);background:var(--surface);padding:1rem;border-radius:10px}.asr figure{margin:1rem 0}.asr .review-case{margin:.6rem 0}.asr summary{font-weight:650;cursor:pointer;color:var(--accent)}.asr .pair,.transcripts{display:grid;gap:1rem}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.asr .pair h3,.asr .example h3{margin:.1rem 0}.asr .small{font-size:.88rem;color:var(--muted)}.asr .cirow{display:grid;grid-template-columns:7rem minmax(100px,270px) auto;align-items:center;gap:.5rem}.cirow svg{width:100%;stroke:var(--accent);fill:var(--accent)}.cirow .axis{stroke:var(--border)}.cirow .interval{stroke-width:2.2}.asr audio{display:block;width:min(100%,470px);margin:.7rem 0}.example{margin:1rem 0}.transcripts{grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.45}.transcripts h4{margin:.5rem 0}.transcripts p{margin:.35rem 0}.transcripts b{background:var(--surface-2);padding:0 .24rem;border-radius:.2rem;font-size:.85em}.asr .example .small{margin:0}.asr .eyebrow{color:var(--accent)}@media(max-width:680px){.asr .pair,.transcripts{grid-template-columns:1fr;gap:.3rem}.asr .cirow{grid-template-columns:5.5rem minmax(55px,1fr) auto;font-size:.82rem}.asr table{min-width:560px}.asr .scroll{border:1px solid var(--border)}.asr figcaption{font-size:.93rem}}.asr .asr-qa-plot{display:block;width:100%;height:auto;max-width:960px;margin:.5rem auto;background:white} @media(max-width:680px){.asr .asr-qa-plot{aspect-ratio:390/780;max-width:400px}}</style>'''
+    style='''<style>main.asr{max-width:960px;padding-bottom:4rem}.asr .hero{padding:2rem 0 .5rem}.asr h1{font-size:clamp(2rem,5vw,3.25rem);max-width:24ch;line-height:1.09}.asr h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}.asr section{margin-top:2rem}.asr p,.asr li{max-width:90ch}.asr li{margin:.4rem 0}.jump{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}.asr .scroll{overflow-x:auto;max-width:100%;margin:.8rem 0 1rem}.asr table{width:100%;border-collapse:collapse;font-size:.92rem}.asr th,.asr td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.asr th{line-height:1.35}#table-4 thead tr:first-child th{font-size:.84rem;color:var(--muted)}#table-4 tbody tr:nth-child(4n+1)>*{border-top:2px solid var(--border)}#table-4 tr>:nth-child(n+3){text-align:right}#table-4 thead tr:first-child th{text-align:left}#table-4 tbody td:nth-child(n+3){white-space:nowrap}#table-4 table{min-width:700px}.asr td{font-variant-numeric:tabular-nums}.asr caption,.asr figcaption{font-weight:700;text-align:left;margin:.4rem 0}.asr details,.asr figure,.example,.pair>div{border:1px solid var(--border);background:var(--surface);padding:1rem;border-radius:10px}.asr figure{margin:1rem 0}.asr .review-case{margin:.6rem 0}.asr summary{font-weight:650;cursor:pointer;color:var(--accent)}.asr .pair,.transcripts{display:grid;gap:1rem}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.asr .pair h3,.asr .example h3{margin:.1rem 0}.asr .small{font-size:.88rem;color:var(--muted)}.asr .cirow{display:grid;grid-template-columns:7rem minmax(100px,270px) auto;align-items:center;gap:.5rem}.cirow svg{width:100%;stroke:var(--accent);fill:var(--accent)}.cirow .axis{stroke:var(--border)}.cirow .interval{stroke-width:2.2}.asr audio{display:block;width:min(100%,470px);margin:.7rem 0}.example{margin:1rem 0}.transcripts{grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.45}.transcripts h4{margin:.5rem 0}.transcripts p{margin:.35rem 0}.transcripts b{background:var(--surface-2);padding:0 .24rem;border-radius:.2rem;font-size:.85em}.asr .example .small{margin:0}.asr .eyebrow{color:var(--accent)}@media(max-width:680px){.asr .pair,.transcripts{grid-template-columns:1fr;gap:.3rem}.asr .cirow{grid-template-columns:5.5rem minmax(55px,1fr) auto;font-size:.82rem}.asr table{min-width:560px}.asr .scroll{border:1px solid var(--border)}.asr figcaption{font-size:.93rem}}.asr .asr-qa-plot{display:block;width:100%;height:auto;max-width:960px;margin:.5rem auto;background:white} @media(max-width:680px){.asr .asr-qa-plot{aspect-ratio:390/780;max-width:400px}}</style>'''
     html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Compare fixed blocks and aligned sentence boundaries for ASR, and see which audio and transcript the Omni model received for question answering."><title>ASR chunking and spoken question answering · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97">'+style+'</head><body><a class="skip-link" href="#main">Skip to results</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a>'+project_tabs('experiments','../')+'</div></header><div class="container">'+experiment_subtabs('asr-comparison')+'</div><main class="asr container" id="main">'+hero+boundary_study()+word_cut_section(cut_data)+live_block_section(aligned)+text_input_section(inputs)+grade_review(review)+correlation_section(aligned)+boundary_literature()+design+recognition+examples+attribution+next_steps+'</main></body></html>\n'
     (SITE/'experiments/asr-comparison.html').write_text(html)
 if __name__=='__main__':main()
