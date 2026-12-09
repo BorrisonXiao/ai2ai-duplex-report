@@ -32,6 +32,70 @@ def highlight_ranks(rows, column, values, higher_is_better):
             tag = tags[value]
             row[column] = f'<{tag}>{row[column]}</{tag}>'
 def section(key,title,body):return f'<section id="{key}"><h2>{title}</h2>{body}</section>'
+
+
+def boundary_listening():
+    data = load('boundaries/examples.json')
+    rate = data['sample_rate_hz']
+    reasons = {
+        'AMI punctuation': 'Sentence ending from the time-aligned AMI transcript.',
+        'ConEC following anchor': 'Sentence ending estimated from a nearby timed word in the call transcript.',
+        'MPE matched internal end': 'Sentence ending aligned within one speaker’s turn.',
+        'MPE clip end': 'End of a recorded speaker turn.',
+    }
+    body = [
+        '<p>Listen to the last eight seconds before each cut. Does the speaker finish a word, a thought, or a turn? Open the continuous recording below each pair to hear what comes next.</p>',
+        '<p>Each pair uses the same passage from a held-out recording. The first clip ends at the saved sentence-aligned cut and the second at the nearest fixed eight-second cut. Both preserve the recording’s pauses and level. The fixed clip is the full block. Open the details to play the full sentence-aligned block. Both methods also used up to two seconds of earlier audio as recognition context.</p>',
+        '<nav class="jump" aria-label="Boundary listening by dataset">'+''.join(
+            f'<a href="#cuts-{c.lower()}">{c}</a>' for c in CORPORA)+'</nav>',
+    ]
+    for corpus in CORPORA:
+        body.append(f'<h3 id="cuts-{corpus.lower()}">{corpus}</h3>')
+        for demo in (d for d in data['examples'] if d['corpus']==corpus):
+            clips = demo['clips']
+            slug = demo['slug']
+            recording = demo['recording'].removeprefix('EC') if corpus=='ConEC' else demo['recording']
+            if corpus=='Duplex-MPE':
+                recording = 'Scenario '+recording.rsplit('_',1)[1]
+            def player(kind, label):
+                url = ASSET+'boundaries/'+clips[kind]['file']
+                return f'<audio controls preload="none" aria-label="{escape(recording+" · "+label)}" src="{url}"></audio>'
+            choices = []
+            for kind,label in [('sentence','Sentence-aligned ending'),('fixed','Fixed eight-second block')]:
+                stop = clips[kind]['end']/rate
+                choices.append(f'<div><b>{label}</b><p class="small">Cut at {stop:.2f} s</p>{player(kind,label)}</div>')
+            start = clips['context']['start']
+            aligned_at = (clips['sentence']['end']-start)/rate
+            fixed_at = (clips['fixed']['end']-start)/rate
+            full = clips['whole']
+            reference_label = {'AMI':'Reference words by speaker (some speech overlaps)',
+                               'ConEC':'Reference words around the cuts',
+                               'Duplex-MPE':'Reference transcript of the turns heard in the excerpt'}[corpus]
+            reference = ''.join(f'<li><b>{escape(line["speaker"])}</b> · {escape(line["text"])}</li>'
+                                for line in demo['reference'])
+            body.append(f'<article class="example" id="cut-{slug}"><h4>{escape(recording)} · {escape(demo["title"])}</h4>'
+                        f'<div class="pair">{"".join(choices)}</div>'
+                        '<details><summary>Hear what follows each cut and read the transcript</summary>'
+                        f'<p><b>Continuous recording.</b> In this player the sentence-aligned cut is at {aligned_at:.2f} s and the fixed cut at {fixed_at:.2f} s.</p>'
+                        +player('context','Continuous recording across both cuts')+
+                        f'<p><b>{reference_label}</b></p><ul>{reference}</ul>'
+                        f'<p><b>Full sentence-aligned block</b> · {full["start"]/rate:.2f}–{full["end"]/rate:.2f} s '
+                        f'({(full["end"]-full["start"])/rate:.2f} s). {reasons[demo["cut_reason"]]}</p>'
+                        +player('whole','Full sentence-aligned block')+'</details></article>')
+    body.append('<p class="small">We selected two examples per dataset to illustrate how the methods handle sentence endings, overlapping voices and speaker changes. AMI and ConEC times start at the beginning of the recording. Duplex-MPE times include the opening instruction.</p>')
+    body.append('''<script>
+document.addEventListener('play', event => {
+    const current = event.target;
+    if (current.matches('audio') && current.closest('#boundary-listening')) {
+        document.querySelectorAll('#boundary-listening audio').forEach(other => {
+            if (other !== current && !other.paused) other.pause();
+        });
+    }
+}, true);
+</script>''')
+    return section('boundary-listening','Appendix · Listen to the block boundaries',''.join(body))
+
+
 def samples():
     result=''
     demo_systems = [('Streaming','ctc-stream_sort'),('Aligned sentences','sentence_aligned')]
@@ -339,7 +403,7 @@ def main():
 <li>Four Qwen models answer from the same speaker-labelled transcripts and written questions. <a href="#text-only-inputs">Compare text and Omni with identical inputs</a></li>
 <li>On Duplex-MPE, gains occurred with both longer and shorter audio, and some grades changed even when both answers gave the correct total. <a href="#answer-review">Reviewed answers and source inputs</a></li>
 <li>Whole-history word error gave little indication of which answer would improve on the same request. <a href="#qa-correlation">WER, speaker-attributed WER and QA</a></li></ul>
-<nav class="jump" aria-label="Speech report sections"><a href="#text-only-inputs">Text vs. audio inputs</a><a href="#three-cuts">ASR cut rules</a><a href="#word-boundaries">Word errors by cut</a><a href="#chunking-research">Research on choosing cuts</a><a href="#systems">Streaming and block-wise ASR</a><a href="#examples">Listen to four examples</a></nav></header>'''
+<nav class="jump" aria-label="Speech report sections"><a href="#text-only-inputs">Text vs. audio inputs</a><a href="#three-cuts">ASR cut rules</a><a href="#word-boundaries">Word errors by cut</a><a href="#chunking-research">Research on choosing cuts</a><a href="#systems">Streaming and block-wise ASR</a><a href="#examples">Listen and compare transcripts</a><a href="#boundary-listening">Listen to block boundaries</a></nav></header>'''
     design=section('systems','Speech processing', '<p>Streaming ASR uses FastConformer CTC and Sortformer 2.1. The fixed 30-second, VAD silence and aligned-sentence conditions use Parakeet TDT and the same speaker clustering. Table 3 shows how much of the conversation Omni heard as audio in each condition.</p>')
     recognition=section('recognition','Speech recognition and timing', '<details id="speakers"><summary>Streaming speaker and word timing</summary>'
         '<p>On AMI, streaming diarization was scored on an 80 ms grid, including overlap and with no boundary tolerance. The word-end errors below use shared correctly recognized words. AMI supplies human word times and ConEC supplies automatic timestamps.</p>'
@@ -349,7 +413,7 @@ def main():
     examples=section('examples','Listen to the same audio and compare transcripts','''<p>Each excerpt comes from the original recording. Compare the reference with streaming ASR and ASR using aligned sentence boundaries. Recognized words come from the saved ASR outputs for the same time span. Speaker numbers belong to the system that produced them. “Unknown” means no speaker was assigned. AMI reference lines can overlap in time.</p>'''+samples())
     attribution='<p class="small">Audio excerpts are cropped from the <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0), <a href="https://github.com/revdotcom/speech-datasets/tree/main/earnings21">Earnings-21</a> (CC BY-SA 4.0, excerpt under the same license) with <a href="https://github.com/huangruizhe/ConEC">ConEC transcripts</a>, and <a href="https://huggingface.co/datasets/ChengqianMa/Duplex-MPE">Duplex-MPE</a> (CC BY 4.0). Times for the two meeting corpora refer to the source recording. Duplex-MPE times refer to the replay including its opening instruction.</p>'
     next_steps=section('next','Next checks','<ul><li>On development recordings, compare a live sentence-end predictor with the same duration targets and measure the delay from confirming each cut.</li><li>Test a shared text–audio split on the same requests to separate changes in the transcript from changes in the amount of audio. Check scorer consistency on totals and speaker identities before interpreting smaller differences.</li><li>Review the AMI intervals counted as missed speech, especially brief replies and overlap, to see how much of the error comes from the annotated segment boundaries.</li><li>Check speaker handovers on longer ConEC calls to see which label changes are worth the additional delay before using the transcript to answer a question.</li></ul>')
-    style='''<style>main.asr{max-width:960px;padding-bottom:4rem}.asr .hero{padding:2rem 0 .5rem}.asr h1{font-size:clamp(2rem,5vw,3.25rem);max-width:24ch;line-height:1.09}.asr h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}.asr section{margin-top:2rem}.asr p,.asr li{max-width:90ch}.asr li{margin:.4rem 0}.jump{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}.asr .scroll{overflow-x:auto;max-width:100%;margin:.8rem 0 1rem}.asr table{width:100%;border-collapse:collapse;font-size:.92rem}.asr th,.asr td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.asr th{line-height:1.35}#table-4 thead tr:first-child th{font-size:.84rem;color:var(--muted)}#table-4 tbody tr:nth-child(4n+1)>*{border-top:2px solid var(--border)}#table-4 tr>:nth-child(n+3){text-align:right}#table-4 thead tr:first-child th{text-align:left}#table-4 tbody td:nth-child(n+3){white-space:nowrap}#table-4 table{min-width:700px}.asr td{font-variant-numeric:tabular-nums}.asr caption,.asr figcaption{font-weight:700;text-align:left;margin:.4rem 0}.asr details,.asr figure,.example,.pair>div{border:1px solid var(--border);background:var(--surface);padding:1rem;border-radius:10px}.asr figure{margin:1rem 0}.asr .review-case{margin:.6rem 0}.asr summary{font-weight:650;cursor:pointer;color:var(--accent)}.asr .pair,.transcripts{display:grid;gap:1rem}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.asr .pair h3,.asr .example h3{margin:.1rem 0}.asr .small{font-size:.88rem;color:var(--muted)}.asr .cirow{display:grid;grid-template-columns:7rem minmax(100px,270px) auto;align-items:center;gap:.5rem}.cirow svg{width:100%;stroke:var(--accent);fill:var(--accent)}.cirow .axis{stroke:var(--border)}.cirow .interval{stroke-width:2.2}.asr audio{display:block;width:min(100%,470px);margin:.7rem 0}.example{margin:1rem 0}.transcripts{grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.45}.transcripts h4{margin:.5rem 0}.transcripts p{margin:.35rem 0}.transcripts b{background:var(--surface-2);padding:0 .24rem;border-radius:.2rem;font-size:.85em}.asr .example .small{margin:0}.asr .eyebrow{color:var(--accent)}@media(max-width:680px){.asr .pair,.transcripts{grid-template-columns:1fr;gap:.3rem}.asr .cirow{grid-template-columns:5.5rem minmax(55px,1fr) auto;font-size:.82rem}.asr table{min-width:560px}.asr .scroll{border:1px solid var(--border)}.asr figcaption{font-size:.93rem}}.asr .asr-qa-plot{display:block;width:100%;height:auto;max-width:960px;margin:.5rem auto;background:white} @media(max-width:680px){.asr .asr-qa-plot{aspect-ratio:390/780;max-width:400px}}</style>'''
-    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Compare fixed blocks and aligned sentence boundaries for ASR, and see which audio and transcript the Omni model received for question answering."><title>ASR chunking and spoken question answering · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97">'+style+'</head><body><a class="skip-link" href="#main">Skip to results</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a>'+project_tabs('experiments','../')+'</div></header><div class="container">'+experiment_subtabs('asr-comparison')+'</div><main class="asr container" id="main">'+hero+boundary_study()+word_cut_section(cut_data)+live_block_section(aligned)+text_input_section(inputs)+grade_review(review)+correlation_section(aligned)+boundary_literature()+design+recognition+examples+attribution+next_steps+'</main></body></html>\n'
+    style='''<style>main.asr{max-width:960px;padding-bottom:4rem}.asr .hero{padding:2rem 0 .5rem}.asr h1{font-size:clamp(2rem,5vw,3.25rem);max-width:24ch;line-height:1.09}.asr h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}.asr section{margin-top:2rem}.asr p,.asr li{max-width:90ch}.asr li{margin:.4rem 0}.jump{display:flex;gap:.4rem 1.1rem;flex-wrap:wrap}.asr .scroll{overflow-x:auto;max-width:100%;margin:.8rem 0 1rem}.asr table{width:100%;border-collapse:collapse;font-size:.92rem}.asr th,.asr td{padding:.55rem .65rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}.asr th{line-height:1.35}#table-4 thead tr:first-child th{font-size:.84rem;color:var(--muted)}#table-4 tbody tr:nth-child(4n+1)>*{border-top:2px solid var(--border)}#table-4 tr>:nth-child(n+3){text-align:right}#table-4 thead tr:first-child th{text-align:left}#table-4 tbody td:nth-child(n+3){white-space:nowrap}#table-4 table{min-width:700px}.asr td{font-variant-numeric:tabular-nums}.asr caption,.asr figcaption{font-weight:700;text-align:left;margin:.4rem 0}.asr details,.asr figure,.example,.pair>div{border:1px solid var(--border);background:var(--surface);padding:1rem;border-radius:10px}.asr figure{margin:1rem 0}.asr .review-case{margin:.6rem 0}.asr summary{font-weight:650;cursor:pointer;color:var(--accent)}.asr .pair,.transcripts{display:grid;gap:1rem}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.asr .pair h3,.asr .example h3{margin:.1rem 0}.asr .small{font-size:.88rem;color:var(--muted)}.asr .cirow{display:grid;grid-template-columns:7rem minmax(100px,270px) auto;align-items:center;gap:.5rem}.cirow svg{width:100%;stroke:var(--accent);fill:var(--accent)}.cirow .axis{stroke:var(--border)}.cirow .interval{stroke-width:2.2}.asr audio{display:block;width:min(100%,470px);margin:.7rem 0}.example{margin:1rem 0}.transcripts{grid-template-columns:repeat(3,minmax(0,1fr));line-height:1.45}.transcripts h4{margin:.5rem 0}.transcripts p{margin:.35rem 0}.transcripts b{background:var(--surface-2);padding:0 .24rem;border-radius:.2rem;font-size:.85em}.asr .example .small{margin:0}.asr .eyebrow{color:var(--accent)}#boundary-listening h4{font-size:1.05rem;margin:0 0 .8rem}#boundary-listening .pair>div{min-width:0;padding:.7rem}#boundary-listening details{margin-top:.7rem}#boundary-listening .small{margin:.3rem 0}@media(max-width:680px){.asr .pair,.transcripts{grid-template-columns:1fr;gap:.3rem}.asr .cirow{grid-template-columns:5.5rem minmax(55px,1fr) auto;font-size:.82rem}.asr table{min-width:560px}.asr .scroll{border:1px solid var(--border)}.asr figcaption{font-size:.93rem}}.asr .asr-qa-plot{display:block;width:100%;height:auto;max-width:960px;margin:.5rem auto;background:white} @media(max-width:680px){.asr .asr-qa-plot{aspect-ratio:390/780;max-width:400px}}</style>'''
+    html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Compare fixed blocks and aligned sentence boundaries for ASR, and see which audio and transcript the Omni model received for question answering."><title>ASR chunking and spoken question answering · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97">'+style+'</head><body><a class="skip-link" href="#main">Skip to results</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a>'+project_tabs('experiments','../')+'</div></header><div class="container">'+experiment_subtabs('asr-comparison')+'</div><main class="asr container" id="main">'+hero+boundary_study()+word_cut_section(cut_data)+live_block_section(aligned)+text_input_section(inputs)+grade_review(review)+correlation_section(aligned)+boundary_literature()+design+recognition+examples+next_steps+boundary_listening()+attribution+'</main></body></html>\n'
     (SITE/'experiments/asr-comparison.html').write_text(html)
 if __name__=='__main__':main()
