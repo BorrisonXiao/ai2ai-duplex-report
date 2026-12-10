@@ -1,0 +1,3667 @@
+{
+ "description": "Reference answers and source evidence for the 147 AMI and ConEC dataset questions. Controlled-sound questions have one answer for each of two sound placements (versions 1 and 2).",
+ "sources": {
+  "research/streaming_stage_20261201/references.json": "9a32c6f97115921d389d76541de7168078f167cdf5c5b65d035221d77b69dff4",
+  "research/review_benchmark_20261128/answer-key.json": "879d0598d5250963416a4d30c1a1d9e7e4f76ec0fefa99938d582555e94ec2e9"
+ },
+ "cases": {
+  "scale:EN2006b-S05-Q1": [
+   {
+    "version": 0,
+    "reference": "Yes. C and B say that they agreed to keep Hubble in the annotation.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "We agreed for to keep hubble."
+     },
+     {
+      "speaker": "B",
+      "text": "To not yes, to keep hubble."
+     },
+     {
+      "speaker": "C",
+      "text": "Yep."
+     }
+    ]
+   }
+  ],
+  "scale:TS3004d-slide-reasons": [
+   {
+    "version": 0,
+    "reference": "Participants called slide-open usable, suggested it might be stronger and noted the room it gives inside. The remarks support a preference, not an experimentally established superiority.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Yeah, and Or are we making a slide open, like underneath?"
+     },
+     {
+      "speaker": "A",
+      "text": "Slide open is uh quite usable for remote controls."
+     },
+     {
+      "speaker": "C",
+      "text": "It's probably better."
+     },
+     {
+      "speaker": "B",
+      "text": "It's may maybe uh a bit stronger as well."
+     },
+     {
+      "speaker": "B",
+      "text": "Okay, so when you have a lot of room inside."
+     }
+    ]
+   }
+  ],
+  "scale:TS3006c-S05-Q3": [
+   {
+    "version": 0,
+    "reference": "C reported putting the files in the shared folder; D initially saw only their own presentation. The discussion identifies a components-design PowerPoint but does not verify live access for everyone or an outage.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Where are are all the other presentations?"
+     },
+     {
+      "speaker": "C",
+      "text": "I just put it in the in the shared folder so it should be yeah I think so."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, conceptual design."
+     },
+     {
+      "speaker": "D",
+      "text": "Because I see only my own presentation yeah."
+     },
+     {
+      "speaker": "C",
+      "text": "Uh 'cause it has to be PowerPoint pre yeah components design, that's it."
+     }
+    ]
+   }
+  ],
+  "scale:IN1007-matlab-availability": [
+   {
+    "version": 0,
+    "reference": "The discussion says Marios programmed in MATLAB and Petr rewrote the work in C++; it does not confirm whether the original MATLAB files are still available.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "So they were working little bit together, mainly M Marios was uh programming in MATLAB and Petr was putting it into fancy is yeah and uh but uh and but"
+     },
+     {
+      "speaker": "D",
+      "text": "Yeah, I just re-wrote in in C_ plus plus."
+     }
+    ]
+   }
+  ],
+  "scale:EN2004a-S05-Q3": [
+   {
+    "version": 0,
+    "reference": "For two equally plausible interpretations, choose one and leave it. The discussion uses the example of “ice cream” versus “I scream”.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "But if there's a chance that it's equally likely that they could have said something or they could have said something like ice cream and I scream, then just choose one and leave it, right."
+     },
+     {
+      "speaker": "B",
+      "text": "Choose one, it c I mean y think of it from a speech recognition point of view again."
+     }
+    ]
+   }
+  ],
+  "scale:IB4001-S05-Q1": [
+   {
+    "version": 0,
+    "reference": "They need to report where people will be placed by November second, described as next Tuesday.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "And they want to know where we're gonna do all this by November second."
+     },
+     {
+      "speaker": "B",
+      "text": "So that means basically next Tuesday."
+     },
+     {
+      "speaker": "C",
+      "text": "Okay."
+     }
+    ]
+   }
+  ],
+  "scale:IN1005-S075-Q1": [
+   {
+    "version": 0,
+    "reference": "PLSA provides initial topic probabilities for each document; the link-based algorithm then iterates from that distribution.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "So this this is what P_L_S_A_ gives you to start with, and then you iterate this and it becomes something else."
+     },
+     {
+      "speaker": "B",
+      "text": "So it gives you a probability of a topic given a document, which is Z_ given D_ and a probability of a word given a topic."
+     },
+     {
+      "speaker": "C",
+      "text": "So th yeah, you you you were saying that you would like to evaluate that now."
+     }
+    ]
+   }
+  ],
+  "scale:IB4003-S075-Q3": [
+   {
+    "version": 0,
+    "reference": "Fifteen people. The later clarification distinguishes eighteen office positions from the headcount; reserving a two-person room for reading would leave sixteen slots for fifteen people.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Uh yeah, I uh yeah, I counted so we have um fifteen pers physical persons and about uh sixteen, I think, uh persons"
+     },
+     {
+      "speaker": "A",
+      "text": "oh, actually, eighteen persons in the offices."
+     },
+     {
+      "speaker": "D",
+      "text": "Uh because fifteen people to put in there eighteen positions, so uh to the best uh if you take uh two people room for the reading"
+     },
+     {
+      "speaker": "A",
+      "text": "Well, sixteen slots for fifteen people."
+     }
+    ]
+   }
+  ],
+  "scale:ES2010b-Smiddle-Q3": [
+   {
+    "version": 0,
+    "reference": "B suggested ordinary batteries, mentioning two AA or four AAA batteries, sometimes three depending on the remote's size. No rechargeable requirement or final battery choice was established.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Um power source, I figured, batteries, 'cause they're easily available."
+     },
+     {
+      "speaker": "B",
+      "text": "Typically a remote has either two double A_s or four triple A_s, sometimes three."
+     },
+     {
+      "speaker": "B",
+      "text": "Uh it really kinda depends on the size of the actual remote itself."
+     }
+    ]
+   }
+  ],
+  "scale:EN2009b-Smiddle-Q2": [
+   {
+    "version": 0,
+    "reference": "Play the ten-kilohertz sound over the speech through the speakers and compare the two signals; the beep made the timing clear.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Uh so but uh it should be the yeah, the audio signal should be coming out the speakers once it's set up properly."
+     },
+     {
+      "speaker": "A",
+      "text": "Did it with ten kilo-hertz and it's just really clear, where you can tell exactly where exactly where the beep is now."
+     },
+     {
+      "speaker": "A",
+      "text": "So tha it's ju just a matter of um yeah, you just ba basically just play it, just play a ten kilo-hertz sound over the over the speech and then just um compare the two signals basically."
+     }
+    ]
+   }
+  ],
+  "first:authored-W2-1": [
+   {
+    "version": 0,
+    "reference": "The earlier capacity was thirty-six talks; allowing a morning or afternoon poster session reduced the working plan to thirty talks plus posters.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Maximum thirty six."
+     },
+     {
+      "speaker": "A",
+      "text": "So that means we could have thirty talks."
+     },
+     {
+      "speaker": "A",
+      "text": "Plus uh one A_M_ or P_M_ of posters."
+     }
+    ]
+   }
+  ],
+  "expansion:TS-looks": [
+   {
+    "version": 0,
+    "reference": "Eighty percent said they would spend more on a fancy-looking remote control.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Um and an additional eighty percent indicated that they would spend more money on a fancy-looking remote control."
+     }
+    ]
+   }
+  ],
+  "expansion:EN-times": [
+   {
+    "version": 0,
+    "reference": "B suggested reading the start-time and end-time attributes from the NOM element, using what B thought was called the get-attribute method; the method name was tentative.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "So you just say um get attribute and put I think it's I think the method's called get attribute and just it's called start time and end time."
+     },
+     {
+      "speaker": "B",
+      "text": "And that will tell you the start times and end times."
+     },
+     {
+      "speaker": "B",
+      "text": "Yeah, that's on the um the n the the NOM right elements."
+     },
+     {
+      "speaker": "B",
+      "text": "The the the uh the object is a NOM right element, I think."
+     }
+    ]
+   }
+  ],
+  "expansion:IS-receiver": [
+   {
+    "version": 0,
+    "reference": "B said the receiver was already in the television and could not be changed, so the remote had to adapt to it.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Yeah uh, the receiver is of course already in the television and we are not uh able to change it."
+     },
+     {
+      "speaker": "B",
+      "text": "So we we must adapt to the to the receiver."
+     }
+    ]
+   }
+  ],
+  "expansion:ES-colour": [
+   {
+    "version": 0,
+    "reference": "No definite corporate colour was established; B was unsure and guessed it might be yellow.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "And the other thing was that the company want the corporate colour and slogan to be implemented in the new design."
+     },
+     {
+      "speaker": "B",
+      "text": "Um I'm not entirely sure what the corporate colour is."
+     },
+     {
+      "speaker": "B",
+      "text": "It might be yellow, because there seems to be a lot of yellow everywhere."
+     }
+    ]
+   }
+  ],
+  "expansion:TS-target": [
+   {
+    "version": 0,
+    "reference": "Marketing originally recommended ages 16 to 45. The later company requirement was to target people aged 40 and over.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "And this means we would um have to focus on the age ages sixteen to forty five."
+     },
+     {
+      "speaker": "A",
+      "text": "Another one is uh the customer is uh forty plus."
+     },
+     {
+      "speaker": "A",
+      "text": "Uh that's the the market we have to to to target, because we are going to develop a new product which is specially designed for the younger customers."
+     },
+     {
+      "speaker": "A",
+      "text": "Because he was uh aiming on the the younger persons."
+     }
+    ]
+   }
+  ],
+  "first:authored-W3-1": [
+   {
+    "version": 0,
+    "reference": "A is sending the main Linguistics and English Language call. C acknowledged emailing Claire for Psychology. B volunteered for Informatics and asked to contact Philosophy, which A accepted.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um now Claire, that's the other thing, she can deal with the Psychology."
+     },
+     {
+      "speaker": "A",
+      "text": "So I've uh Okay, so English language um we'll put on the main call, and I'll just I I'll just kinda market it as an linguistics and English language or something like that, I think."
+     },
+     {
+      "speaker": "A",
+      "text": "So So you're going to email Claire."
+     },
+     {
+      "speaker": "C",
+      "text": "Of Yeah."
+     },
+     {
+      "speaker": "A",
+      "text": "Um so who wants to send something out to Informatics?"
+     },
+     {
+      "speaker": "B",
+      "text": "I'll do that."
+     },
+     {
+      "speaker": "B",
+      "text": "And should I get in touch with Philosophy as well?"
+     },
+     {
+      "speaker": "A",
+      "text": "Yeah, sure."
+     }
+    ]
+   }
+  ],
+  "scale:IN1005-directory-evaluation": [
+   {
+    "version": 0,
+    "reference": "Directory labels are held out from model training and used to compare the learned assignments with the known directory categories.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "But you you would not use this you will not use the Yahoo directory or n the directory in the training step of i of the model, okay."
+     },
+     {
+      "speaker": "C",
+      "text": "This is something you have just for evaluation, and then for example you you your task would be to say I have some page and and I know where"
+     },
+     {
+      "speaker": "C",
+      "text": "So so so w what what you would have have basically would be to have a directory which give you labels for some part of the documents."
+     },
+     {
+      "speaker": "C",
+      "text": "Then you can evaluate how wrong you are or cu how close you are from the real assignment, the right directory category."
+     },
+     {
+      "speaker": "C",
+      "text": "So you you would train it you this is this is t t all all those links are known."
+     }
+    ]
+   }
+  ],
+  "first:authored-W3-2": [
+   {
+    "version": 0,
+    "reference": "Adapt the main call for Philosophy students interested in language and make its relevance clear in the subject line. Claire can similarly adapt the main call for Psychology and make its relevance clear to those recipients.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um so yeah, so if if we've s if I've C_C_ed the original one, then you can tell her that that can be the basis for um the basis for her email, but just make sure that they know it's relevant to them, et cetera"
+     },
+     {
+      "speaker": "B",
+      "text": "what I was thinking was um just sending them your call for papers and ch changing it slightly to say dear Philosophy students."
+     },
+     {
+      "speaker": "A",
+      "text": "Um as long as it's clear from the subject bar that it's relevant to them and that it says somewhere that for Philosophy students with an interest in language and and that's it."
+     }
+    ]
+   }
+  ],
+  "scale:ES2003c-Slater-Q2": [
+   {
+    "version": 0,
+    "reference": "In the articulated design proposal, the grip would be the bulkiest part and was suggested as the place for the battery. The source describes a suggestion, not a verified internal layout or balance calculation.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "That would suggest the double curved design's probably going to be most appropriate, then."
+     },
+     {
+      "speaker": "A",
+      "text": "Um, basi basically what I basically what the what be having um, I would say, the the whole thing articulated at two points, so that"
+     },
+     {
+      "speaker": "A",
+      "text": "if you if you're handing it from a lef uh left or right handed user you can adjust it so that the um the L_C_ the L_C_D_ and the uh"
+     },
+     {
+      "speaker": "A",
+      "text": "The joystick would be in the right place."
+     },
+     {
+      "speaker": "A",
+      "text": "And also this is a rather nicer de uh design gimmick that the the um you know the whole thing you know it should have sort of organic feel to it that it should be, you know, soft"
+     },
+     {
+      "speaker": "B",
+      "text": "Mm."
+     },
+     {
+      "speaker": "A",
+      "text": "to touch and can be moved around all nice."
+     },
+     {
+      "speaker": "B",
+      "text": "Okay."
+     },
+     {
+      "speaker": "A",
+      "text": "You then have a grip section that can be more or less the same irrespective of handedness."
+     },
+     {
+      "speaker": "A",
+      "text": "This would be the actual grip."
+     },
+     {
+      "speaker": "A",
+      "text": "Probably where you'd want to have the battery as well."
+     },
+     {
+      "speaker": "A",
+      "text": "That would be probably the bulkiest part."
+     },
+     {
+      "speaker": "B",
+      "text": "Looks like we going for a double curved design."
+     }
+    ]
+   }
+  ],
+  "scale:TS3005b-Slater-Q3": [
+   {
+    "version": 0,
+    "reference": "Large on-screen controls for older users were proposed, and D thought they should be standard; the discussion did not verify technical feasibility or implementation.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Functional designs uh for the elderly uh you could make it possible to enlarge the screen, so make it possible to not uh display uh a button at ten points"
+     },
+     {
+      "speaker": "D",
+      "text": "Well I think that this should be standard."
+     },
+     {
+      "speaker": "D",
+      "text": "Large button large buttons."
+     }
+    ]
+   }
+  ],
+  "scale:ES2006a-Slater-Q1": [
+   {
+    "version": 0,
+    "reference": "At the maximum production cost of €12.50 and selling price of €25, €12.50 per unit remains before other costs: 50% of the selling price. The separate €50 million total-profit goal is not a per-unit margin, and an exact net margin is not established.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Um we're planning to sell the remote controls for twenty five Euros each."
+     },
+     {
+      "speaker": "C",
+      "text": "Um and with that we're aiming for a profit of fifty million Euros."
+     },
+     {
+      "speaker": "C",
+      "text": "Um so to do that our finance people estimate that we need production costs of maximum twelve and a half Euro so that we can reach that profit"
+     },
+     {
+      "speaker": "C",
+      "text": "target."
+     },
+     {
+      "speaker": "D",
+      "text": "I'm just wondering whether whether there is like any special feature that we want to have w want this remote control have as opposed to the already existing ones."
+     }
+    ]
+   }
+  ],
+  "scale:EN2001b-Slater-Q2": [
+   {
+    "version": 0,
+    "reference": "The proposed plan was a separate file linking each information-density value to its segment ID.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "if we have here a link to the segment, a like an I_D_ for that segment, that we just create another file which links to the segment and then has an additional value which is the number."
+     },
+     {
+      "speaker": "C",
+      "text": "So you mean an a an attribute."
+     },
+     {
+      "speaker": "B",
+      "text": "And then we would create the file of that type, which we probably couldn't call it segment."
+     }
+    ]
+   }
+  ],
+  "scale:ES2008b-Slater-Q1": [
+   {
+    "version": 0,
+    "reference": "The production-cost limit was twelve euros and fifty cents per remote.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Especially if we are marketing it as a separate product, people are gonna be paying uh, well, uh we've got a price limit of was it twelve twelve and a half Euros for to produce it"
+     },
+     {
+      "speaker": "A",
+      "text": "To produce it, yes."
+     },
+     {
+      "speaker": "C",
+      "text": "And I wonder if we can get voice recognition into that twelve and a half Euros without having to make too many other compromises."
+     }
+    ]
+   }
+  ],
+  "scale:ES2005b-Slater-Q3": [
+   {
+    "version": 0,
+    "reference": "No measured adoption rate for voice commands was given. A described an earlier voice-controlled remote that responded incorrectly to television speech or noise. Preferences about paying for speech recognition are not evidence of actual use.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Seventy five percent of users they do find it that the remote controls available in the market are ugly."
+     },
+     {
+      "speaker": "B",
+      "text": "Because mostly it has been found that fifty percent of the users they use only ten percent of the buttons, so there is no point of having ninety percent buttons making the remote controls too bulky, too complicated too expensive"
+     },
+     {
+      "speaker": "A",
+      "text": "They're act there there was a remote control that came out two years ago that had a some basic speech recognition on it."
+     },
+     {
+      "speaker": "A",
+      "text": "You could programme it with your channels and then you say you know like uh B_B_C_ one and it goes to that channel."
+     },
+     {
+      "speaker": "A",
+      "text": "Yeah, it didn't work very well though because of this noise interference problem."
+     },
+     {
+      "speaker": "A",
+      "text": "They mentioned you know if the television says you are listening to B_B_C_ one."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, or a yeah an advert an advert for B_B_C_ two on B_B_C_ one'll switch the channel for you kinda thing."
+     },
+     {
+      "speaker": "A",
+      "text": "Right, right, and so there was a lot of this, you'd be watching the T_V_ and then all of a sudden it'd it'd pick up a noise and turn it off or you know or turn the volume off or something, but if you can work around that that noise problem"
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-handoff": [
+   {
+    "version": 0,
+    "reference": "D, who offered to combine the sections, expected at least a search GUI by tomorrow and hoped to connect it tomorrow morning.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Um did someone else wanna throw it togeth Actually I can probably still throw it together if you want, um put your parts into into this one."
+     },
+     {
+      "speaker": "C",
+      "text": "Um and then uh we'll send it to you and you can do the final revisions."
+     },
+     {
+      "speaker": "D",
+      "text": "Um I found finally today something that I can build it in and it uh I should have something for tomorrow."
+     },
+     {
+      "speaker": "D",
+      "text": "I should uh, you know, at least very least have uh um a GUI and uh wire I'll be wiring that in hopefully tomorrow morning."
+     }
+    ]
+   }
+  ],
+  "scale:ES2007a-Slater-Q3": [
+   {
+    "version": 0,
+    "reference": "TV plus connected devices such as DVD players was the initial desired scope. A then proposed a TV-only backup, and C tentatively suggested concentrating on a good TV remote. The available discussion does not settle one final scope.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Um so I mean we still have time in our next meeting to come up with the actual concept for the user interface, but the the functions that we're sure that we want are that it can control the T_V_, but also devices connected to the"
+     },
+     {
+      "speaker": "C",
+      "text": "D_V_D_ players, things like that."
+     },
+     {
+      "speaker": "A",
+      "text": "We should have a back-up plan of just a really good television remote control, that just that is just for a T_V_, but it's just a really good, nice one."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, that's true, maybe we should just concentrate on having a a good T_V_ remote, and have it be um"
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-budget": [
+   {
+    "version": 0,
+    "reference": "B was concerned about building the remote with those features for twelve euros and fifty cents.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Well it would it would be a solution for uh when your"
+     },
+     {
+      "speaker": "B",
+      "text": "remote control is lost, I mean when it has speech recognition then"
+     },
+     {
+      "speaker": "B",
+      "text": "uh i then it doesn't matter where it is, my well it's we should be in range, or maybe it can respond and produce sound, so say where it is."
+     },
+     {
+      "speaker": "B",
+      "text": "But the these are all quite fancy features I'm not sure whether"
+     },
+     {
+      "speaker": "B",
+      "text": "we will we can make this for for twelve Euro fi and fifty cents."
+     }
+    ]
+   }
+  ],
+  "scale:TS3004d-Slater-Q1": [
+   {
+    "version": 0,
+    "reference": "They agreed to add backlighting when the panel opens, illuminating the interior rather than only individual buttons. Green or blue light was suggested; no single final color is fixed in the cited exchange.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Are w are we changing uh Or are they there uh backlights on the slide panel too?"
+     },
+     {
+      "speaker": "D",
+      "text": "If you slide it open, it lights up."
+     },
+     {
+      "speaker": "D",
+      "text": "That's that's really fancy, but I don't know if it's reachable."
+     },
+     {
+      "speaker": "B",
+      "text": "Of course it's reachable."
+     },
+     {
+      "speaker": "D",
+      "text": "Then we do it."
+     },
+     {
+      "speaker": "B",
+      "text": "Okay, maybe just some light uh to to light it all up."
+     },
+     {
+      "speaker": "B",
+      "text": "So you can see what's really there."
+     },
+     {
+      "speaker": "B",
+      "text": "Not just not re on the buttons or something."
+     },
+     {
+      "speaker": "A",
+      "text": "No."
+     },
+     {
+      "speaker": "A",
+      "text": "Yeah."
+     },
+     {
+      "speaker": "B",
+      "text": "Just a green light or some blue light."
+     },
+     {
+      "speaker": "B",
+      "text": "To light it all up."
+     },
+     {
+      "speaker": "D",
+      "text": "Yeah, but"
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, just backlight."
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-power": [
+   {
+    "version": 0,
+    "reference": "A mentioned a microphone and voice-recognition components as extra user-interface components; more power could be added if that feature mattered.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "It's fairly general, um and I guess the purpose of this is also not to restrict you in in the way you're thinking, like um voice recognition, right, um, if it's something which is important"
+     },
+     {
+      "speaker": "A",
+      "text": "then we just add more power rather than having a thing that we don't have enough power."
+     },
+     {
+      "speaker": "A",
+      "text": "For example, if you needed um if you needed to add uh a voice recognition, right, then your user interface would be split, broken down into more components, right, which you have a microphone, the V_R_"
+     }
+    ]
+   }
+  ],
+  "scale:ES2006a-Slater-Q2": [
+   {
+    "version": 0,
+    "reference": "Functional design specifies what functions and tasks the remote must perform. Conceptual design covers how people will use it. The speaker notes that some work on use may already begin during functional design.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "I'm a bit confused about uh what's the difference between the functional design and conceptual design?"
+     },
+     {
+      "speaker": "C",
+      "text": "um area of things where you'll be we want to look at what functions we need in the remote control and what what specific things it it has to do but the conceptual design is"
+     },
+     {
+      "speaker": "C",
+      "text": "um perhaps bigger than that and includes the how people are going to use it and and that kind of thing."
+     },
+     {
+      "speaker": "C",
+      "text": "Um I think we'll we'll start that initially with the functional design already but then yeah."
+     }
+    ]
+   }
+  ],
+  "scale:IB4001-Slater-Q2": [
+   {
+    "version": 0,
+    "reference": "Yes, if the reading room is empty. It should not be reserved in advance or used by displacing someone who is already reading there.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "'Kay uh will it be dedicated for reading and for studying or can we have meetings there."
+     },
+     {
+      "speaker": "B",
+      "text": "I think it's not a question of reserving it, because there's other rooms at the university that you can reserve for a meeting, but if it's empty, then sure you can use it for a meeting."
+     },
+     {
+      "speaker": "B",
+      "text": "But I think if someone's already reading in there, it's not fair to go and kick them out just because you want to have a meeting 'cause"
+     },
+     {
+      "speaker": "D",
+      "text": "Well, the the problem is if you have to go across the building and it adds some overhead every time you want to have some short meeting and discuss some issues."
+     },
+     {
+      "speaker": "A",
+      "text": "No."
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-components": [
+   {
+    "version": 0,
+    "reference": "D said the components were a preference and could still be changed.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "But is it uh can you just buy it on the market and f plug it in or you want to ma"
+     },
+     {
+      "speaker": "D",
+      "text": "No no no no we we will uh This is a preference but we can always change uh"
+     }
+    ]
+   }
+  ],
+  "scale:TS3004d-Slater-Q2": [
+   {
+    "version": 0,
+    "reference": "They gave fancy look-and-feel a score of one, citing the lighting details and the ability to choose a light/color. The reference does not infer whether one is globally the best or worst score.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "The fancy look-and-feel."
+     },
+     {
+      "speaker": "D",
+      "text": "So I I think it's very fancy."
+     },
+     {
+      "speaker": "A",
+      "text": "Yeah, that's how I think."
+     },
+     {
+      "speaker": "D",
+      "text": "So I'll give it a"
+     },
+     {
+      "speaker": "B",
+      "text": "Yeah, w we've done a a lot of detail in light, so"
+     },
+     {
+      "speaker": "D",
+      "text": "Yeah, and you can uh also choose your light, so"
+     },
+     {
+      "speaker": "A",
+      "text": "Ye"
+     },
+     {
+      "speaker": "A",
+      "text": "Yeah, this It is a one."
+     },
+     {
+      "speaker": "B",
+      "text": "Yeah."
+     },
+     {
+      "speaker": "D",
+      "text": "I think it's one."
+     }
+    ]
+   }
+  ],
+  "expansion:EN-results": [
+   {
+    "version": 0,
+    "reference": "The three kinds were topics, transcripts and summaries.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Actually just to clarify last week when we were talking about our search results, um like if we have topics as well as transcripts as well as what was the other?"
+     },
+     {
+      "speaker": "D",
+      "text": "Summaries."
+     }
+    ]
+   }
+  ],
+  "expansion:ES-devices": [
+   {
+    "version": 0,
+    "reference": "No—the stated requirement was television only, excluding VCR and DVD, to keep complexity and time to market down.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Um they've also suggested that we um we only use the remote control to control the television, not the V_C_R_, D_V_D_ or anything else."
+     },
+     {
+      "speaker": "B",
+      "text": "I think the worry is that if the project becomes too complex then it'll affect um how long it takes us to get it into into production, the time to market."
+     },
+     {
+      "speaker": "B",
+      "text": "So um, we're just gonna keep it simple and it'll just control the T_V_."
+     }
+    ]
+   }
+  ],
+  "expansion:DH-growth": [
+   {
+    "version": 0,
+    "reference": "Second-quarter core revenue growth, including Cytiva, was expected to range from flat to down 10 percent.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "In light of these recent trends, we expect second quarter core revenue growth, including Cytiva, to be in the range of flat to down 10%."
+     }
+    ]
+   }
+  ],
+  "expansion:DH-basis": [
+   {
+    "version": 0,
+    "reference": "Starting in the second quarter of 2020, core growth would include Cytiva as if Danaher had owned it in both the current period and the comparable prior-year period.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "As a result of the size of the Cytiva acquisition and its impact on Danaher's overall core revenue growth profile starting with the second quarter of 2020, we intend to present core revenue growth on"
+     },
+     {
+      "speaker": "S1",
+      "text": "a basis that includes Cytiva as if the business had been owned for the current period and the comparable prior year period."
+     },
+     {
+      "speaker": "S2",
+      "text": "Given the significance of the acquisition to our operating results, we will include Cytiva's performance as part of our overall core growth revenue metric beginning in the second quarter."
+     }
+    ]
+   }
+  ],
+  "expansion:MO-performance": [
+   {
+    "version": 0,
+    "reference": "No. The re-imaged stores were slightly down; management attributed this to mild weather in the Northern markets. Rebranded stores, in contrast, had a sales lift.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "As you can see, and in line with our expectations, we see a significant sales lift when we rebrand stores."
+     },
+     {
+      "speaker": "S2",
+      "text": "The stores that have been re-imaged were slightly down as these are located in our Northern markets, which were impacted by the mild weather conditions I mentioned earlier."
+     }
+    ]
+   }
+  ],
+  "expansion:MO-selection": [
+   {
+    "version": 0,
+    "reference": "They used their analytical model and considered the existing brand equity in each market when choosing between rebranding and re-imaging.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "As we are making decisions regarding rebranding versus re-imaging stores, we are leveraging our analytical model as well as taking into account our brand equity in that market."
+     }
+    ]
+   }
+  ],
+  "pilot:P-MO-comparison": [
+   {
+    "version": 0,
+    "reference": "January comparable-store sales were down 4 percent, compared with a 0.9 percent decline for the third quarter overall.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "As illustrated on slide three, we reported comps down 0.9% in the third quarter as higher year over year ticket was offset by negative traffic."
+     },
+     {
+      "speaker": "S2",
+      "text": "These conditions have continued into January with our comparable store sales down 4% during the month."
+     }
+    ]
+   }
+  ],
+  "pilot:P-MO-pricing": [
+   {
+    "version": 0,
+    "reference": "Rollout was to begin in the first quarter of fiscal 2021.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "Importantly, we are on track to roll out our tire category management and pricing system beginning in the first quarter of fiscal 2021, which will enable a more dynamic and sophisticated approach to real-time pricing,"
+     }
+    ]
+   }
+  ],
+  "pilot:P-MO-completion": [
+   {
+    "version": 0,
+    "reference": "The California conversions were substantially completed, with final work still planned before fiscal year end; management did not say every conversion was finished.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "During the third quarter, we continue to scale this initiative across our base and move forward with the transformation of 74 stores in four markets, and 42 of our recently acquired California stores."
+     },
+     {
+      "speaker": "S2",
+      "text": "We have completed the transformation of the 74 stores and have substantially completed our California stores, which are being rebranded under our tire choice auto service centers banner to drive higher awareness for tires."
+     },
+     {
+      "speaker": "S2",
+      "text": "Through the end of this fiscal year, we are focusing on finalizing the transformation of our recently acquired California stores while starting the transformation of approximately 80 more stores that will be completed in Q1"
+     }
+    ]
+   }
+  ],
+  "pilot:P-DH-documents": [
+   {
+    "version": 0,
+    "reference": "On the investor section of Danaher's website, under Quarterly Earnings.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "I'd like to point out that our earnings release, the slide presentation supplementing today's call, our first quarter 2020 form 10-Q and the reconciliations and other information required by SEC regulation G relating to any"
+     },
+     {
+      "speaker": "S1",
+      "text": "non-GAAP financial measures provided during the call are all available on the investor section of our website, www.danaher.com, under the heading quarterly earnings."
+     }
+    ]
+   }
+  ],
+  "pilot:P-DH-replay": [
+   {
+    "version": 0,
+    "reference": "Until May 21, 2020.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "A replay of this call will also be available until May 21, 2020."
+     }
+    ]
+   }
+  ],
+  "pilot:P-DH-cepheid": [
+   {
+    "version": 0,
+    "reference": "Cepheid had shipped about two million test cartridges and expected to ship about six million tests per quarter going forward.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "Since Cepheid's test became available, the team has shipped approximately 2 million test cartridges and going forward, we now expect to be able to ship approximately six million tests per quarter greatly exceeding our initial"
+     },
+     {
+      "speaker": "S2",
+      "text": "expectations."
+     }
+    ]
+   }
+  ],
+  "pilot:P-DH-idt": [
+   {
+    "version": 0,
+    "reference": "IDT had shipped kits enabling more than thirty million diagnostic tests.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "IDT was an early leader in this effort as their primer and probe kits provide a key detection component in COVID-19 diagnostic tests."
+     },
+     {
+      "speaker": "S2",
+      "text": "To date IDT has shipped kits to enable more than 30 million diagnostic tests for the virus."
+     }
+    ]
+   }
+  ],
+  "pilot:Q-MO-weather": [
+   {
+    "version": 0,
+    "reference": "Management linked continuing mild weather to a slowdown in the Northern markets, with January comparable-store sales down 4 percent.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "Mild weather conditions towards the end of November and in December caused a slowdown across our core Northern markets."
+     },
+     {
+      "speaker": "S2",
+      "text": "These conditions have continued into January with our comparable store sales down 4% during the month."
+     },
+     {
+      "speaker": "S2",
+      "text": "We do not like talking about the weather, however, it is impossible to ignore the impact it has on our business."
+     }
+    ]
+   }
+  ],
+  "conec-C01": [
+   {
+    "version": 0,
+    "reference": "Culp expects to add fabric production in Vietnam during the calendar year. It already has cut-and-sew operations there.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "We have also relocated a considerable amount of our cut and sew production, to two facilities we work with in Vietnam."
+     },
+     {
+      "speaker": "S2",
+      "text": "We expect to add fabric production capabilities in Vietnam, this calendar year, and we are also expanding our sewn cover production capabilities in Haiti with a new building and additional equipment."
+     },
+     {
+      "speaker": "S2",
+      "text": "Also our addition of cut and sew capabilities in Vietnam for the end of fiscal 2019 has further augmented our Asian platform."
+     }
+    ]
+   }
+  ],
+  "conec-C02": [
+   {
+    "version": 0,
+    "reference": "Iv said China-made mattress fabric faces an extra US tariff even after sewing elsewhere. Making the full cover from fabric through sewing in Vietnam can avoid that additional tariff and reduce cost and supply risk.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "We expect to add fabric production capabilities in Vietnam, this calendar year, and we are also expanding our sewn cover production capabilities in Haiti with a new building and additional equipment."
+     },
+     {
+      "speaker": "S2",
+      "text": "So the reason we're looking primarily to establish m- fabric manufacturing in Vietnam, is because today mattress fabrics have a fairly significant, um, extra 301 tariff coming from China as do mattress covers."
+     },
+     {
+      "speaker": "S2",
+      "text": "Um, unlike furniture or upholstery fabric where we can ship fabric from China to Vietnam to avoid a tariff, unless you make the full sewn cover, the fabric all the way to cover in Vietnam, you"
+     },
+     {
+      "speaker": "S2",
+      "text": "still, you would still pay the extra tariff."
+     },
+     {
+      "speaker": "S2",
+      "text": "So for us, establishing in Vietnam is, uh, is a risk management play, a cost saving play, and certainly gives us the ability to make covers that we can, uh, fulfill through Vietnam that we can"
+     },
+     {
+      "speaker": "S2",
+      "text": "then sell into other countries that are making beds that end up in the US or bring that up in covers of our own back to us in the US."
+     }
+    ]
+   }
+  ],
+  "conec-C03": [
+   {
+    "version": 0,
+    "reference": "Missouri margins were roughly $7 million below normal-weather margins. About $5 million was the part the residential weather adjustment did not cover, and about $2 million came from commercial and industrial customers without weather mitigation.",
+    "evidence": [
+     {
+      "speaker": "S4",
+      "text": "In Missouri, however, we saw a $7 million negative impact to margins against normal weather consisting of two components."
+     },
+     {
+      "speaker": "S4",
+      "text": "While the mechanism did address a portion of our weather deficiencies this quarter, we estimate that it was ineffective by 6% or roughly $5 million."
+     },
+     {
+      "speaker": "S4",
+      "text": "Secondly, we saw a shortfall in commercial and industrial margins that do not have weather mitigation in Missouri, even for smaller, more weather sensitive customers."
+     },
+     {
+      "speaker": "S4",
+      "text": "Total impact here was about $2 million."
+     }
+    ]
+   }
+  ],
+  "conec-C04": [
+   {
+    "version": 0,
+    "reference": "The court declined to take the appeal. Management described legislation as the better long-term option to clarify the existing infrastructure replacement statute, especially eligibility for bare-steel and cast-iron upgrades.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "And again, if you go back to what they're trying to accomplish, uh, it's to really reinforce what the intent of the statute was when it was put in place over 15 years ago, which is,"
+     },
+     {
+      "speaker": "S3",
+      "text": "uh, around infrastructure upgrades, particularly around bare steel and cast iron."
+     },
+     {
+      "speaker": "S3",
+      "text": "Uh, and, and to really just kind of codify some of that in terms of the language."
+     },
+     {
+      "speaker": "S4",
+      "text": "The, the, the Supreme Court opportunity, at least for that, um, the rulings that came out of the appellate court, um, has already passed."
+     },
+     {
+      "speaker": "S4",
+      "text": "They, they, um, opted not to take the, um-"
+     },
+     {
+      "speaker": "S4",
+      "text": "the appeal that we and the Public Service Commission went forward."
+     },
+     {
+      "speaker": "S4",
+      "text": "So really the, the legislation, um, that Steve Lindsey talks about is the best opportunity for a longer term fix."
+     }
+    ]
+   }
+  ],
+  "conec-C05": [
+   {
+    "version": 0,
+    "reference": "Outside travel and entertainment he described spending as relatively stable. Travel was recovering slowly, with people substituting driving and homestays for flights. A return to historical levels depended on confidence and medical progress.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "So outside of TNT relatively stable, little bouncing around due to days mix timing of holidays, like Labor Day in particular."
+     },
+     {
+      "speaker": "S1",
+      "text": "And slow, very steady growth, but, but slow growth on the TNT side."
+     },
+     {
+      "speaker": "S1",
+      "text": "Um, I think, you know, what we've seen to date in terms of the rebound is an effect of substitution."
+     },
+     {
+      "speaker": "S1",
+      "text": "So people substituting driving vacations, homestay rentals for you know, uh, for air based travel."
+     },
+     {
+      "speaker": "S1",
+      "text": "Um, so I think, you know, where, when we get back to historic levels, I think is, is largely a question of, of confidence and medical solutions, right."
+     }
+    ]
+   }
+  ],
+  "conec-C06": [
+   {
+    "version": 0,
+    "reference": "Customers who needed continuing help could move to the 12-month financial relief program. It reduced minimum payments while preserving membership and some spending ability.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "You know, I, I would say, you know, back in April, May, all of us had these sort of short term crisis relief programs, right, where payment holiday, no interest charged, and, the type of thing"
+     },
+     {
+      "speaker": "S1",
+      "text": "you do after a natural disaster like a hurricane, and we, we made a, uh, a judgment that we werenot going to kick the can down the road by continuing to extend those programs."
+     },
+     {
+      "speaker": "S1",
+      "text": "We were going to move customers if they needed to move on to longer term solutions for repayment confidence, right?"
+     },
+     {
+      "speaker": "S1",
+      "text": "So our 12 month financial relief program, which, you know, allows customers to reduce their, uh, minimum payment, maintain their membership, they don't get their membership canceled, and retain some level of spend utility as well,"
+     }
+    ]
+   }
+  ],
+  "conec-I03.2": [
+   {
+    "version": 0,
+    "reference": "He said Culp reported fabricated reviews and reviews used to downgrade competitors to senior people at Amazon. He said Amazon was working to change how it ranks suppliers.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "It's not really in terms of service to be doing a lot of free giveaways and fabricating reviews, and also to be downgrading competitors with fake reviews, which we have found, um, instances of all those"
+     },
+     {
+      "speaker": "S2",
+      "text": "And we have reported them to really high levels in Amazon, and, and made some headway."
+     },
+     {
+      "speaker": "S2",
+      "text": "So Amazon is working really hard to change their method, the way they, uh, rank suppliers."
+     }
+    ]
+   }
+  ],
+  "conec-I05.1": [
+   {
+    "version": 0,
+    "reference": "Compared with last year, Missouri margins fell by $3 million. Southern utility margins grew as annual rate increases offset lower demand.",
+    "evidence": [
+     {
+      "speaker": "S4",
+      "text": "Overall, weather this quarter was warmer than normal by 11% in Missouri, and by 26% in Alabama, compared to last year's colder weather, we saw margins in Missouri decline by $3 million as slightly lower residential"
+     },
+     {
+      "speaker": "S4",
+      "text": "volumetric margins were offset by higher net ISRS revenues combined with a significant drop in commercial margins."
+     },
+     {
+      "speaker": "S4",
+      "text": "Our Southern utilities showed margin growth, as lower demand was offset by annual rate increases."
+     }
+    ]
+   }
+  ],
+  "conec-I07.2": [
+   {
+    "version": 0,
+    "reference": "Rasche said the warm winter gave crews better working conditions. Lindsey said construction kept going after the company changed procedures such as protective equipment.",
+    "evidence": [
+     {
+      "speaker": "S4",
+      "text": "Um, a couple of things, first of all, I guess the downside, uh, the warmer weather that has impacted our margins is it does give us, uh, a little bit better, uh, working conditions on our"
+     },
+     {
+      "speaker": "S4",
+      "text": "capital spend."
+     },
+     {
+      "speaker": "S3",
+      "text": "I would like to reinforce that as we, and again, while this past quarter was only really several weeks, uh, in terms of the measurement period, uh, we never stopped working."
+     },
+     {
+      "speaker": "S3",
+      "text": "We obviously changed some of our processes and procedures relative to personal protective equipment."
+     },
+     {
+      "speaker": "S3",
+      "text": "But, but again, in terms of the infrastructure that we've been working on and will continue to, that really didn't slow down."
+     }
+    ]
+   }
+  ],
+  "conec-I08.1": [
+   {
+    "version": 0,
+    "reference": "Spire is presenting additional evidence that earlier bare-steel and cast-iron pipe replacements met the criteria for the infrastructure program.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "pipe that we've been replacing, uh, meets all the requirements relative to what needs to be part of the infrastructure upgrades included in the ISRS program."
+     },
+     {
+      "speaker": "S3",
+      "text": "Uh, but this primarily focused on the bare steel and cast iron."
+     },
+     {
+      "speaker": "S3",
+      "text": "We're providing additional evidence, but I think, uh, in terms of the reason that we got to this, is because we continue to work together to, to strongly support, again, the intent of, of why we've"
+     },
+     {
+      "speaker": "S3",
+      "text": "And again, even with the cases that are still there, uh, we'll continue to present evidence, uh, and hopefully make our case around the pipe that had been replaced in previous years, uh, is the same"
+     },
+     {
+      "speaker": "S3",
+      "text": "criteria that we're using going forward."
+     }
+    ]
+   }
+  ],
+  "conec-I08.2": [
+   {
+    "version": 0,
+    "reference": "The Missouri Public Service Commission had 120 days to decide the infrastructure cases sent back to it, including whether any refund was required. July 16 was mentioned as the deadline.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "The commission has 120 days or until the middle of July to render a decision including whether any refund is required."
+     },
+     {
+      "speaker": "S6",
+      "text": "Uh, what's the July 16th decision that we're waiting on?"
+     },
+     {
+      "speaker": "S3",
+      "text": "So, uh, so this would be a d- this is on the cases that were remanded back to the commission."
+     },
+     {
+      "speaker": "S3",
+      "text": "So once they go back to the Public Service Commission, uh, they in essence have 120 days to make a decision based on those cases that, that did not go through to the Supreme Court."
+     },
+     {
+      "speaker": "S3",
+      "text": "Uh, this is, it's been remanded back to the Missouri Commission, yes."
+     }
+    ]
+   }
+  ],
+  "conec-T02.1": [
+   {
+    "version": 0,
+    "reference": "Fiscal 2021 at the earliest under the proposal, possibly later. It depended on the regulations being finalized and effective and on how Treasury and the IRS handled timing.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "Notably, the US treasury department and internal revenue service, have issued newly proposed regulations that if and when enacted, and if enacted as proposed could provide us with some relief from the GILTI tax under the"
+     },
+     {
+      "speaker": "S3",
+      "text": "proposed GILTI high tax, exception election, beginning of fiscal 2021 or later, subject to the timing of enactment and subject to any determination by the US treasury department and IRS, that the exception should apply retroactive,"
+     },
+     {
+      "speaker": "S3",
+      "text": "The proposed GILTI tax, high tax exception election is not available until the proposed regulations are finalized and effective."
+     }
+    ]
+   }
+  ],
+  "conec-T03.1": [
+   {
+    "version": 0,
+    "reference": "About half of the home accessories business. Iv said the share had previously reached as much as 80%.",
+    "evidence": [
+     {
+      "speaker": "S2",
+      "text": "When we first invested in home accessories, Amazon was the sole, or really the primarily, primary part of the business up to 80% of the sales."
+     },
+     {
+      "speaker": "S2",
+      "text": "So we're anticipating Amazon being a significant, but more like a 50% share of our business and not, not such a heavy piece."
+     }
+    ]
+   }
+  ],
+  "conec-T03.2": [
+   {
+    "version": 0,
+    "reference": "Culp's consolidated effective income tax rate was projected at 120% to 130% under the assumptions available at the time.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "Looking ahead to the rest of this fiscal year, we estimate that our consolidated effective income tax rate will remain high and be in the 120%, 130% range based on the facts that we know today"
+     },
+     {
+      "speaker": "S3",
+      "text": "and as affected by the factors noted above."
+     }
+    ]
+   }
+  ],
+  "conec-T06.1": [
+   {
+    "version": 0,
+    "reference": "The $11 million was an annualized increase in infrastructure surcharge revenue under the proposed settlement, still subject to commission approval. The $16.9 million was the cumulative accounting provision as of March 31.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "Late last month, we, the staff of the Missouri Public Service Commission and the Office of Public Counsel reached the unanimous stipulation and agreement subject to Missouri PSC approval that would result in an $11 million"
+     },
+     {
+      "speaker": "S3",
+      "text": "annualized increase in ISRS revenue."
+     },
+     {
+      "speaker": "S4",
+      "text": "And secondly, as reflected here, net economic earnings continues to include all ISRS revenues or saying it another way, excluding the provision we booked for gap purposes."
+     },
+     {
+      "speaker": "S4",
+      "text": "For this quarter, ISRS revenue is subject to a provision for $2.20 million, including interest."
+     },
+     {
+      "speaker": "S4",
+      "text": "Bringing the cumulative provision at March 31 to $16.90 million."
+     }
+    ]
+   }
+  ],
+  "conec-T07.1": [
+   {
+    "version": 0,
+    "reference": "About $20 million of the $30 million increase in planned full-year capital spending was for utility investment.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "For the full year of fiscal 2020, we've increased our planned capital spend to $640 million, up $30 million from our prior forecasted investment."
+     },
+     {
+      "speaker": "S3",
+      "text": "About 88% of our 2020 spend will be on our gas utilities with two thirds of the increase or about $20 million attributable to utility investment."
+     }
+    ]
+   }
+  ],
+  "conec-T08.1": [
+   {
+    "version": 0,
+    "reference": "Lindsey said the provisions affecting Spire were broadly similar. The differences were mainly attached provisions, with the versions to be reconciled in committee.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "Uh, on your first question relative to the legislation, in, in terms of the content of our portion, there's really not that much difference between the house and Senate bills."
+     },
+     {
+      "speaker": "S3",
+      "text": "What you have are some, some things that, that get attached, uh, as, as they go through the process."
+     },
+     {
+      "speaker": "S3",
+      "text": "And so really, uh, we're fairly consistent with those bills."
+     },
+     {
+      "speaker": "S3",
+      "text": "And that's why when it goes back to the committee for reconciliation, uh, there'll be some cleanup relative to the things that are attached there."
+     }
+    ]
+   }
+  ],
+  "conec-T11.1": [
+   {
+    "version": 0,
+    "reference": "Well over half of the e-commerce participants in a given month in the early crisis had never made an e-commerce transaction on Amex before.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "And in some markets outside the US where e-com is less established, it's had a more profound effect like Italy is a face-to-face retail market."
+     },
+     {
+      "speaker": "S1",
+      "text": "We've seen phenomenal growth in e-commerce."
+     },
+     {
+      "speaker": "S1",
+      "text": "What's interesting is, well over 50% of the participants in e-commerce in any month during the first few months of the crisis, had never had an e-commerce transaction on Amex before."
+     }
+    ]
+   }
+  ],
+  "conec-R01.1": [
+   {
+    "version": 0,
+    "reference": "Ken reported a year-to-date effective income tax rate of 142.8% for fiscal 2020.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "The effective income tax rate was 19% for the third quarter and 142.8% for the year-to-date period for this fiscal year."
+     }
+    ]
+   }
+  ],
+  "conec-R02.1": [
+   {
+    "version": 0,
+    "reference": "Ken tied the outlook to lower taxable income, particularly in the U.S., and to the income mix from higher-tax foreign operations. He said the income mix raised the effective tax rate associated with GILTI.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "The company's high effective income tax rate for the year-to-date period reflects a significant decline, in the company's projected annual consolidated taxable income, particularly in the US which includes the income tax effects of the asset"
+     },
+     {
+      "speaker": "S3",
+      "text": "impairment charges as previously discussed, as well as the mix of consolidated taxable income that is earned by the company's foreign operations located in China and Canada that have higher, higher income rates in relation to"
+     },
+     {
+      "speaker": "S3",
+      "text": "the US."
+     },
+     {
+      "speaker": "S3",
+      "text": "The current mix of taxable income has led to a significant increase in the effective income tax rate that is associated with our global intangible, low tax income or GILTI tax, which represents a US income"
+     },
+     {
+      "speaker": "S3",
+      "text": "Looking ahead to the rest of this fiscal year, we estimate that our consolidated effective income tax rate will remain high and be in the 120%, 130% range based on the facts that we know today"
+     },
+     {
+      "speaker": "S3",
+      "text": "and as affected by the factors noted above."
+     }
+    ]
+   }
+  ],
+  "conec-R05.1": [
+   {
+    "version": 0,
+    "reference": "$610 million. Spire said the new full-year capital spending forecast of $640 million was $30 million above the previous plan.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "For the full year of fiscal 2020, we've increased our planned capital spend to $640 million, up $30 million from our prior forecasted investment."
+     }
+    ]
+   }
+  ],
+  "conec-R06.1": [
+   {
+    "version": 0,
+    "reference": "Spire said the mechanism fell short by roughly $5 million and planned to work with regulators to improve it in the next Missouri rate proceeding.",
+    "evidence": [
+     {
+      "speaker": "S4",
+      "text": "While the mechanism did address a portion of our weather deficiencies this quarter, we estimate that it was ineffective by 6% or roughly $5 million."
+     },
+     {
+      "speaker": "S4",
+      "text": "We clearly have some work to do, both working with our regulators to improve the effectiveness of our weather mitigation and our next Missouri rate proceeding, and two, generating earnings from other sources in the back"
+     }
+    ]
+   }
+  ],
+  "conec-R08.1": [
+   {
+    "version": 0,
+    "reference": "The Missouri Public Service Commission still had to approve the infrastructure surcharge settlement. The separate House and Senate bills were headed to a conference committee to reconcile their versions.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "The Senate bill passed early March."
+     },
+     {
+      "speaker": "S3",
+      "text": "On May 6th, the house passed the substitution of the Senate bill."
+     },
+     {
+      "speaker": "S3",
+      "text": "Given the differences between the versions passed in each chamber, the legislation will now go to conference committee to reconcile the two versions."
+     },
+     {
+      "speaker": "S3",
+      "text": "Late last month, we, the staff of the Missouri Public Service Commission and the Office of Public Counsel reached the unanimous stipulation and agreement subject to Missouri PSC approval that would result in an $11 million"
+     },
+     {
+      "speaker": "S3",
+      "text": "annualized increase in ISRS revenue."
+     }
+    ]
+   }
+  ],
+  "conec-R11.1": [
+   {
+    "version": 0,
+    "reference": "Doug said jobless claims were less concentrated among Amex customers than the overall numbers suggested. He also pointed to liquidity from government programs and private-sector forbearance.",
+    "evidence": [
+     {
+      "speaker": "S1",
+      "text": "Now, there are a number of contributors to that right, I would say the jobless claims, the geography of those the, the demographics of those jobless claims, you know, uh, uh, weren't as concentrated in our"
+     },
+     {
+      "speaker": "S1",
+      "text": "customer base, our member base, um, as the macro numbers would suggest."
+     },
+     {
+      "speaker": "S1",
+      "text": "Uh, I would also say as everyone knows, there's just a ton of liquidity in the system right now, whether it's through government programs, private sector forbearance programs, um, and so you're right, we have, we"
+     },
+     {
+      "speaker": "S1",
+      "text": "have credit quality and delinquency and right off side that are better year on year, uh, than, uh, than they were, um, you know, I think we have to while, while we're pleased with that, we"
+     }
+    ]
+   }
+  ],
+  "ES2012a-S1": [
+   {
+    "version": 0,
+    "reference": "What customers want in terms of fashion and practicality.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "person for this uh for this meeting and this uh project for creating this new remote control and uh yeah I'll be uh presenting information statistics on what people want to"
+     },
+     {
+      "speaker": "D",
+      "text": "want to uh get from this new design, what people want to like and from a fashion point of view and the practicality point of view."
+     }
+    ]
+   }
+  ],
+  "ES2012a-S2": [
+   {
+    "version": 0,
+    "reference": "Katie, the industrial designer.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Uh I'm Katie, I'm the Industrial Designer and I'll just be I guess presenting about the the inter workings of our little remote control and uh yeah."
+     }
+    ]
+   }
+  ],
+  "IS1009c-S1": [
+   {
+    "version": 0,
+    "reference": "It should have a very short learning curve.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um also mentioned was it should be uh it should have a very short learning curve."
+     }
+    ]
+   }
+  ],
+  "IS1009c-S2": [
+   {
+    "version": 0,
+    "reference": "To make it attractive to customers so that it sells.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Now as an interface designer, I would give more emphasis on the interface, how the remote looks like so that it is sellable, it is attractive to customers."
+     }
+    ]
+   }
+  ],
+  "4346818-S1": [
+   {
+    "version": 0,
+    "reference": "IT&S, the largest segment.",
+    "evidence": [
+     {
+      "speaker": "S3",
+      "text": "Vicente, can you give us more color into the April order decline you're seeing in your largest segment in IT&S?"
+     }
+    ]
+   }
+  ],
+  "4346818-S2": [
+   {
+    "version": 0,
+    "reference": "40 to 50 million.",
+    "evidence": [
+     {
+      "speaker": "S4",
+      "text": "Um, so if you could help us understand perhaps the phasing of the, uh, cost synergies through the year and also of that, um, 40 to 50 million of, of other cost out actions, and should"
+     }
+    ]
+   }
+  ],
+  "4359971-S1": [
+   {
+    "version": 0,
+    "reference": "Second-quarter adjusted EBITDA of 81 million.",
+    "evidence": [
+     {
+      "speaker": "S6",
+      "text": "Um, first of all, I did have one question on the numbers for the second quarter."
+     },
+     {
+      "speaker": "S6",
+      "text": "Did you say there was a $15 million one-time benefit included in the $81 million adjusted EBITDA line?"
+     }
+    ]
+   }
+  ],
+  "4359971-S2": [
+   {
+    "version": 0,
+    "reference": "How much of those cost reductions would be permanent or structural.",
+    "evidence": [
+     {
+      "speaker": "S7",
+      "text": "Uh, Peter, first question on- on the €100 million of cost reductions, how much of that would you view as structural?"
+     },
+     {
+      "speaker": "S7",
+      "text": "And then, you know, I guess just in general in terms of the amount of costs you think you could take out of the business this year on a permanent basis, can you give us an"
+     }
+    ]
+   }
+  ],
+  "EN2003a-cue": [
+   {
+    "version": 1,
+    "reference": "Sending separate calls for contributions.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Yeah, we're gonna do that, but I think we should s probably send out um separate calls, okay.",
+      "start": 130.31,
+      "end": 137.85
+     },
+     {
+      "speaker": "A",
+      "text": "So we'll send one, but weren't men I mean we could mention the fact that we're inviting other people, but I think it will probably just uh I mean it probably won't matter too much to the other linguists that we're having other people there.",
+      "start": 137.85,
+      "end": 148.89
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "How many talks and posters would fit into the three-day workshop.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "It's three days.",
+      "start": 466.48,
+      "end": 467.92
+     },
+     {
+      "speaker": "B",
+      "text": "Okay.",
+      "start": 467.94,
+      "end": 468.32
+     },
+     {
+      "speaker": "B",
+      "text": "And so how many how many posters and talks are we gonna actually gonna get in?",
+      "start": 468.32,
+      "end": 472.47
+     },
+     {
+      "speaker": "A",
+      "text": "Right.",
+      "start": 471.13,
+      "end": 471.74
+     },
+     {
+      "speaker": "A",
+      "text": "The uh uh they were twenty twenty minute talks with ten minute uh question time, okay.",
+      "start": 471.74,
+      "end": 479.16
+     },
+     {
+      "speaker": "C",
+      "text": "Let's see.",
+      "start": 473.46,
+      "end": 474.15
+     },
+     {
+      "speaker": "B",
+      "text": "Mm-hmm.",
+      "start": 478.37,
+      "end": 478.77
+     }
+    ]
+   }
+  ],
+  "ES2006a-cue": [
+   {
+    "version": 1,
+    "reference": "Marketing work, including user requirements, watching trends and evaluating the product.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Okay, cool, I am the Marketing Expert um so like I'm gonna be doing the apparently according to the little guy in the computer that knows everything",
+      "start": 416.12,
+      "end": 428.14
+     },
+     {
+      "speaker": "B",
+      "text": "the user g requirements specification of the functional design, um trend watching in the conceptual design and product evad-valuation in the detailed design",
+      "start": 428.14,
+      "end": 440.3
+     },
+     {
+      "speaker": "A",
+      "text": "Mm-hmm.",
+      "start": 432.41,
+      "end": 432.76
+     },
+     {
+      "speaker": "C",
+      "text": "Mm-hmm.",
+      "start": 439.6,
+      "end": 440.55
+     },
+     {
+      "speaker": "A",
+      "text": "Okay.",
+      "start": 440.02,
+      "end": 440.36
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "Technical functions and the interface concept, followed by designing the user interface.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "yeah, designing the technical functions of the um um of the remote control uh then in the in the conceptual design stage I need to",
+      "start": 615.18,
+      "end": 628.01
+     },
+     {
+      "speaker": "D",
+      "text": "um come up with uh interface concept and then in the last um stage I will be responsible for the int infa for the user interface design.",
+      "start": 628.01,
+      "end": 638.45
+     }
+    ]
+   }
+  ],
+  "ES2012a-cue": [
+   {
+    "version": 1,
+    "reference": "Andrew would report what users wanted in terms of fashion and practicality as the market researcher.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "So we'll start with Andrew.",
+      "start": 164.1,
+      "end": 165.0
+     },
+     {
+      "speaker": "D",
+      "text": "Oh my name's Andrew I'm a I'm the Market Research",
+      "start": 165.14,
+      "end": 169.0
+     },
+     {
+      "speaker": "D",
+      "text": "person for this uh for this meeting and this uh project for creating this new remote control and uh yeah I'll be uh presenting information statistics on what people want to",
+      "start": 170.64,
+      "end": 182.86
+     },
+     {
+      "speaker": "D",
+      "text": "want to uh get from this new design, what people want to like and from a fashion point of view and the practicality point of view.",
+      "start": 182.86,
+      "end": 189.77
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "Katie, the industrial designer, would present the inner workings of the remote.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Uh I'm Katie, I'm the Industrial Designer and I'll just be I guess presenting about the the inter workings of our little remote control and uh yeah.",
+      "start": 217.19,
+      "end": 226.37
+     }
+    ]
+   }
+  ],
+  "IS1009c-cue": [
+   {
+    "version": 1,
+    "reference": "The remote should have a short learning curve, or be quick to learn.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um also mentioned was it should be uh it should have a very short learning curve.",
+      "start": 130.79,
+      "end": 137.5
+     },
+     {
+      "speaker": "A",
+      "text": "And maybe it could be sold by using a slogan.",
+      "start": 138.68,
+      "end": 143.15
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "The interface or appearance should attract customers and help sell the remote.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Okay.",
+      "start": 335.7,
+      "end": 336.0
+     },
+     {
+      "speaker": "A",
+      "text": "Okay.",
+      "start": 337.53,
+      "end": 337.75
+     },
+     {
+      "speaker": "B",
+      "text": "Now as an interface designer, I would give more emphasis on the interface, how the remote looks like so that it is sellable, it is attractive to customers.",
+      "start": 337.56,
+      "end": 347.11
+     },
+     {
+      "speaker": "B",
+      "text": "Next, please.",
+      "start": 349.04,
+      "end": 350.03
+     }
+    ]
+   }
+  ],
+  "4346818-cue": [
+   {
+    "version": 1,
+    "reference": "Andy Kaplowitz asked about the April order decline in IT&S, including differences across the businesses.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "And w- Your first question comes from Andy Kaplowitz from Citigroup.",
+      "start": 1837.66,
+      "end": 1842.0
+     },
+     {
+      "speaker": "S0",
+      "text": "Your line is open.",
+      "start": 1841.83,
+      "end": 1844.79
+     },
+     {
+      "speaker": "S3",
+      "text": "Good morning guys.",
+      "start": 1844.47,
+      "end": 1845.41
+     },
+     {
+      "speaker": "S3",
+      "text": "How are you?",
+      "start": 1845.26,
+      "end": 1849.53
+     },
+     {
+      "speaker": "S3",
+      "text": "Vicente, can you give us more color into the April order decline you're seeing in your largest segment in IT&S?",
+      "start": 1849.36,
+      "end": 1855.45
+     },
+     {
+      "speaker": "S3",
+      "text": "First of all, how long do you think the change in customer behavior from that power tool business now have, you now have smaller upstream- and exposure in IT?",
+      "start": 1855.21,
+      "end": 1867.04
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "Julian Mitchell asked about the timing of synergies and other cost cuts and their effect on decremental margins.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "Your next question comes from Julian Mitchell from Barclays.",
+      "start": 2106.51,
+      "end": 2110.35
+     },
+     {
+      "speaker": "S0",
+      "text": "Your line is open.",
+      "start": 2110.15,
+      "end": 2113.4
+     },
+     {
+      "speaker": "S4",
+      "text": "Hi, good morning.",
+      "start": 2113.24,
+      "end": 2115.12
+     },
+     {
+      "speaker": "S2",
+      "text": "Good morning Julian.",
+      "start": 2114.85,
+      "end": 2116.72
+     },
+     {
+      "speaker": "S4",
+      "text": "Maybe just a, a first question on that point on decremental margins.",
+      "start": 2116.45,
+      "end": 2120.72
+     },
+     {
+      "speaker": "S4",
+      "text": "Um, so if you could help us understand perhaps the phasing of the, uh, cost synergies through the year and also of that, um, 40 to 50 million of, of other cost out actions, and should",
+      "start": 2120.57,
+      "end": 2133.18
+     },
+     {
+      "speaker": "S4",
+      "text": "those mean that decremental margins narrow, or not necessarily depending… on mix and some other things?",
+      "start": 2133.18,
+      "end": 2145.33
+     }
+    ]
+   }
+  ],
+  "4359971-cue": [
+   {
+    "version": 1,
+    "reference": "David Gagliano asked whether a one-time benefit was included in second-quarter adjusted EBITDA.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "Your next question comes from the line of David Gagliano from BMO Capital Markets.",
+      "start": 2157.89,
+      "end": 2162.83
+     },
+     {
+      "speaker": "S0",
+      "text": "Your line is open.",
+      "start": 2162.63,
+      "end": 2165.29
+     },
+     {
+      "speaker": "S6",
+      "text": "Thanks for taking my questions.",
+      "start": 2165.03,
+      "end": 2167.67
+     },
+     {
+      "speaker": "S6",
+      "text": "Um, first of all, I did have one question on the numbers for the second quarter.",
+      "start": 2167.61,
+      "end": 2170.55
+     },
+     {
+      "speaker": "S6",
+      "text": "Did you say there was a $15 million one-time benefit included in the $81 million adjusted EBITDA line?",
+      "start": 2170.38,
+      "end": 2177.8
+     },
+     {
+      "speaker": "S3",
+      "text": "You're talking about for the, uh, for the labor benefit?",
+      "start": 2177.58,
+      "end": 2182.47
+     },
+     {
+      "speaker": "S6",
+      "text": "I thought it was a COVID-19 state aid benefit.",
+      "start": 2182.4,
+      "end": 2185.35
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "Curtis Woodworth asked how much of the cost reduction was structural or permanent.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "Your next question comes from the line of Curtis Woodworth from Credit Suisse.",
+      "start": 2452.25,
+      "end": 2457.1
+     },
+     {
+      "speaker": "S0",
+      "text": "Your line is open.",
+      "start": 2456.9,
+      "end": 2460.14
+     },
+     {
+      "speaker": "S7",
+      "text": "Yeah, hi, good morning.",
+      "start": 2460.0,
+      "end": 2464.61
+     },
+     {
+      "speaker": "S7",
+      "text": "Uh, Peter, first question on- on the €100 million of cost reductions, how much of that would you view as structural?",
+      "start": 2464.39,
+      "end": 2471.84
+     },
+     {
+      "speaker": "S7",
+      "text": "And then, you know, I guess just in general in terms of the amount of costs you think you could take out of the business this year on a permanent basis, can you give us an",
+      "start": 2471.62,
+      "end": 2478.94
+     },
+     {
+      "speaker": "S7",
+      "text": "update on- on those efforts?",
+      "start": 2478.94,
+      "end": 2487.22
+     }
+    ]
+   }
+  ],
+  "4330115-cue": [
+   {
+    "version": 1,
+    "reference": "Bobby Griffin wanted to know what the added Vietnam fabric capacity would give Culp and how it planned to compete in the US market for mattresses imported from Asia.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "We'll take our first question from, Bobby Griffin with Raymond James, please go ahead.",
+      "start": 1466.28,
+      "end": 1471.14
+     },
+     {
+      "speaker": "S4",
+      "text": "Good morning everybody, thank you for taking my questions.",
+      "start": 1470.85,
+      "end": 1474.26
+     },
+     {
+      "speaker": "S2",
+      "text": "Good morning Bobby.",
+      "start": 1474.06,
+      "end": 1476.28
+     },
+     {
+      "speaker": "S4",
+      "text": "So, I guess the first thing I wanted to talk about is, um, product, maybe adding some fabric production capabilities in Vietnam.",
+      "start": 1476.17,
+      "end": 1483.03
+     },
+     {
+      "speaker": "S4",
+      "text": "And maybe can we expand on, on what those capabilities will give you guys?",
+      "start": 1482.76,
+      "end": 1486.81
+     },
+     {
+      "speaker": "S4",
+      "text": "And what's the strategy to participate more?",
+      "start": 1486.56,
+      "end": 1490.85
+     },
+     {
+      "speaker": "S4",
+      "text": "And what I, I guess we can call the Asia import market for mattresses back into the US?",
+      "start": 1490.45,
+      "end": 1497.41
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "Paul Betz asked what was happening with sellers violating Amazon’s terms and whether resolving it would reduce competition.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "We'll take our next question from Paul Betz with Stifel.",
+      "start": 1753.6,
+      "end": 1759.78
+     },
+     {
+      "speaker": "S5",
+      "text": "Uh, good morning everyone.",
+      "start": 1759.64,
+      "end": 1761.79
+     },
+     {
+      "speaker": "S5",
+      "text": "Um, continuing with Amazon, you mentioned some new sellers are violating, uh, terms.",
+      "start": 1761.14,
+      "end": 1768.3
+     },
+     {
+      "speaker": "S5",
+      "text": "Um, can you explain what's going on there and maybe if that gets rectified, you may lose some… or see less competition?",
+      "start": 1768.1,
+      "end": 1779.02
+     }
+    ]
+   }
+  ],
+  "4344866-cue": [
+   {
+    "version": 1,
+    "reference": "Richie Ciciarelli asked how the House and Senate versions of the ISRS bill differed and what the company expected after reconciliation.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "The first question comes from Richie Ciciarelli with BofA Securities.",
+      "start": 1730.38,
+      "end": 1737.06
+     },
+     {
+      "speaker": "S0",
+      "text": "Please go ahead.",
+      "start": 1736.74,
+      "end": 1740.41
+     },
+     {
+      "speaker": "S5",
+      "text": "Hey, good morning.",
+      "start": 1740.23,
+      "end": 1741.47
+     },
+     {
+      "speaker": "S5",
+      "text": "Uh, hope",
+      "start": 1741.28,
+      "end": 1741.47
+     },
+     {
+      "speaker": "S5",
+      "text": "healthy and safe today.",
+      "start": 1742.01,
+      "end": 1743.77
+     },
+     {
+      "speaker": "S5",
+      "text": "Appreciate you taking my questions.",
+      "start": 1743.33,
+      "end": 1747.33
+     },
+     {
+      "speaker": "S5",
+      "text": "Um, just had a couple here on ISRS.",
+      "start": 1746.97,
+      "end": 1750.59
+     },
+     {
+      "speaker": "S5",
+      "text": "Um, can you just go over the, the difference between the two versions of the, the house and Senate bill and, and where you, ultimately, expect that, that to land, uh, once it gets reconciled?",
+      "start": 1750.46,
+      "end": 1760.97
+     }
+    ]
+   },
+   {
+    "version": 2,
+    "reference": "Michael Weinstein asked whether legislation would make a Supreme Court ruling unnecessary.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "The next question comes from Michael Weinstein with Credit Suisse, please go ahead.",
+      "start": 2063.15,
+      "end": 2069.92
+     },
+     {
+      "speaker": "S6",
+      "text": "Hi, good morning.",
+      "start": 2069.78,
+      "end": 2072.63
+     },
+     {
+      "speaker": "S6",
+      "text": "Hey, I was wondering if you guys have a better sense at all, uh, how, whether legislation would preclude, uh, the need for a ruling at the Supreme Court or not?",
+      "start": 2072.57,
+      "end": 2081.93
+     }
+    ]
+   }
+  ],
+  "first:authored-W1-2": [
+   {
+    "version": 0,
+    "reference": "A is sending the linguistics call today or tomorrow. Claire can handle Psychology because she knows which address to use, her Psychology address will look relevant, and the recipients know her.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "So so that's the one for ling basically and I'll send that out."
+     },
+     {
+      "speaker": "A",
+      "text": "I'll do that today or tomorrow."
+     },
+     {
+      "speaker": "A",
+      "text": "Um now Claire, that's the other thing, she can deal with the Psychology."
+     },
+     {
+      "speaker": "A",
+      "text": "'Cause she'll know which email address to use and and everything else."
+     },
+     {
+      "speaker": "A",
+      "text": "Um and the good thing about Claire sending it is she's probably got a psych email address as well and it it might look a bit more relevant to them."
+     },
+     {
+      "speaker": "C",
+      "text": "They know her."
+     }
+    ]
+   }
+  ],
+  "first:authored-W4-1": [
+   {
+    "version": 0,
+    "reference": "Titles were set for Monday the seventh and abstracts for Monday the fourteenth. Applicants should mention any technology they intend to use with their abstracts; A expected the deadlines to apply across the groups.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um But I think what we should say is when I put out this call, I'll put both deadlines, and I think I'll say that when you send in your abstract, you need to mention that any technology you intend to use, so that at least"
+     },
+     {
+      "speaker": "A",
+      "text": "Okay, so So Monday the seventh is the title."
+     },
+     {
+      "speaker": "A",
+      "text": "And this presumably will apply across the board."
+     },
+     {
+      "speaker": "A",
+      "text": "Like um And Monday the fourteenth for the abstract."
+     }
+    ]
+   }
+  ],
+  "first:authored-W4-2": [
+   {
+    "version": 0,
+    "reference": "Advance technical requirements let the technical helper prepare what people need. Talks needing the same computer setup should be grouped where possible to avoid repeatedly changing it; A believed Cedric had offered to help.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "So not only is there a pressure to have uh talks that are on a similar topic together, but also if people need the same kind of computer set-up, it's good to have them together so we don't have to keep changing it."
+     },
+     {
+      "speaker": "A",
+      "text": "So Because I th I think it was Cedric has already offered to do whatever we need him to do."
+     },
+     {
+      "speaker": "A",
+      "text": "But he just needs to know in advance what people need so that he can be there and and get it ready for them."
+     }
+    ]
+   }
+  ],
+  "first:abstract-title-deadlines": [
+   {
+    "version": 0,
+    "reference": "The title deadline is Monday the seventh, and the abstract deadline is Monday the fourteenth.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Okay, so So Monday the seventh is the title."
+     },
+     {
+      "speaker": "A",
+      "text": "Like um And Monday the fourteenth for the abstract."
+     }
+    ]
+   }
+  ],
+  "expansion:EN-xml": [
+   {
+    "version": 0,
+    "reference": "D suggested XSLT as an option for transforming the XML.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "I was just thinking as well, I mean we could probably even use like X_S_L_T_ to kinda just transform it and, you know, flip it into uh yeah, just uh transforms um like um style sheet, the um X_M_L_"
+     },
+     {
+      "speaker": "D",
+      "text": "And then it's kinda like there's usually things built in to well should be built into Java, I mean to process X_M_L_ into like in just creates whatever file it's gonna be in."
+     },
+     {
+      "speaker": "D",
+      "text": "Uh it's been a f couple of years since I've looked into anything like this."
+     },
+     {
+      "speaker": "D",
+      "text": "But uh that might even be an easier way."
+     }
+    ]
+   }
+  ],
+  "expansion:ES-teletext": [
+   {
+    "version": 0,
+    "reference": "B reported the company view that teletext was outdated and did not need to be considered in the remote’s functionality.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Um just want to tell you that you have three new requirements, um which is the The first one is that um uh the company's decided that teletext is outdated uh"
+     },
+     {
+      "speaker": "B",
+      "text": "because of how popular the internet is."
+     },
+     {
+      "speaker": "B",
+      "text": "Nobody uses teletext very much anymore, so we don't really need to consider that in the functionality of the of the remote control."
+     }
+    ]
+   }
+  ],
+  "expansion:IS-lost": [
+   {
+    "version": 0,
+    "reference": "Fifty percent of users reported that the remote got lost in the room a lot of the time.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "An interesting thing that this report has brought up is that um fifty fifty percent of users report that the remote control gets lost a lot of the time in the room, so some way of some way of locating the"
+     }
+    ]
+   }
+  ],
+  "expansion:IS-voice": [
+   {
+    "version": 0,
+    "reference": "Ninety percent of the 15-to-25-year-old group said they would pay extra for speech recognition.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "This is now talking about um who would pay for speech recognition in a remote control, who would pay more for it, um."
+     },
+     {
+      "speaker": "A",
+      "text": "Ninety percent of the fifteen to twenty five year old market said that they would pay more, it goes down from there, seventy six percent for twenty five to thirty five, thirty five percent for thirty five to forty five, um twenty two percent"
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-notes": [
+   {
+    "version": 0,
+    "reference": "D volunteered to take the notes.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "I'll takes notes this time, I guess."
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-timeline": [
+   {
+    "version": 0,
+    "reference": "D said the timeline was copied straight from the other documents and could be inaccurate.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "I like the timeline."
+     },
+     {
+      "speaker": "D",
+      "text": "Actually for that I was just copying the one straight out of the other documents."
+     },
+     {
+      "speaker": "D",
+      "text": "So it's all, whatever inaccurate and well"
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-audio": [
+   {
+    "version": 0,
+    "reference": "The group thought time was too short, did not know how to approach it, and had more important work to do.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "I think it um one thing that we could probably skip uh totally is the removing things from the audio files."
+     },
+     {
+      "speaker": "C",
+      "text": "I think that's gonna be a b we don't even know how to approach that at the moment, I think."
+     },
+     {
+      "speaker": "B",
+      "text": "It's a good thing to have, to say we cou what we could have done if we had more time."
+     },
+     {
+      "speaker": "D",
+      "text": "Unless we d unless we discover some sorta time-warp thing, it's not gonna happen."
+     },
+     {
+      "speaker": "C",
+      "text": "And say, you know, we didn't we decided the the r time is too short, whatever."
+     },
+     {
+      "speaker": "B",
+      "text": "Or we felt there were more important things to do with our time than"
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-report": [
+   {
+    "version": 0,
+    "reference": "C proposed explaining the dropped work under changes since the initial specification, with lack of time as the reason.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Um um so maybe I mean we we should we should definitely well we could probably not put it under this heading, but put it under changes since the initial"
+     },
+     {
+      "speaker": "D",
+      "text": "Yeah, sure."
+     },
+     {
+      "speaker": "C",
+      "text": "And say, you know, we didn't we decided the the r time is too short, whatever."
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-segmentation": [
+   {
+    "version": 0,
+    "reference": "B said LCseg and TextTiling topic segmentation was basically done but still needed tuning.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "The topic segmentation with the L_C_ seg and text tiles basically done."
+     },
+     {
+      "speaker": "B",
+      "text": "It just needs to be done because you know what I mean, the co yeah, tuned, yeah."
+     },
+     {
+      "speaker": "D",
+      "text": "Okay."
+     },
+     {
+      "speaker": "D",
+      "text": "Tuned I guess or yeah."
+     },
+     {
+      "speaker": "D",
+      "text": "Yeah."
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-order": [
+   {
+    "version": 0,
+    "reference": "C suggested ordering results by meeting, and D agreed this made most sense, essentially in time order.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "I mean we could we could order them by meeting, for example."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah well, I mean uh if, you know, that's uh you even a second step, the first question is do we want to order them."
+     },
+     {
+      "speaker": "C",
+      "text": "How do we wanna order them in the first place."
+     },
+     {
+      "speaker": "D",
+      "text": "I think, yeah, probably by meeting makes most sense."
+     },
+     {
+      "speaker": "D",
+      "text": "I mean essentially they're tem you know, in time order."
+     }
+    ]
+   }
+  ],
+  "pilot:P-EN-same-person": [
+   {
+    "version": 0,
+    "reference": "Yes. D volunteered to take notes and later offered to put the sections together.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "I'll takes notes this time, I guess."
+     },
+     {
+      "speaker": "D",
+      "text": "Um did someone else wanna throw it togeth Actually I can probably still throw it together if you want, um put your parts into into this one."
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-minutes": [
+   {
+    "version": 0,
+    "reference": "B said the minutes from the last meeting were in the project folder.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Um so hopefully you've all been working away, and I've put the minutes of the last meeting in the project folder."
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-slogan": [
+   {
+    "version": 0,
+    "reference": "This was unresolved. D asked that distinction, and B was unsure whether to print the long slogan or convey its idea.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "And the other thing was that the company want the corporate colour and slogan to be implemented in the new design."
+     },
+     {
+      "speaker": "D",
+      "text": "And the slogan, like the actual written slogan, or just to embody the idea of the slogan?"
+     },
+     {
+      "speaker": "B",
+      "text": "Well that's the thing, I'm I'm not sure um"
+     },
+     {
+      "speaker": "B",
+      "text": "uh th because on the the company website, uh what does it say Uh something Yeah, I mean do they Is that something they want actually written on it, 'cause it's quite long"
+     },
+     {
+      "speaker": "B",
+      "text": "Um or yeah, just the idea, but I'm not sure."
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-complexity": [
+   {
+    "version": 0,
+    "reference": "Extra complexity could delay production and time to market, so they would keep the remote simple and television-only.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Um they've also suggested that we um we only use the remote control to control the television, not the V_C_R_, D_V_D_ or anything else."
+     },
+     {
+      "speaker": "B",
+      "text": "I think the worry is that if the project becomes too complex then it'll affect um how long it takes us to get it into into production, the time to market."
+     },
+     {
+      "speaker": "B",
+      "text": "So um, we're just gonna keep it simple and it'll just control the T_V_."
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-hidden": [
+   {
+    "version": 0,
+    "reference": "C proposed a drawer for advanced functions, and B suggested a flip-open arrangement. These were proposed ways to hide them rather than a settled construction.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Um so I believe the the advanced functions should maybe be hidden in a drawer, or something like tha from the bottom of it."
+     },
+     {
+      "speaker": "B",
+      "text": "Um so I see I see why yo you know you might prefer the simpler design, but yeah you don't want to lose out on, you know, what it does, so maybe you know you know you get a lot of remote controls where you kind of flip the thing open, I think that's"
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-numbers": [
+   {
+    "version": 0,
+    "reference": "B said number buttons for directly selecting channels were required, not merely optional.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Uh-huh, and then actual numbers for channels as well, yeah."
+     },
+     {
+      "speaker": "C",
+      "text": "Um, you say that's a h a required one or a requested one?"
+     },
+     {
+      "speaker": "C",
+      "text": "Would you like um the channels like the the numbers on thing, um"
+     },
+     {
+      "speaker": "B",
+      "text": "God, I wou I would say that's required, I mean there's no way anybody's gonna buy a remote control these days when if you can't actually individually select channels, I mean would anybody disagree with that?"
+     }
+    ]
+   }
+  ],
+  "pilot:P-ES-voice-open": [
+   {
+    "version": 0,
+    "reference": "Voice recognition remained conditional: B suggested including it if possible, while A argued for deciding the functions before committing to a technology.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "I also found that most people would uh adults at least would pay more for voice recognition."
+     },
+     {
+      "speaker": "B",
+      "text": "Um okay, so um so shall we make the decision uh to include speech recognition if we can."
+     },
+     {
+      "speaker": "A",
+      "text": "I I think one thing we should try not to avoid is not to say we have to use speech recognition right now, because um, based on what you've go y everybody's saying, right, you want something simple."
+     },
+     {
+      "speaker": "A",
+      "text": "Speech recognition might not be the simplest thing for somebody to use."
+     },
+     {
+      "speaker": "A",
+      "text": "Um, but what I'm saying is that we're we're trying to lock ourselves into a s particular kind of technology, rather than focusing on on exactly what are the features that we're gonna say, and then, you know, say speech"
+     },
+     {
+      "speaker": "A",
+      "text": "recognition is good for this, speech recognition is not good for this."
+     },
+     {
+      "speaker": "A",
+      "text": "So maybe we should I suggest that we think about speech recognition, anyway it's a it's something that can be used to fulfil a function, but at end of the day we don't look at the technology, but we look at the function first."
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-notes": [
+   {
+    "version": 0,
+    "reference": "B had prepared the notes but had not sent them before this meeting; B said the others would receive them.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "I've also made notes of the previous meeting and um I was about to send them you but then uh I had to go to this uh meeting so you will get them too uh"
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-sample": [
+   {
+    "version": 0,
+    "reference": "One hundred people were in the focus group.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Well I've just been um presented with some research we've done in a small focus group so, a hundred people, just asked them about their remote control usage habits and what they want in a remote control."
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-frequency": [
+   {
+    "version": 0,
+    "reference": "Channel selection was reported as being used 168 times per hour.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "So basically um there's a breakdown of how much they use the different functions on a rem remote control."
+     },
+     {
+      "speaker": "A",
+      "text": "Um, power and volume selection are only used a few times within this uh per hour."
+     },
+     {
+      "speaker": "A",
+      "text": "Um, channel selection is used a hundred and sixty eight times um and then there's things like channel settings, audio settings, which are only used very infrequently."
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-learning": [
+   {
+    "version": 0,
+    "reference": "Thirty-four percent said a new remote took too long to learn.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Thirty four percent said it takes too long to learn to use a remote control, they want something that's easier to use straight away, more intuitive perhaps."
+     },
+     {
+      "speaker": "A",
+      "text": "Thirty four percent said it took too much time to learn to use a new one."
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-teletext-usage": [
+   {
+    "version": 0,
+    "reference": "Teletext was used fourteen times per hour in the reported research.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Teletext is used um fourteen times in the hour, so it is used but not nearly as much as the channel selection is used."
+     },
+     {
+      "speaker": "A",
+      "text": "Mm-hmm."
+     },
+     {
+      "speaker": "B",
+      "text": "Um first thing is uh teletext is a well known feature of televisions but it's it's getting used less and less."
+     },
+     {
+      "speaker": "B",
+      "text": "Do we include it, and do we give it a prominent uh prominent uh place on on on the on well huh on the remote mot control itself."
+     },
+     {
+      "speaker": "B",
+      "text": "Uh as uh a in any case it's it's not used, well very much, but it's it is still used."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-time": [
+   {
+    "version": 0,
+    "reference": "A suggested about seven minutes per presentation, within forty minutes for presentations and discussion overall.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um and we've got forty minutes for the whole uh prese for the whole uh presentations."
+     },
+     {
+      "speaker": "A",
+      "text": "So uh I suggest we take about seven minutes per presentation, and then we can have a little discussion about the new project requirements uh which have been sent to me."
+     },
+     {
+      "speaker": "A",
+      "text": "So we've got forty minutes for all of it."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-sample": [
+   {
+    "version": 0,
+    "reference": "There were one hundred test subjects.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "We have we uh have been doing research in a usability lab where we observed um users operating remote controls."
+     },
+     {
+      "speaker": "D",
+      "text": "Uh we let them fill out a questionnaire."
+     },
+     {
+      "speaker": "D",
+      "text": "We had one hundred of these uh test subjects."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-buttons": [
+   {
+    "version": 0,
+    "reference": "Fifty percent said they used about ten percent of the buttons.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Fifty percent of the people indicated they only loo used about ten percent of the buttons on a remote control."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-relevance": [
+   {
+    "version": 0,
+    "reference": "Channel selection and volume selection both scored ten out of ten.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Then we did some research to the most relevant functions."
+     },
+     {
+      "speaker": "D",
+      "text": "Channel selection and volume selection um both got a ten on a scale of one to ten for relevancy."
+     },
+     {
+      "speaker": "D",
+      "text": "And teletext got a six and a half."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-dock": [
+   {
+    "version": 0,
+    "reference": "Fifty percent said their remote tended to get lost. The proposed docking station could make the remote beep to help find it.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "And fifty percent of the people indicated that their remote tended to get lost in their room."
+     },
+     {
+      "speaker": "D",
+      "text": "Then as mo as a lot of people indicated that their um remote got lost in the room, it might be and I say might be because it would um certainly boost"
+     },
+     {
+      "speaker": "D",
+      "text": "But it might be a good idea to make a docking station."
+     },
+     {
+      "speaker": "D",
+      "text": "And this would, could get a button in it which would send a signal to the remote which would then beep."
+     },
+     {
+      "speaker": "D",
+      "text": "So you'd know where it is in the room."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-learning": [
+   {
+    "version": 0,
+    "reference": "Thirty-four percent found a new remote hard to learn.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "And thirty four percent thought that it was hard to learn a n how to operate a new control, remote control."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-target-change": [
+   {
+    "version": 0,
+    "reference": "The initial marketing recommendation was ages 16–45; the later company requirement was customers aged 40 and over.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "I think we should make a remote for the future."
+     },
+     {
+      "speaker": "D",
+      "text": "And this means we would um have to focus on the age ages sixteen to forty five."
+     },
+     {
+      "speaker": "D",
+      "text": "Uh this also makes up most the biggest part of the market, so that will also be where our main profit would be gettable."
+     },
+     {
+      "speaker": "A",
+      "text": "Another one is uh the customer is uh forty plus."
+     },
+     {
+      "speaker": "A",
+      "text": "Uh that's the the market we have to to to target, because we are going to develop a new product which is specially designed for the younger customers."
+     },
+     {
+      "speaker": "A",
+      "text": "Because he was uh aiming on the the younger persons."
+     },
+     {
+      "speaker": "A",
+      "text": "So we have to find a market which is above forty plus uh but which will suit our uh remote control, and the other way round."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-teletext": [
+   {
+    "version": 0,
+    "reference": "A first proposed dropping teletext and later raised its cost. After asking for objections, A said the team would keep teletext and cited its usefulness for subtitles.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Uh another point is we have to skip the teletext, because in the world of uh upcoming internet uh we think teletext is going to be"
+     },
+     {
+      "speaker": "A",
+      "text": "And uh it's a function we don't need in our remote control."
+     },
+     {
+      "speaker": "A",
+      "text": "No we we haven't voted yet, so Uh I think teletext can be uh"
+     },
+     {
+      "speaker": "A",
+      "text": "But only if uh if it won't higher the the cost, because I don't know if it will be a lot more money to implement teletext as well, but I don't think it will be a problem."
+     },
+     {
+      "speaker": "A",
+      "text": "I think that's a good idea as well, especially for the subtitles."
+     },
+     {
+      "speaker": "A",
+      "text": "another point of advantage in our remote control, if we uh make a k a button ex for example for big subtitles, which is instantly on the remote control"
+     },
+     {
+      "speaker": "A",
+      "text": "For elderly people they can think, oh I wanna have subtitles, and they push the button and they get the big subtitles."
+     },
+     {
+      "speaker": "A",
+      "text": "Um so I think teletext can v can be very useful in our advantage."
+     }
+    ]
+   }
+  ],
+  "pilot:P-IS-target-unknown": [
+   {
+    "version": 0,
+    "reference": "No target group had been agreed by that point. B described choosing the target group as a goal for this meeting.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Uh Um about the functions and Well in this meeting we should really try to reach a decision about the target group"
+     },
+     {
+      "speaker": "D",
+      "text": "You mean the social target group who we wants to target?"
+     },
+     {
+      "speaker": "B",
+      "text": "Yes I mean well yes w who are we going to uh to well to sell this, the customers, indeed yes."
+     },
+     {
+      "speaker": "B",
+      "text": "So And then uh we will close this meeting uh and after this meeting we'll uh we'll have a lunch."
+     }
+    ]
+   }
+  ],
+  "pilot:P-TS-dock-mechanism": [
+   {
+    "version": 0,
+    "reference": "A proposed button on the docking station would signal the remote to beep, helping the user find it in the room.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Then as mo as a lot of people indicated that their um remote got lost in the room, it might be and I say might be because it would um certainly boost"
+     },
+     {
+      "speaker": "D",
+      "text": "But it might be a good idea to make a docking station."
+     },
+     {
+      "speaker": "D",
+      "text": "And this would, could get a button in it which would send a signal to the remote which would then beep."
+     },
+     {
+      "speaker": "D",
+      "text": "So you'd know where it is in the room."
+     }
+    ]
+   }
+  ],
+  "pilot:Q-IS-teletext-comparison": [
+   {
+    "version": 0,
+    "reference": "The research reported fourteen teletext uses per hour versus 168 channel selections. That showed lower use than channel selection, while the account manager separately said teletext use was declining; the survey figures alone did not measure a decline over time.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Um, channel selection is used a hundred and sixty eight times um and then there's things like channel settings, audio settings, which are only used very infrequently."
+     },
+     {
+      "speaker": "A",
+      "text": "Teletext is used um fourteen times in the hour, so it is used but not nearly as much as the channel selection is used."
+     },
+     {
+      "speaker": "A",
+      "text": "Mm-hmm."
+     },
+     {
+      "speaker": "B",
+      "text": "Um first thing is uh teletext is a well known feature of televisions but it's it's getting used less and less."
+     },
+     {
+      "speaker": "B",
+      "text": "Do we include it, and do we give it a prominent uh prominent uh place on on on the on well huh on the remote mot control itself."
+     },
+     {
+      "speaker": "B",
+      "text": "Uh as uh a in any case it's it's not used, well very much, but it's it is still used."
+     }
+    ]
+   }
+  ],
+  "pilot:Q-EN-compiler": [
+   {
+    "version": 0,
+    "reference": "D offered to put everyone's parts together.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Um did someone else wanna throw it togeth Actually I can probably still throw it together if you want, um put your parts into into this one."
+     }
+    ]
+   }
+  ],
+  "pilot:Q-TS-current-audience": [
+   {
+    "version": 0,
+    "reference": "The new requirements specified customers aged forty and over.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Another one is uh the customer is uh forty plus."
+     },
+     {
+      "speaker": "A",
+      "text": "So we have to find a market which is above forty plus uh but which will suit our uh remote control, and the other way round."
+     }
+    ]
+   }
+  ],
+  "scale:EN2004a-S075-Q2": [
+   {
+    "version": 0,
+    "reference": "Do not capitalize the start of the next segment when it clearly continues the same sentence. The cited discussion does not settle every ambiguous-pause case.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "You know, when you get like um someone's talking and there's they sort of pause in the middle of a sentence that's long enough for it to put a break in, but they're actually sort of carrying on the sentence, do you have to capitalise each time you transcribe"
+     },
+     {
+      "speaker": "B",
+      "text": "Um but no, it it can continue into the next segment and that's perfectly fine."
+     },
+     {
+      "speaker": "C",
+      "text": "So if it's quite clear that the sentence is being carried on, the p you know, the sentence from the previous segment is being carried on, then that's when you don't capitalise."
+     },
+     {
+      "speaker": "C",
+      "text": "Otherwise you do."
+     },
+     {
+      "speaker": "A",
+      "text": "And you only use the hyphen I think when the sentence is definitely not continuing anywhere."
+     },
+     {
+      "speaker": "A",
+      "text": "As in like it's"
+     }
+    ]
+   }
+  ],
+  "scale:EN2004a-Smiddle-Q2": [
+   {
+    "version": 0,
+    "reference": "Restarts can be at phrase level, not only whole-sentence level. An ordinary pause with a continuing sentence is not itself a restart.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "You know, when you get like um someone's talking and there's they sort of pause in the middle of a sentence that's long enough for it to put a break in, but they're actually sort of carrying on the sentence, do you have to capitalise each time you transcribe"
+     },
+     {
+      "speaker": "B",
+      "text": "Um but no, it it can continue into the next segment and that's perfectly fine."
+     },
+     {
+      "speaker": "D",
+      "text": "So it's put the hyphen and then"
+     },
+     {
+      "speaker": "C",
+      "text": "So if it's quite clear that the sentence is being carried on, the p you know, the sentence from the previous segment is being carried on, then that's when you don't capitalise."
+     },
+     {
+      "speaker": "B",
+      "text": "So it's not necessarily restarting the sentence, but just a restart of any type."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, I think of it in terms of, you know, not even maybe to well, if I th if you think of it in terms of a syntactic tree, it n doesn't have to go back all the way to the S_ node, but it just m it might go back to the last node or"
+     },
+     {
+      "speaker": "B",
+      "text": "A phrase."
+     }
+    ]
+   }
+  ],
+  "scale:EN2009b-S10-Q3": [
+   {
+    "version": 0,
+    "reference": "She was expected back tomorrow, and B offered to ask whether she would help; her availability or agreement was not confirmed.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "So um uh mine is well, she's actually climbing Ben Nevis today, I think."
+     },
+     {
+      "speaker": "B",
+      "text": "But uh she'll be uh back tomorrow."
+     },
+     {
+      "speaker": "B",
+      "text": "So um I I'll I'll see if if she'd be willing to"
+     }
+    ]
+   }
+  ],
+  "scale:IB4003-S10-Q3": [
+   {
+    "version": 0,
+    "reference": "A reading lounge, possibly in a two-person room, had been proposed; no particular room was designated in the available discussion.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Exactly, it so one of the issues uh here, it's probably not on the slides, is that we would like to have uh, unlike what had until now, a lounge or reading room uh in one of the the"
+     },
+     {
+      "speaker": "D",
+      "text": "Uh because fifteen people to put in there eighteen positions, so uh to the best uh if you take uh two people room for the reading"
+     },
+     {
+      "speaker": "A",
+      "text": "Well, sixteen slots for fifteen people."
+     }
+    ]
+   }
+  ],
+  "scale:IB4003-Smiddle-Q3": [
+   {
+    "version": 0,
+    "reference": "Yes. A agreed that two people could not be put at the same desk, consistent with B wanting their own desk and drawers.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Yeah uh, okay uh, me personally I would like to to to share the other peopl n uh the room with assistants as when you have problems of normal life, like uh the printer doesn't work, uh I don't want to ask this to"
+     },
+     {
+      "speaker": "B",
+      "text": "What uh I don't think it's a good idea to share uh t to ha to share the same desk."
+     },
+     {
+      "speaker": "B",
+      "text": "Uh I still would like to have my drawers and these things."
+     },
+     {
+      "speaker": "A",
+      "text": "Yeah, I think so too."
+     },
+     {
+      "speaker": "A",
+      "text": "It's no no way we we could put two persons at the same desk."
+     }
+    ]
+   }
+  ],
+  "scale:ES2003c-S075-Q3": [
+   {
+    "version": 0,
+    "reference": "The concern was whether movement of a remote would provide enough power; a watch moves around much more. These remarks express doubt rather than a measured power result.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Um the bat uh the battery for a a watch wouldn't require a lot of power, would be my one query."
+     },
+     {
+      "speaker": "B",
+      "text": "Is a kinetic one going to be able to supply enough power?"
+     },
+     {
+      "speaker": "A",
+      "text": "There's also a watch moves around a great deal more."
+     },
+     {
+      "speaker": "D",
+      "text": "Yeah, I don't think it would."
+     }
+    ]
+   }
+  ],
+  "scale:ES2003c-S10-Q1": [
+   {
+    "version": 0,
+    "reference": "The LCD/advanced chip was described as more expensive than the basic button chip and as requiring more processing capability. No amount, percentage or drastic increase was established.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "um it requires a more expensive chip to use, and if you wanna use L_C_D_ it's even more expensive."
+     },
+     {
+      "speaker": "B",
+      "text": "Um, do you have any idea so far, like when we're saying that we'd need an advanced chip for an L_C_D_, does that in shoot the cost up by a drastic amount?"
+     },
+     {
+      "speaker": "B",
+      "text": "if you press a button that sends a certain transmission through the infra-red, whereas I think if we're controlling the L_C_D_ we definitely require a much more powerful chip."
+     },
+     {
+      "speaker": "B",
+      "text": "Just compared to the chip you would use for pushing buttons I think is the the point being made."
+     }
+    ]
+   }
+  ],
+  "scale:TS3004d-S075-Q1": [
+   {
+    "version": 0,
+    "reference": "They had not yet had time to design the slide pad and did not know how many buttons or what kinds of buttons it needed.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Yeah, and Or are we making a slide open, like underneath?"
+     },
+     {
+      "speaker": "C",
+      "text": "Or fold open?"
+     },
+     {
+      "speaker": "A",
+      "text": "Slide open is uh quite usable for remote controls."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, s Like underneath uh you can slide it open and you other functions."
+     },
+     {
+      "speaker": "C",
+      "text": "Well we haven't had time to design that, the slide pad."
+     },
+     {
+      "speaker": "B",
+      "text": "We also don't know how many buttons are required, or what kind of buttons."
+     },
+     {
+      "speaker": "B",
+      "text": "You have a lot of room if you can slide it open."
+     }
+    ]
+   }
+  ],
+  "scale:TS3004d-Smiddle-Q3": [
+   {
+    "version": 0,
+    "reference": "The earlier placement stated by B was on the left side. Later mentions of the scrollwheel in this prefix do not state a relocation.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Uh scrollwheel is on the left side."
+     },
+     {
+      "speaker": "B",
+      "text": "It's basically the be standard place for scrollwheel, as far as I know."
+     }
+    ]
+   }
+  ],
+  "scale:ES2004d-infrared-location": [
+   {
+    "version": 0,
+    "reference": "At the front of the bottom layer. C said it had not actually been put on the prototype.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "um sender would be on the on one of the bot the bottom layer, just at the front of the we haven't I don't think we actually put it on."
+     },
+     {
+      "speaker": "C",
+      "text": "Yeah, on the front on the front side of that, yeah."
+     },
+     {
+      "speaker": "B",
+      "text": "Oh right, yeah, okay, yeah, I've got you."
+     }
+    ]
+   }
+  ],
+  "scale:TS3006c-S10-Q1": [
+   {
+    "version": 0,
+    "reference": "Fancy look-and-feel was twice innovation, which was twice ease of use: 4:2:1 in that order.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "Um well fancy stands for an original look-and-feel of the case and the interface."
+     },
+     {
+      "speaker": "D",
+      "text": "And the second most important aspect is that a remote control should be technological uh innovative."
+     },
+     {
+      "speaker": "D",
+      "text": "And the third development um is that the remote control should be easy to use."
+     },
+     {
+      "speaker": "D",
+      "text": "Well the first aspect uh was twice as important as the second aspect,w which was twice as important as the third aspect."
+     },
+     {
+      "speaker": "C",
+      "text": "So I'm dealing with the components design."
+     }
+    ]
+   }
+  ],
+  "scale:TS3006c-Smiddle-Q2": [
+   {
+    "version": 0,
+    "reference": "The team discussed mapping speech commands to functions already present. The available discussion does not report a finished implementation or demonstrate that it is ready for interface integration.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Yeah um yeah that's one thing uh which I'm not sure uh of how to implement it uh into the remote control."
+     },
+     {
+      "speaker": "A",
+      "text": "I think you can just uh match the speech commands with the functions that are already present."
+     },
+     {
+      "speaker": "A",
+      "text": "So I don't think you have to design anything else for that."
+     }
+    ]
+   }
+  ],
+  "scale:ES2006a-S075-Q3": [
+   {
+    "version": 0,
+    "reference": "Detailed design follows functional and conceptual design, bringing those strands together. No calendar start date is given.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "Um and then the detailed design will come after that."
+     },
+     {
+      "speaker": "C",
+      "text": "We'll pull it all together."
+     }
+    ]
+   }
+  ],
+  "scale:EN2006b-S075-Q1": [
+   {
+    "version": 0,
+    "reference": "Underline the HTML material in each case, but not the word “and”. The source is discussing how to mark the text, not a later rule about physical mechanisms.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "I think there should be a break for and."
+     },
+     {
+      "speaker": "C",
+      "text": "And this isn't a separate thing, so I w I would agree that you underline the you underline the goo in each case but not the and."
+     }
+    ]
+   }
+  ],
+  "scale:EN2006b-S075-Q2": [
+   {
+    "version": 0,
+    "reference": "B said absorption line systems should not be included. The later recent-minute discussion of marking features does not explicitly reverse that specific earlier statement.",
+    "evidence": [
+     {
+      "speaker": "B",
+      "text": "Absorption line systems shouldn't be there."
+     },
+     {
+      "speaker": "B",
+      "text": "Absorption line systems."
+     },
+     {
+      "speaker": "B",
+      "text": "And again."
+     }
+    ]
+   }
+  ],
+  "scale:ES2007a-S075-Q3": [
+   {
+    "version": 0,
+    "reference": "Project plan and discussion came after tool training, followed by closing.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "So is the agenda?"
+     },
+     {
+      "speaker": "A",
+      "text": "Opening, acquaintance, tool training and project plan, discussion and then closing."
+     }
+    ]
+   }
+  ],
+  "scale:ES2008b-Smiddle-Q3": [
+   {
+    "version": 0,
+    "reference": "D said about sixty-five percent during an hour of use. The transcript does not clearly define what that percentage counts, so it cannot safely be restated as 65 changes per hour or 65 percent of users.",
+    "evidence": [
+     {
+      "speaker": "D",
+      "text": "And what people do most often is changing the channel and changing the volume."
+     },
+     {
+      "speaker": "D",
+      "text": "People also zap like to change the channel, about um sixty five per cent during an hour of use."
+     }
+    ]
+   }
+  ],
+  "scale:ES2009a-S10-Q1": [
+   {
+    "version": 0,
+    "reference": "Start with necessary functions, then consider desirable improvements and bring the design work together around what can be built. No dated schedule was given.",
+    "evidence": [
+     {
+      "speaker": "A",
+      "text": "Industrial Designer hey right on alright, getting into it um to guide me and guide us on this project 'cause you're gonna be you're g you guys are the bottom you know you're like no you can't do that you can't have you know"
+     },
+     {
+      "speaker": "A",
+      "text": "And then um we'll work up from what is necessary to more like what would be good, you know like um I I think you guys probably got the same emails I did but the idea of um"
+     },
+     {
+      "speaker": "A",
+      "text": ", yes a coffee pot needs to be able to hold coffee but it's also better if it's not like really cheap glass so that it if you touch it you hurt your hand, or something like that."
+     },
+     {
+      "speaker": "A",
+      "text": "Um and so we'll work up from there and um then we'll meet on and talk about it and then finally we'll incorporate as kind of the last stage you know where you guys build or tell me tell us what's possible and then you tell"
+     },
+     {
+      "speaker": "A",
+      "text": "at the cutting edge of how to get about maximising what is possible um to try t of sync it all up."
+     },
+     {
+      "speaker": "C",
+      "text": "I uh once upon a time studied in Victoria and I am the User Interface Designer."
+     }
+    ]
+   }
+  ],
+  "natural-AMI-ES2006a-laughter": [
+   {
+    "version": 0,
+    "reference": "In the second excerpt the group is introducing themselves and someone asks how each person's chosen animal relates to their role in the project.",
+    "evidence": [
+     {
+      "speaker": "C",
+      "text": "and while you're doing that tell us your name, what your role is and perhaps how your animal relates to the role that you're taking in this project."
+     },
+     {
+      "speaker": "A",
+      "text": "[laughs]"
+     },
+     {
+      "speaker": "B",
+      "text": "Why are you looking at me?"
+     },
+     {
+      "speaker": "D",
+      "text": "[laughs]"
+     },
+     {
+      "speaker": "C",
+      "text": "[laughs]"
+     },
+     {
+      "speaker": "B",
+      "text": "[laughs]"
+     }
+    ]
+   }
+  ],
+  "natural-ConEC-4374910-laughter": [
+   {
+    "version": 0,
+    "reference": "In the first excerpt the host says he hopes to use his Delta miles soon and his family would appreciate that.",
+    "evidence": [
+     {
+      "speaker": "S0",
+      "text": "Interesting."
+     },
+     {
+      "speaker": "S0",
+      "text": "Um, well count me one of those co-brand, uh, holders with Delta."
+     },
+     {
+      "speaker": "S0",
+      "text": "Uh, hopefully I get to use some of those miles at some point soon."
+     },
+     {
+      "speaker": "S0",
+      "text": "I think my family would appreciate that <laugh>."
+     },
+     {
+      "speaker": "S1",
+      "text": "That, that's the pent up demand I'm talking about right?"
+     },
+     {
+      "speaker": "S1",
+      "text": "We all feel that way."
+     },
+     {
+      "speaker": "S0",
+      "text": "Oh, I see <crosstalk>."
+     },
+     {
+      "speaker": "S1",
+      "text": "Haven't seen my father in six months."
+     }
+    ]
+   }
+  ]
+ }
+}

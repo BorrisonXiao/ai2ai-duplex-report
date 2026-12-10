@@ -25,7 +25,7 @@
 | Speech interaction and reproduction | [DuplexOmni collection](experiments/duplexomni.html) |
 | Two short recordings for listener review | [Listening check](experiments/listening-check.html) |
 | Generated questions and distributions | [AMI questions](experiments/question-overview.html) |
-| Questions under different recording conditions | [Question audio library](experiments/question-audio.html) |
+| All 147 AMI and ConEC questions with audio, transcripts and reference answers | [Question audio library](experiments/question-audio.html) |
 | Experiment design and symbols | [Plan](what-to-think.html) · [Notation](notation.html) |
 | Papers and benchmark summaries | [Literature review](index.html) · [Benchmarks](benchmarks.html) |
 

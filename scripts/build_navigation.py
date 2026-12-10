@@ -71,7 +71,7 @@ def build_collections():
         ('Question dataset', 'Browse AMI and ConEC questions by corpus and question type, and hear six examples.', 'question-dataset.html'),
         ('Two short listening checks', 'Identify laughter and the topic of the exchange.', 'listening-check.html'),
         ('Earlier 105-question inventory', 'Question timing, source coverage and audio from the first 105 cases.', 'question-overview.html'),
-        ('All question audio', 'All 105 question events, with short source excerpts and original-voice comparisons.', 'question-audio.html'),
+        ('All question audio', 'All 147 AMI and ConEC questions, with audio, speaker-labelled transcripts and reference answers.', 'question-audio.html'),
         ('Larger AMI batch', 'Forty additional questions from twenty more meetings, with source checks and recorded Codex edits.', 'question-scale.html'),
         ('Question/audio pilot', 'Earlier checkpoints, thinker checks and ten inserted questions in eight requester voices.', 'question-pilot.html'),
         ('More meeting questions', 'Four new AMI meetings and two earnings calls, checked with a 30B Instruct reader and document retrieval fixtures.', 'question-expansion.html'),
