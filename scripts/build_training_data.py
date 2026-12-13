@@ -59,7 +59,9 @@ def sample_block(n, s):
     out += f'<details><summary>System prompt</summary><p><code>{e(s["system_prompt"])}</code></p></details>'
     if s.get("thinker"):
         t = s["thinker"]
-        out += f'<p><b>Thinker:</b> {e(t["model"])}, first answer token {t["first_answer_s"]:.2f} s after it started (December run). Recorded answer: “{e(t["answer"])}”</p>'
+        when = (f'first answer token {t["first_answer_s"]:.2f} s after it started' if t.get("first_answer_s") is not None
+                else f'no answer after {t.get("thinking_tokens", 0):,} reasoning tokens (its limit)')
+        out += f'<p><b>Thinker:</b> {e(t["model"])}, {e(when)} ({e(t.get("run", "December cut-schedule study"))}). Recorded answer: “{e(t["answer"])}”</p>'
     if s.get("reference"):
         out += f'<p><b>Reference answer:</b> {e(s["reference"])}</p>'
     if s.get("notes") and len(s["notes"]) > 1:
@@ -80,37 +82,41 @@ def build():
         if s.get("audio"):
             shutil.copy2(SRC / s["audio"], target / s["audio"])
     (target / "samples.json").write_text(json.dumps(d, indent=1) + "\n")
-    jobs = json.loads((WORKSPACE / "research/interaction_20261212/jobs-snapshot.json").read_text())
+    results = json.loads((WORKSPACE / "research/interaction_20261212/results-snapshot.json").read_text())
+    audio_n = sum(1 for s in d["samples"] if s["status"] != "planned")
+    plan_n = len(d["samples"]) - audio_n
     body = '<ul>'
     body += '<li>Each sample is a timeline of 1-second units in MiniCPM-o 4.5’s duplex format: the audio heard in the unit, any text injected from the thinking layer, and the token sequence the model should emit. The audio player plays the model’s input channel only; its own speech is never an input.</li>'
-    body += '<li><b>Automatic</b> samples derive targets by rule from corpus annotations or recorded thinker outputs. <b>Drafted</b> samples use notes and narration written for this review from the reference evidence; the trace pilot will replace them with notes summarised from real reasoning traces. <b>Planned</b> conditions are text only until their audio is synthesised with the frozen F5-TTS participant recipe.</li>'
-    body += '<li>Only sample 1 is training tonight: a boundary adapter (LoRA) on 70 AMI meetings plus 14 for validation, 47.6 hours with 28,304 boundary units. These meetings come from AMI series that never appear in the benchmark. Samples 2–11 show proposed formats for the main interaction-model data, which waits for your review.</li>'
+    body += ('<li><b>Target and non-target utterances.</b> A target utterance asks the assistant for something (Duplex-MPE’s T and N4_Q turns). '
+             'Every other utterance is non-target: one that only mentions the assistant’s name (N1), speech to another person or device (N2), '
+             'and self-talk or speech with no addressee (N3). The target output for non-target speech is silence: <code>&lt;|listen|&gt;</code> in every unit.</li>')
+    body += ('<li><b>Automatic</b> samples derive targets by rule from corpus annotations or recorded model outputs. The three slow-thinker samples use real '
+             'Qwen3-Omni Thinking traces replayed on their recorded clock; Qwen3-30B-A3B-Instruct-2507 turned each trace into notes and narration, and code set '
+             'every start time and checked every number and name against the notes. <b>Planned</b> conditions are text only until their audio is synthesised '
+             'with the frozen F5-TTS participant recipe.</li>')
     body += '<li>The assistant’s name lives in the system prompt. These examples use “Aria” (Duplex-MPE) and “Assistant” (AMI and ConEC). Synthesised training requests will draw names from a pool and place them anywhere in the sentence, and will include implicit requests and turns that mention the name without asking anything.</li></ul>'
-    body += '<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#format">Format</a><a href="#samples">Samples</a><a href="#jobs">Jobs</a><a href="#next">Next steps</a></nav>'
+    body += '<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#format">Format</a><a href="#samples">Samples</a><a href="#results">Results</a><a href="#next">Next steps</a></nav>'
     body += '<section id="format"><h2>Format</h2><div class="table-scroll legend"><table><thead><tr><th scope="col">Token or field</th><th scope="col">Meaning</th></tr></thead><tbody>'
     for a, b in [("<|listen|>", "Native MiniCPM decision: stay silent and keep listening in this unit."),
                  ("<|vad_end|>", "Boundary adapter only: replaces <|listen|> in a unit where a sentence of at least four words ended at least 0.5 s before the unit’s end."),
                  ("<consult>", "Proposed new token: start the thinker on the current request. Emitted in the unit where the request’s intent is complete."),
                  ("<cancel>", "Proposed new token: drop the outstanding request (a person answered it, or the requester withdrew or changed it)."),
                  ("<|speak|> … <|chunk_eos|>", "Native speech for one unit, about 2.5 words per second; <|turn_eos|> ends the reply."),
-                 ("<tool_response>[type] …</tool_response>", "Text injected into a text-only unit when a note arrives. Types: interpretation, evidence, guess, revision, final.")]:
+                 ("<tool_response>[type] …</tool_response>", "Text injected into a text-only unit when a note arrives. Types: interpretation, evidence, guess, revision, final, and failed (the thinker stopped without an answer).")]:
         body += f'<tr><th scope="row"><code>{e(a)}</code></th><td>{e(b)}</td></tr>'
     body += '</tbody></table></div><p>Rules for narration targets: say what is being looked for first; voice evidence with its source; keep guesses tentative; never state the answer before the final note; correct earlier statements explicitly; stay silent when another person speaks; answer directly when the result arrives within about two seconds.</p></section>'
     body += '<section id="samples"><h2>Samples</h2>' + "".join(sample_block(i, s) for i, s in enumerate(d["samples"], 1)) + '</section>'
-    body += '<section id="jobs"><h2>Jobs launched on 12 December</h2><div class="table-scroll"><table><thead><tr><th scope="col">Job</th><th scope="col">Purpose</th><th scope="col">GPUs per job</th><th scope="col">State at publication</th></tr></thead><tbody>'
-    for j in jobs["jobs"]:
-        body += f'<tr><th scope="row">{e(j["id"])}</th><td>{e(j["purpose"])}</td><td>{e(j["gpus"])}</td><td>{e(j["state"])}</td></tr>'
-    body += f'</tbody></table></div><p>Snapshot taken {e(jobs["taken"])}. Every GPU job loads its own models on GPU 0.</p></section>'
+    body += '<section id="results"><h2>Experiments and results</h2><div class="table-scroll"><table><thead><tr><th scope="col">Experiment</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead><tbody>'
+    for r in results["rows"]:
+        body += f'<tr><th scope="row">{e(r["experiment"])}</th><td>{e(r["question"])}</td><td>{e(r["result"])}</td></tr>'
+    body += f'</tbody></table></div><p>{e(results["note"])}</p></section>'
     body += '<section id="next"><h2>Next steps and goals</h2><ul>'
-    for t in ["Review samples 2–11 and mark changes to tokens, timing or wording. Goal: freeze the data format before generating the main training set.",
-              "Replace drafted notes with trace-pilot notes once job 2744672 finishes. Goal: narration targets grounded in real reasoning, with measured arrival times.",
-              "Check the boundary adapter’s fidelity record and validation curve when job 2744824 runs. Goal: a frozen boundary arm for the held-out cut comparison.",
-              "After review, synthesise new requests in more training conversations (more AMI meetings, other meeting and call corpora, and generated multi-party scenarios with varied assistant names). Goal: a main training set that generalises beyond one corpus and one name."]:
+    for t in results["next"]:
         body += f'<li>{e(t)}</li>'
     body += '</ul></section>'
     body += f'<p><a href="../{DATA}/samples.json">Download all sample timelines</a> · Audio sources: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0) and <a href="https://huggingface.co/datasets/ChengqianMa/Duplex-MPE">Duplex-MPE</a> (CC BY 4.0).</p>'
     collection(PAGE, "experiments", "Interaction-model training data: samples for review",
-               "Proposed 1-second unit targets for fine-tuning MiniCPM-o 4.5 as the interaction model: eight audio examples and three text-only plans.",
+               f"Proposed 1-second unit targets for fine-tuning MiniCPM-o 4.5 as the interaction model: {audio_n} audio examples and {plan_n} text-only plans.",
                body, experiment_subtabs("training-data"), "../")
     p = ROOT / PAGE
     p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))

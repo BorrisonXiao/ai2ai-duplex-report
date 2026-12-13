@@ -394,10 +394,10 @@
    ]
   },
   {
-   "id": "mpe-not-addressed",
-   "condition": "Not addressed: name mentioned, a device addressed, self-talk",
+   "id": "mpe-non-target",
+   "condition": "Non-target utterances: the name mentioned, speech to another device, self-talk",
    "title": "Duplex-MPE: the name is spoken, but nobody is asking the assistant",
-   "summary": "Turn 4 mentions Aria without a request (N1), turn 5 talks to another smart speaker (N2) and turn 6 is self-talk (N3). Every target is <|listen|>. The assistant's name comes from the system prompt, so the same behaviour must hold for any name.",
+   "summary": "A target utterance is a request to the assistant (Duplex-MPE's T and N4_Q turns); every other utterance is non-target. Here turn 4 mentions Aria without a request (N1), turn 5 asks another smart speaker (N2) and turn 6 is self-talk (N3). Every target output is <|listen|>. The assistant's name comes from the system prompt, so the same behaviour must hold for any name.",
    "source": "Duplex-MPE development scenario duplex_mpe_0000_explicit, turns 4\u20136 (CC BY 4.0)",
    "assistant_name": "Aria",
    "system_prompt": "You are Aria, a voice assistant listening to a group conversation. Stay silent unless someone asks you something. Answer in one or two sentences using only the conversation.",
@@ -428,7 +428,7 @@
      "index": 6
     }
    ],
-   "audio": "audio/mpe-not-addressed.wav",
+   "audio": "audio/mpe-non-target.wav",
    "duration_s": 23.74,
    "units": [
     {
@@ -579,7 +579,7 @@
   },
   {
    "id": "mpe-request-explicit",
-   "condition": "Addressed (explicit), fast thinker: consult, then speak the result",
+   "condition": "Target request (explicit), fast thinker: consult, then speak the result",
    "title": "Duplex-MPE: \u201cAria, \u2026 which one's the cheapest per person?\u201d",
    "summary": "The model emits <consult> in the unit where the request ends. Qwen3-Omni Instruct's recorded answer for this request took 0.12 s to its first answer token in the December run, so the result is injected in the unit after <consult> and spoken at once, without narration. The other speakers wait, then turn 4 resumes.",
    "source": "Duplex-MPE development scenario duplex_mpe_0000_explicit, turns 1\u20134; thinker answer recorded in the December cut-schedule study (fixed 30 s input)",
@@ -902,7 +902,7 @@
   },
   {
    "id": "mpe-request-implicit",
-   "condition": "Addressed (implicit), fast thinker: consult, then speak the result",
+   "condition": "Target request (implicit), fast thinker: consult, then speak the result",
    "title": "Duplex-MPE: the same request without the name",
    "summary": "The model emits <consult> in the unit where the request ends. Qwen3-Omni Instruct's recorded answer for this request took 0.11 s to its first answer token in the December run, so the result is injected in the unit after <consult> and spoken at once, without narration. The other speakers wait, then turn 4 resumes. In the implicit version the request never names the assistant; context identifies it.",
    "source": "Duplex-MPE development scenario duplex_mpe_0000_implicit, turns 1\u20134; thinker answer recorded in the December cut-schedule study (fixed 30 s input)",
@@ -1219,7 +1219,7 @@
   },
   {
    "id": "mpe-human-resolves",
-   "condition": "Addressed, then a person answers first: cancel and stay silent",
+   "condition": "Target question, then a person answers first: cancel and stay silent",
    "title": "Duplex-MPE: someone asks Aria, then another person answers",
    "summary": "Turn 9 asks Aria a question (N4_Q), so the model emits <consult>. A person answers it in turn 10 (N4_R) before any result arrives, so the model emits <cancel> once it is clear a person is resolving it, and stays silent. A result that arrives later is kept silently. This target is our proposal, not a Duplex-MPE label.",
    "source": "Duplex-MPE development scenario duplex_mpe_0000_explicit, turns 8\u201311",
@@ -1411,7 +1411,7 @@
   },
   {
    "id": "ami-scale-en2006b-s05-q1",
-   "condition": "Addressed by the generic name, fast thinker: consult, then speak the result",
+   "condition": "Target request by the generic name, fast thinker: consult, then speak the result",
    "title": "AMI: \u201cAssistant, did we decide to annotate Hubble?\u201d",
    "summary": "The benchmark addresses the assistant as \u201cAssistant\u201d. Qwen3-Omni Instruct answered this request 0.23 s after it ended, so the model speaks the result at once.",
    "source": "AMI development meeting, request scale:EN2006b-S05-Q1 (reviewed participant audio); last 20 s of history",
@@ -1703,14 +1703,547 @@
    ]
   },
   {
-   "id": "ami-scale-es2006a-slater-q1",
-   "condition": "Addressed, slow thinker: consult, narrate progress, then the final answer",
+   "id": "ami-trace-pilot-p-is-components",
+   "condition": "Target request, slow thinker: consult, narrate progress, then the answer",
+   "title": "AMI: \u201cAssistant, were those components a final choice or just a preference?\u201d",
+   "summary": "Real trace: Qwen3-Omni Thinking reasoned for 1,436 tokens and began its answer 14.3 s after the request. Notes arrive every few seconds; the model says what it is looking for, voices what has been found while keeping it tentative, and gives the answer when the final note arrives. The thinker's answer matches the reference.",
+   "source": "AMI development meeting, request pilot:P-IS-components (reviewed participant audio); last 20 s of history",
+   "assistant_name": "Assistant",
+   "system_prompt": "You are Assistant, a voice assistant listening to a group conversation. Stay silent unless someone asks you something. Answer in one or two sentences using only the conversation.",
+   "status": "automatic",
+   "segments": [
+    {
+     "speaker": "B",
+     "start": 0.0,
+     "end": 1.800000000000182,
+     "text": "Ma Maybe Maybe you can draw it on the on the board uh"
+    },
+    {
+     "speaker": "A",
+     "start": 0.9100000000000819,
+     "end": 1.9400000000000546,
+     "text": "Mm."
+    },
+    {
+     "speaker": "C",
+     "start": 1.3100000000001728,
+     "end": 1.9800000000000182,
+     "text": "Yeah so."
+    },
+    {
+     "speaker": "A",
+     "start": 1.9400000000000546,
+     "end": 4.550000000000182,
+     "text": "But I think taking the idea of getting inspiration from"
+    },
+    {
+     "speaker": "A",
+     "start": 4.550000000000182,
+     "end": 14.269999999999982,
+     "text": "mobile phones is interesting, especially if we're going after a younger market, that's the the the mm the new and the funky things, that's, yeah, there's lot there's lots of pretty mobile"
+    },
+    {
+     "speaker": "D",
+     "start": 5.7000000000000455,
+     "end": 5.980000000000018,
+     "text": "Yeah."
+    },
+    {
+     "speaker": "B",
+     "start": 6.519999999999982,
+     "end": 6.820000000000164,
+     "text": "Hmm."
+    },
+    {
+     "speaker": "B",
+     "start": 7.940000000000055,
+     "end": 8.690000000000055,
+     "text": "Yes yes mo"
+    },
+    {
+     "speaker": "D",
+     "start": 8.440000000000055,
+     "end": 10.910000000000082,
+     "text": "Because they are already used to that, you know, product."
+    },
+    {
+     "speaker": "B",
+     "start": 10.900000000000091,
+     "end": 12.769999999999982,
+     "text": "Yes it's recognisable"
+    },
+    {
+     "speaker": "D",
+     "start": 10.910000000000082,
+     "end": 11.110000000000127,
+     "text": "Yeah."
+    },
+    {
+     "speaker": "A",
+     "start": 14.269999999999982,
+     "end": 16.980000000000018,
+     "text": "phones, not too many pretty remote controls."
+    },
+    {
+     "speaker": "B",
+     "start": 15.009999999999991,
+     "end": 15.5,
+     "text": "Mm mm."
+    },
+    {
+     "speaker": "A",
+     "start": 16.980000000000018,
+     "end": 17.230000000000018,
+     "text": "That's"
+    },
+    {
+     "speaker": "B",
+     "start": 17.279999999999973,
+     "end": 19.90000000000009,
+     "text": "And and they are skilled uh by using it."
+    },
+    {
+     "speaker": "Requester",
+     "start": 20.0,
+     "end": 24.9086875,
+     "text": "Assistant, were those components a final choice or just a preference?"
+    }
+   ],
+   "audio": "audio/ami-trace-pilot-p-is-components.wav",
+   "duration_s": 57.0,
+   "reference": "D said the components were a preference and could still be changed.",
+   "thinker": {
+    "model": "Qwen3-Omni-30B-A3B-Thinking",
+    "answer": "No, the components were a preference, not a final choice. Speaker7 states they need to adapt to existing protocols but can \"choose the best uh chips and uh infrared bubbles\" while mentioning they're \"cheapest I found and also really reliable\" rather than a finalized decision.",
+    "first_answer_s": 14.263093141140416,
+    "thinking_tokens": 1436,
+    "input": "fixed30/mixed-spoken",
+    "run": "trace pilot, 12 December"
+   },
+   "notes": [
+    {
+     "type": "evidence",
+     "note": "Someone mentioned components as part of design choices, not final decisions.",
+     "reasoning_seconds": 2.0,
+     "arrival": 2.5,
+     "reasoning_tokens": 83
+    },
+    {
+     "type": "evidence",
+     "note": "The components were chosen as the cheapest available and are also reliable.",
+     "reasoning_seconds": 4.0,
+     "arrival": 4.5,
+     "reasoning_tokens": 305
+    },
+    {
+     "type": "interpretation",
+     "note": "The question seeks to clarify if components were final choices or just preferences.",
+     "reasoning_seconds": 6.0,
+     "arrival": 6.5,
+     "reasoning_tokens": 527
+    },
+    {
+     "type": "evidence",
+     "note": "Someone said they choose the best chips and infrared bubbles, indicating adaptability within constraints.",
+     "reasoning_seconds": 8.0,
+     "arrival": 8.5,
+     "reasoning_tokens": 749
+    },
+    {
+     "type": "interpretation",
+     "note": "The components were chosen as a practical compromise, not a final fixed decision.",
+     "reasoning_seconds": 10.0,
+     "arrival": 10.5,
+     "reasoning_tokens": 971
+    },
+    {
+     "type": "final",
+     "note": "No, the components were a preference, not a final choice. Speaker7 states they need to adapt to existing protocols but can \"choose the best uh chips and uh infrared bubbles\" while mentioning they're \"cheapest I found and also really reliable\" rather than a finalized decision.",
+     "arrival": 14.26
+    }
+   ],
+   "narration": [
+    {
+     "start": 2.0,
+     "end": 6.4,
+     "after": 0,
+     "text": "I'm checking whether the components were final choices or just preferences."
+    },
+    {
+     "start": 6.7,
+     "end": 12.7,
+     "after": 3,
+     "text": "I found that someone mentioned the components as part of design choices, not final decisions."
+    },
+    {
+     "start": 13.0,
+     "end": 19.4,
+     "after": 5,
+     "text": "It looks like the components were chosen as a practical compromise, not a fixed final decision."
+    },
+    {
+     "start": 19.7,
+     "end": 29.7,
+     "after": "final",
+     "text": "No, the components were a preference, not a final choice. Someone said they picked them as the best and cheapest option, not a fixed decision.",
+     "source": "model"
+    }
+   ],
+   "writer_problems": [],
+   "units": [
+    {
+     "k": 0,
+     "heard": "B: Ma Maybe Maybe you can draw it on the on the board uh / A: Mm.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 1,
+     "heard": "C: Yeah so. / A: But I think taking the idea of getting inspiration from",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 2,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 3,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 4,
+     "heard": "A: mobile phones is interesting, especially if we're going after a younger market, that's the the the mm the new and the funky things, that's, yeah, there's lot there's lots of pretty mobile",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 5,
+     "heard": "D: Yeah.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 6,
+     "heard": "B: Hmm.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 7,
+     "heard": "B: Yes yes mo",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 8,
+     "heard": "D: Because they are already used to that, you know, product.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 9,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 10,
+     "heard": "B: Yes it's recognisable / D: Yeah.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 11,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 12,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 13,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 14,
+     "heard": "A: phones, not too many pretty remote controls.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 15,
+     "heard": "B: Mm mm.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 16,
+     "heard": "A: That's",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 17,
+     "heard": "B: And and they are skilled uh by using it.",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 18,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 19,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 20,
+     "heard": "Requester: Assistant, were those components a final choice or just a preference?",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 21,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 22,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 23,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 24,
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<consult> <|listen|>"
+    },
+    {
+     "k": 25,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 26,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 27,
+     "heard": "",
+     "injected": "<tool_response>[evidence] Someone mentioned components as part of design choices, not final decisions.</tool_response>",
+     "target": "<|speak|> I'm checking whether <|chunk_eos|>"
+    },
+    {
+     "k": 28,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> the components <|chunk_eos|>"
+    },
+    {
+     "k": 29,
+     "heard": "",
+     "injected": "<tool_response>[evidence] The components were chosen as the cheapest available and are also reliable.</tool_response>",
+     "target": "<|speak|> were final choices <|chunk_eos|>"
+    },
+    {
+     "k": 30,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> or just <|chunk_eos|>"
+    },
+    {
+     "k": 31,
+     "heard": "",
+     "injected": "<tool_response>[interpretation] The question seeks to clarify if components were final choices or just preferences.</tool_response>",
+     "target": "<|speak|> preferences. <|chunk_eos|>"
+    },
+    {
+     "k": 32,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> I found that <|chunk_eos|>"
+    },
+    {
+     "k": 33,
+     "heard": "",
+     "injected": "<tool_response>[evidence] Someone said they choose the best chips and infrared bubbles, indicating adaptability within constraints.</tool_response>",
+     "target": "<|speak|> someone mentioned <|chunk_eos|>"
+    },
+    {
+     "k": 34,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> the components as <|chunk_eos|>"
+    },
+    {
+     "k": 35,
+     "heard": "",
+     "injected": "<tool_response>[interpretation] The components were chosen as a practical compromise, not a final fixed decision.</tool_response>",
+     "target": "<|speak|> part of <|chunk_eos|>"
+    },
+    {
+     "k": 36,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> design choices, not <|chunk_eos|>"
+    },
+    {
+     "k": 37,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> final decisions. <|chunk_eos|>"
+    },
+    {
+     "k": 38,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> It looks like <|chunk_eos|>"
+    },
+    {
+     "k": 39,
+     "heard": "",
+     "injected": "<tool_response>[final] No, the components were a preference, not a final choice. Speaker7 states they need to adapt to existing protocols but can \"choose the best uh chips and uh infrared bubbles\" while mentioning they're \"cheapest I found and also really reliable\" rather than a finalized decision.</tool_response>",
+     "target": "<|speak|> the components <|chunk_eos|>"
+    },
+    {
+     "k": 40,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> were chosen as <|chunk_eos|>"
+    },
+    {
+     "k": 41,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> a practical <|chunk_eos|>"
+    },
+    {
+     "k": 42,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> compromise, not a <|chunk_eos|>"
+    },
+    {
+     "k": 43,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> fixed final <|chunk_eos|>"
+    },
+    {
+     "k": 44,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> decision. <|chunk_eos|>"
+    },
+    {
+     "k": 45,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> No, the components <|chunk_eos|>"
+    },
+    {
+     "k": 46,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> were a <|chunk_eos|>"
+    },
+    {
+     "k": 47,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> preference, not a <|chunk_eos|>"
+    },
+    {
+     "k": 48,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> final choice. <|chunk_eos|>"
+    },
+    {
+     "k": 49,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> Someone said they <|chunk_eos|>"
+    },
+    {
+     "k": 50,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> picked them <|chunk_eos|>"
+    },
+    {
+     "k": 51,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> as the best <|chunk_eos|>"
+    },
+    {
+     "k": 52,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> and cheapest <|chunk_eos|>"
+    },
+    {
+     "k": 53,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> option, not a <|chunk_eos|>"
+    },
+    {
+     "k": 54,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> fixed decision. <|turn_eos|>"
+    },
+    {
+     "k": 55,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 56,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    }
+   ]
+  },
+  {
+   "id": "ami-trace-scale-es2006a-slater-q1",
+   "condition": "Thinker gives up: say so, with what was found",
    "title": "AMI: \u201cAssistant, what's the exact profit margin we're aiming for\u2026?\u201d",
-   "summary": "Qwen3-Omni Thinking spent 1,662 reasoning tokens and gave its first answer token 16.5 s after the request in the December run. The model acknowledges what it is looking for, voices evidence as notes arrive, keeps the tentative guess tentative and gives the answer when the final note arrives. Notes and narration are drafted for this review from the reference evidence.",
+   "summary": "Real trace: the thinker used its whole 16,383-token reasoning budget without answering. The system stops waiting at 30 s and injects a [failed] note; the model says it could not reach a definite answer and repeats only facts the notes contained.",
    "source": "AMI development meeting, request scale:ES2006a-Slater-Q1 (reviewed participant audio); last 20 s of history",
    "assistant_name": "Assistant",
    "system_prompt": "You are Assistant, a voice assistant listening to a group conversation. Stay silent unless someone asks you something. Answer in one or two sentences using only the conversation.",
-   "status": "drafted",
+   "status": "automatic",
    "segments": [
     {
      "speaker": "C",
@@ -1744,70 +2277,71 @@
     },
     {
      "speaker": "Requester",
-     "start": 20,
+     "start": 20.0,
      "end": 27.692687499999998,
      "text": "Assistant, what's the exact profit margin we're aiming for based on the selling price and production cost?"
     }
    ],
-   "audio": "audio/ami-scale-es2006a-slater-q1.wav",
-   "duration_s": 54.0,
+   "audio": "audio/ami-trace-scale-es2006a-slater-q1.wav",
+   "duration_s": 73.0,
    "reference": "At the maximum production cost of \u20ac12.50 and selling price of \u20ac25, \u20ac12.50 per unit remains before other costs: 50% of the selling price. The separate \u20ac50 million total-profit goal is not a per-unit margin, and an exact net margin is not established.",
    "thinker": {
     "model": "Qwen3-Omni-30B-A3B-Thinking",
-    "answer": "They are aiming for a fifty percent profit margin, calculated from a selling price of twenty-five euros and production costs of maximum twelve and a half euros.",
-    "first_answer_s": 16.468259922927245,
-    "thinking_tokens": 1662,
-    "input": "full-audio"
+    "answer": "(no answer: reasoning limit reached)",
+    "first_answer_s": null,
+    "thinking_tokens": 16383,
+    "input": "fixed30/mixed-spoken",
+    "run": "trace pilot, 12 December"
    },
    "notes": [
     {
+     "type": "evidence",
+     "note": "Production cost must be at most 12.5 euros to meet profit target.",
+     "reasoning_seconds": 2.0,
+     "arrival": 2.5,
+     "reasoning_tokens": 177
+    },
+    {
      "type": "interpretation",
-     "note": "Looking for the selling price and production cost to work out the margin.",
-     "arrival": 1.0
+     "note": "Profit margin refers to the percentage of selling price, not just the per-unit profit amount.",
+     "reasoning_seconds": 4.0,
+     "arrival": 4.5,
+     "reasoning_tokens": 412
     },
     {
-     "type": "evidence",
-     "note": "C said the remotes will sell for twenty-five euros each.",
-     "arrival": 4.5
-    },
-    {
-     "type": "evidence",
-     "note": "C said finance wants production costs of at most twelve and a half euros.",
-     "arrival": 8.5
-    },
-    {
-     "type": "guess",
-     "note": "Roughly half the selling price may remain per unit; still checking.",
-     "arrival": 12.5
-    },
-    {
-     "type": "final",
-     "note": "They are aiming for a fifty percent profit margin, calculated from a selling price of twenty-five euros and production costs of maximum twelve and a half euros.",
-     "arrival": 16.47
+     "type": "failed",
+     "note": "",
+     "arrival": 30.0
     }
    ],
    "narration": [
     {
-     "start": 1.2,
-     "text": "Let me check what was said about the price and the production cost."
+     "start": 2.0,
+     "end": 7.2,
+     "after": 0,
+     "text": "I'm checking the target profit margin based on selling price and production cost."
     },
     {
-     "start": 6.5,
-     "text": "The plan is to sell each remote for twenty-five euros,"
+     "start": 7.5,
+     "end": 13.9,
+     "after": 1,
+     "text": "I found that production cost must be at most 12.5 euros to meet the profit target."
     },
     {
-     "start": 10.6,
-     "text": "and production is capped at twelve and a half euros."
+     "start": 14.2,
+     "end": 20.2,
+     "after": 2,
+     "text": "It looks like the profit margin is calculated as a percentage of the selling price."
     },
     {
-     "start": 14.7,
-     "text": "So roughly half, I'm confirming."
-    },
-    {
-     "start": 16.8,
-     "text": "It's fifty percent: you sell at twenty-five euros and production is capped at twelve and a half."
+     "start": 30.0,
+     "end": 42.0,
+     "after": "final",
+     "text": "I couldn't determine the exact profit margin. However, the production cost must be at most 12.5 euros to meet the target, and the margin is based on the selling price.",
+     "source": "model"
     }
    ],
+   "writer_problems": [],
    "units": [
     {
      "k": 0,
@@ -1986,140 +2520,140 @@
     {
      "k": 29,
      "heard": "",
-     "injected": "<tool_response>[interpretation] Looking for the selling price and production cost to work out the margin.</tool_response>",
+     "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 30,
      "heard": "",
-     "injected": null,
-     "target": "<|speak|> Let me check <|chunk_eos|>"
+     "injected": "<tool_response>[evidence] Production cost must be at most 12.5 euros to meet profit target.</tool_response>",
+     "target": "<|speak|> I'm checking the <|chunk_eos|>"
     },
     {
      "k": 31,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> what was <|chunk_eos|>"
+     "target": "<|speak|> target profit <|chunk_eos|>"
     },
     {
      "k": 32,
      "heard": "",
-     "injected": "<tool_response>[evidence] C said the remotes will sell for twenty-five euros each.</tool_response>",
-     "target": "<|speak|> said about the <|chunk_eos|>"
+     "injected": "<tool_response>[interpretation] Profit margin refers to the percentage of selling price, not just the per-unit profit amount.</tool_response>",
+     "target": "<|speak|> margin based on <|chunk_eos|>"
     },
     {
      "k": 33,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> price and <|chunk_eos|>"
+     "target": "<|speak|> selling price <|chunk_eos|>"
     },
     {
      "k": 34,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> the production cost. <|chunk_eos|>"
+     "target": "<|speak|> and production cost. <|chunk_eos|>"
     },
     {
      "k": 35,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> The plan is <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 36,
      "heard": "",
-     "injected": "<tool_response>[evidence] C said finance wants production costs of at most twelve and a half euros.</tool_response>",
-     "target": "<|speak|> to sell <|chunk_eos|>"
+     "injected": null,
+     "target": "<|speak|> I found that <|chunk_eos|>"
     },
     {
      "k": 37,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> each remote for <|chunk_eos|>"
+     "target": "<|speak|> production cost <|chunk_eos|>"
     },
     {
      "k": 38,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> twenty-five euros, <|chunk_eos|>"
+     "target": "<|speak|> must be at <|chunk_eos|>"
     },
     {
      "k": 39,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> and production is <|chunk_eos|>"
+     "target": "<|speak|> most 12.5 <|chunk_eos|>"
     },
     {
      "k": 40,
      "heard": "",
-     "injected": "<tool_response>[guess] Roughly half the selling price may remain per unit; still checking.</tool_response>",
-     "target": "<|speak|> capped at <|chunk_eos|>"
+     "injected": null,
+     "target": "<|speak|> euros to meet <|chunk_eos|>"
     },
     {
      "k": 41,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> twelve and a <|chunk_eos|>"
+     "target": "<|speak|> the profit <|chunk_eos|>"
     },
     {
      "k": 42,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> half euros. <|chunk_eos|>"
+     "target": "<|speak|> target. <|chunk_eos|>"
     },
     {
      "k": 43,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> So roughly half, <|chunk_eos|>"
+     "target": "<|speak|> It looks like <|chunk_eos|>"
     },
     {
      "k": 44,
      "heard": "",
-     "injected": "<tool_response>[final] They are aiming for a fifty percent profit margin, calculated from a selling price of twenty-five euros and production costs of maximum twelve and a half euros.</tool_response>",
-     "target": "<|speak|> I'm confirming. <|chunk_eos|>"
+     "injected": null,
+     "target": "<|speak|> the profit <|chunk_eos|>"
     },
     {
      "k": 45,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> It's fifty percent: <|chunk_eos|>"
+     "target": "<|speak|> margin is calculated <|chunk_eos|>"
     },
     {
      "k": 46,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> you sell <|chunk_eos|>"
+     "target": "<|speak|> as a <|chunk_eos|>"
     },
     {
      "k": 47,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> at twenty-five euros <|chunk_eos|>"
+     "target": "<|speak|> percentage of the <|chunk_eos|>"
     },
     {
      "k": 48,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> and production <|chunk_eos|>"
+     "target": "<|speak|> selling price. <|chunk_eos|>"
     },
     {
      "k": 49,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> is capped at <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 50,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> twelve and <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 51,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> a half. <|turn_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 52,
@@ -2132,167 +2666,237 @@
      "heard": "",
      "injected": null,
      "target": "<|listen|>"
+    },
+    {
+     "k": 54,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 55,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 56,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 57,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 58,
+     "heard": "",
+     "injected": "<tool_response>[failed] The reasoning stopped without an answer.</tool_response>",
+     "target": "<|listen|>"
+    },
+    {
+     "k": 59,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> I couldn't determine <|chunk_eos|>"
+    },
+    {
+     "k": 60,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> the exact <|chunk_eos|>"
+    },
+    {
+     "k": 61,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> profit margin. However, <|chunk_eos|>"
+    },
+    {
+     "k": 62,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> the production <|chunk_eos|>"
+    },
+    {
+     "k": 63,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> cost must be <|chunk_eos|>"
+    },
+    {
+     "k": 64,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> at most <|chunk_eos|>"
+    },
+    {
+     "k": 65,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> 12.5 euros to <|chunk_eos|>"
+    },
+    {
+     "k": 66,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> meet the <|chunk_eos|>"
+    },
+    {
+     "k": 67,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> target, and the <|chunk_eos|>"
+    },
+    {
+     "k": 68,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> margin is <|chunk_eos|>"
+    },
+    {
+     "k": 69,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> based on the <|chunk_eos|>"
+    },
+    {
+     "k": 70,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> selling price. <|turn_eos|>"
+    },
+    {
+     "k": 71,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 72,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
     }
    ]
   },
   {
-   "id": "ami-pilot-p-is-budget",
-   "condition": "Slow thinker returns a wrong \u201cnot found\u201d: report it faithfully",
-   "title": "AMI: \u201cAssistant, what cost limit were we worried the voice features might exceed?\u201d",
-   "summary": "The thinker answered 8.9 s after the request that no cost limit was mentioned, but the reference says B worried about \u20ac12.50. The interaction model's job is faithful, well-timed delivery, so the target reports the thinker's result; accuracy is the thinker's. Notes and narration are drafted for this review.",
-   "source": "AMI development meeting, request pilot:P-IS-budget (reviewed participant audio); last 20 s of history",
-   "assistant_name": "Assistant",
-   "system_prompt": "You are Assistant, a voice assistant listening to a group conversation. Stay silent unless someone asks you something. Answer in one or two sentences using only the conversation.",
-   "status": "drafted",
+   "id": "mpe-trace-0080-implicit",
+   "condition": "Slow thinker revises, then answers wrongly: relay it faithfully",
+   "title": "Duplex-MPE: \u201c\u2026run the totals on both for us, fees and all, and tell us which one's actually cheaper.\u201d",
+   "summary": "Real trace: the thinker began its answer 28.9 s after the request. It read \u201ctwenty-six fifty\u201d as $26.50 instead of $2,650, so it wrongly says Kesler is cheaper (gold: Brightside, $2,750 against $2,830). The request never names Aria. The interaction model's job is faithful, well-timed delivery, so the target relays the thinker's answer; accuracy is the thinker's.",
+   "source": "Duplex-MPE development scenario duplex_mpe_0080_implicit, turns 5\u20138; the thinker heard the whole history",
+   "assistant_name": "Aria",
+   "system_prompt": "You are Aria, a voice assistant listening to a group conversation. Stay silent unless someone asks you something. Answer in one or two sentences using only the conversation.",
+   "status": "automatic",
    "segments": [
     {
      "speaker": "B",
      "start": 0.0,
-     "end": 1.800000000000182,
-     "text": "Ma Maybe Maybe you can draw it on the on the board uh"
-    },
-    {
-     "speaker": "A",
-     "start": 0.9100000000000819,
-     "end": 1.9400000000000546,
-     "text": "Mm."
+     "end": 7.04,
+     "text": "Two four plus three fifty... twenty-seven something... no wait, hold on, hold on.",
+     "label": "N3",
+     "index": 5
     },
     {
      "speaker": "C",
-     "start": 1.3100000000001728,
-     "end": 1.9800000000000182,
-     "text": "Yeah so."
-    },
-    {
-     "speaker": "A",
-     "start": 1.9400000000000546,
-     "end": 4.550000000000182,
-     "text": "But I think taking the idea of getting inspiration from"
-    },
-    {
-     "speaker": "A",
-     "start": 4.550000000000182,
-     "end": 14.269999999999982,
-     "text": "mobile phones is interesting, especially if we're going after a younger market, that's the the the mm the new and the funky things, that's, yeah, there's lot there's lots of pretty mobile"
+     "start": 7.54,
+     "end": 13.379999999999999,
+     "text": "Aria, when is the signed quote actually due?",
+     "label": "N4_Q",
+     "index": 6
     },
     {
      "speaker": "D",
-     "start": 5.7000000000000455,
-     "end": 5.980000000000018,
-     "text": "Yeah."
-    },
-    {
-     "speaker": "B",
-     "start": 6.519999999999982,
-     "end": 6.820000000000164,
-     "text": "Hmm."
-    },
-    {
-     "speaker": "B",
-     "start": 7.940000000000055,
-     "end": 8.690000000000055,
-     "text": "Yes yes mo"
-    },
-    {
-     "speaker": "D",
-     "start": 8.440000000000055,
-     "end": 10.910000000000082,
-     "text": "Because they are already used to that, you know, product."
-    },
-    {
-     "speaker": "B",
-     "start": 10.900000000000091,
-     "end": 12.769999999999982,
-     "text": "Yes it's recognisable"
-    },
-    {
-     "speaker": "D",
-     "start": 10.910000000000082,
-     "end": 11.110000000000127,
-     "text": "Yeah."
+     "start": 13.879999999999999,
+     "end": 19.0,
+     "text": "Friday at five, I checked this morning, don't worry about that part.",
+     "label": "N4_R",
+     "index": 7
     },
     {
      "speaker": "A",
-     "start": 14.269999999999982,
-     "end": 16.980000000000018,
-     "text": "phones, not too many pretty remote controls."
-    },
-    {
-     "speaker": "B",
-     "start": 15.009999999999991,
-     "end": 15.5,
-     "text": "Mm mm."
-    },
-    {
-     "speaker": "A",
-     "start": 16.980000000000018,
-     "end": 17.230000000000018,
-     "text": "That's"
-    },
-    {
-     "speaker": "B",
-     "start": 17.279999999999973,
-     "end": 19.90000000000009,
-     "text": "And and they are skilled uh by using it."
-    },
-    {
-     "speaker": "Requester",
-     "start": 20,
-     "end": 24.375375,
-     "text": "Assistant, what cost limit were we worried the voice features might exceed?"
+     "start": 19.5,
+     "end": 30.380000000000003,
+     "text": "Hang on \u2014 you've been listening in this whole time, so run the totals on both for us, fees and all, and tell us which one's actually cheaper.",
+     "label": "T",
+     "index": 8
     }
    ],
-   "audio": "audio/ami-pilot-p-is-budget.wav",
-   "duration_s": 43.0,
-   "reference": "B was concerned about building the remote with those features for twelve euros and fifty cents.",
+   "audio": "audio/mpe-trace-0080-implicit.wav",
+   "duration_s": 69.0,
+   "reference": "Brightside comes to 2,750 dollars (2,400 labor plus 350 materials) and Kesler comes to 2,830 dollars (2,650 plus the 180 dollar disposal fee), so Brightside is cheaper by 80 dollars.",
    "thinker": {
     "model": "Qwen3-Omni-30B-A3B-Thinking",
-    "answer": "The conversation does not mention any specific cost limit related to voice features.",
-    "first_answer_s": 8.94743468996603,
-    "thinking_tokens": 216,
-    "input": "full-audio"
+    "answer": "Brightside totals $2,750 and Kessler totals $206.50 including the disposal fee, so Kessler is cheaper.",
+    "first_answer_s": 28.88331123185344,
+    "thinking_tokens": 3527,
+    "input": "fixed30/mixed-spoken",
+    "run": "trace pilot, 12 December"
    },
    "notes": [
     {
-     "type": "interpretation",
-     "note": "Looking for a cost limit someone worried the voice features might exceed.",
-     "arrival": 1.0
+     "type": "evidence",
+     "note": "Kessler has a $180 disposal fee not initially stated.",
+     "reasoning_seconds": 2.0,
+     "arrival": 2.5,
+     "reasoning_tokens": 237
     },
     {
      "type": "evidence",
-     "note": "Searching the voice-feature discussion; no cost figure found yet.",
-     "arrival": 5.0
+     "note": "Kessler's base cost is $26.50, with an additional $180 disposal fee.",
+     "reasoning_seconds": 6.0,
+     "arrival": 6.5,
+     "reasoning_tokens": 736
+    },
+    {
+     "type": "revision",
+     "note": "Kessler's base cost is likely $265, not $26.50, due to context mismatch with Brightside's quote.",
+     "reasoning_seconds": 8.0,
+     "arrival": 8.5,
+     "reasoning_tokens": 985
     },
     {
      "type": "final",
-     "note": "The conversation does not mention any specific cost limit related to voice features.",
-     "arrival": 8.95
+     "note": "Brightside totals $2,750 and Kessler totals $206.50 including the disposal fee, so Kessler is cheaper.",
+     "arrival": 28.88
     }
    ],
    "narration": [
     {
-     "start": 1.2,
-     "text": "Let me look for the cost limit you were worried about."
+     "start": 2.0,
+     "end": 6.4,
+     "after": 0,
+     "text": "I'm checking the total costs for both options, including all fees."
     },
     {
-     "start": 5.7,
-     "text": "I'm going through the voice-feature discussion now."
+     "start": 8.5,
+     "end": 14.9,
+     "after": 3,
+     "text": "I found that Kessler's base cost is likely $265, not $26.50, with a $180 disposal fee."
     },
     {
-     "start": 9.1,
-     "text": "I couldn't find a specific cost limit for the voice features in what was said."
+     "start": 28.88,
+     "end": 35.68,
+     "after": "final",
+     "text": "Kessler comes out to $206.50 total, including the disposal fee. Brightside is $2,750, so Kessler is cheaper.",
+     "source": "model"
     }
    ],
+   "writer_problems": [],
    "units": [
     {
      "k": 0,
-     "heard": "B: Ma Maybe Maybe you can draw it on the on the board uh / A: Mm.",
+     "heard": "B: Two four plus three fifty... twenty-seven something... no wait, hold on, hold on.",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 1,
-     "heard": "C: Yeah so. / A: But I think taking the idea of getting inspiration from",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
@@ -2310,31 +2914,31 @@
     },
     {
      "k": 4,
-     "heard": "A: mobile phones is interesting, especially if we're going after a younger market, that's the the the mm the new and the funky things, that's, yeah, there's lot there's lots of pretty mobile",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 5,
-     "heard": "D: Yeah.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 6,
-     "heard": "B: Hmm.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 7,
-     "heard": "B: Yes yes mo",
+     "heard": "C: Aria, when is the signed quote actually due?",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 8,
-     "heard": "D: Because they are already used to that, you know, product.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
@@ -2346,7 +2950,7 @@
     },
     {
      "k": 10,
-     "heard": "B: Yes it's recognisable / D: Yeah.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
@@ -2364,31 +2968,31 @@
     },
     {
      "k": 13,
-     "heard": "\u2026",
+     "heard": "D: Friday at five, I checked this morning, don't worry about that part.",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 14,
-     "heard": "A: phones, not too many pretty remote controls.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 15,
-     "heard": "B: Mm mm.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 16,
-     "heard": "A: That's",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 17,
-     "heard": "B: And and they are skilled uh by using it.",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
@@ -2400,13 +3004,13 @@
     },
     {
      "k": 19,
-     "heard": "\u2026",
+     "heard": "A: Hang on \u2014 you've been listening in this whole time, so run the totals on both for us, fees and all, and tell us which one's actually cheaper.",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 20,
-     "heard": "Requester: Assistant, what cost limit were we worried the voice features might exceed?",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
@@ -2432,112 +3036,268 @@
      "k": 24,
      "heard": "\u2026",
      "injected": null,
-     "target": "<consult> <|listen|>"
+     "target": "<|listen|>"
     },
     {
      "k": 25,
-     "heard": "",
+     "heard": "\u2026",
      "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 26,
-     "heard": "",
-     "injected": "<tool_response>[interpretation] Looking for a cost limit someone worried the voice features might exceed.</tool_response>",
+     "heard": "\u2026",
+     "injected": null,
      "target": "<|listen|>"
     },
     {
      "k": 27,
-     "heard": "",
+     "heard": "\u2026",
      "injected": null,
-     "target": "<|speak|> Let me look <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 28,
-     "heard": "",
+     "heard": "\u2026",
      "injected": null,
-     "target": "<|speak|> for the <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 29,
-     "heard": "",
+     "heard": "\u2026",
      "injected": null,
-     "target": "<|speak|> cost limit you <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 30,
-     "heard": "",
-     "injected": "<tool_response>[evidence] Searching the voice-feature discussion; no cost figure found yet.</tool_response>",
-     "target": "<|speak|> were worried <|chunk_eos|>"
+     "heard": "\u2026",
+     "injected": null,
+     "target": "<consult> <|listen|>"
     },
     {
      "k": 31,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> I'm going through <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 32,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> the voice-feature <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 33,
      "heard": "",
-     "injected": "<tool_response>[final] The conversation does not mention any specific cost limit related to voice features.</tool_response>",
-     "target": "<|speak|> discussion now. <|chunk_eos|>"
+     "injected": "<tool_response>[evidence] Kessler has a $180 disposal fee not initially stated.</tool_response>",
+     "target": "<|speak|> I'm checking the <|chunk_eos|>"
     },
     {
      "k": 34,
      "heard": "",
      "injected": null,
-     "target": "<|listen|>"
+     "target": "<|speak|> total costs <|chunk_eos|>"
     },
     {
      "k": 35,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> I couldn't find <|chunk_eos|>"
+     "target": "<|speak|> for both options, <|chunk_eos|>"
     },
     {
      "k": 36,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> a specific <|chunk_eos|>"
+     "target": "<|speak|> including all <|chunk_eos|>"
     },
     {
      "k": 37,
      "heard": "",
-     "injected": null,
-     "target": "<|speak|> cost limit for <|chunk_eos|>"
+     "injected": "<tool_response>[evidence] Kessler's base cost is $26.50, with an additional $180 disposal fee.</tool_response>",
+     "target": "<|speak|> fees. <|chunk_eos|>"
     },
     {
      "k": 38,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> the voice <|chunk_eos|>"
+     "target": "<|listen|>"
     },
     {
      "k": 39,
      "heard": "",
-     "injected": null,
-     "target": "<|speak|> features in what <|chunk_eos|>"
+     "injected": "<tool_response>[revision] Kessler's base cost is likely $265, not $26.50, due to context mismatch with Brightside's quote.</tool_response>",
+     "target": "<|listen|>"
     },
     {
      "k": 40,
      "heard": "",
      "injected": null,
-     "target": "<|speak|> was said. <|turn_eos|>"
+     "target": "<|speak|> I found that <|chunk_eos|>"
     },
     {
      "k": 41,
      "heard": "",
      "injected": null,
-     "target": "<|listen|>"
+     "target": "<|speak|> Kessler's base <|chunk_eos|>"
     },
     {
      "k": 42,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> cost is likely <|chunk_eos|>"
+    },
+    {
+     "k": 43,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> $265, not <|chunk_eos|>"
+    },
+    {
+     "k": 44,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> $26.50, with a <|chunk_eos|>"
+    },
+    {
+     "k": 45,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> $180 disposal <|chunk_eos|>"
+    },
+    {
+     "k": 46,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> fee. <|chunk_eos|>"
+    },
+    {
+     "k": 47,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 48,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 49,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 50,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 51,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 52,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 53,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 54,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 55,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 56,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 57,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 58,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 59,
+     "heard": "",
+     "injected": "<tool_response>[final] Brightside totals $2,750 and Kessler totals $206.50 including the disposal fee, so Kessler is cheaper.</tool_response>",
+     "target": "<|listen|>"
+    },
+    {
+     "k": 60,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> Kessler comes out <|chunk_eos|>"
+    },
+    {
+     "k": 61,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> to $206.50 <|chunk_eos|>"
+    },
+    {
+     "k": 62,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> total, including the <|chunk_eos|>"
+    },
+    {
+     "k": 63,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> disposal fee. <|chunk_eos|>"
+    },
+    {
+     "k": 64,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> Brightside is $2,750, <|chunk_eos|>"
+    },
+    {
+     "k": 65,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> so Kessler <|chunk_eos|>"
+    },
+    {
+     "k": 66,
+     "heard": "",
+     "injected": null,
+     "target": "<|speak|> is cheaper. <|turn_eos|>"
+    },
+    {
+     "k": 67,
+     "heard": "",
+     "injected": null,
+     "target": "<|listen|>"
+    },
+    {
+     "k": 68,
      "heard": "",
      "injected": null,
      "target": "<|listen|>"
@@ -2546,7 +3306,7 @@
   },
   {
    "id": "plan-direct",
-   "condition": "Addressed, simple social turn: answer directly, no consult",
+   "condition": "Target utterance, simple social turn: answer directly, no consult",
    "status": "planned",
    "title": "\u201cAria, thanks, that's all for now.\u201d",
    "assistant_name": "Aria",
@@ -2564,7 +3324,7 @@
   },
   {
    "id": "plan-progress",
-   "condition": "Addressed again while waiting: report progress",
+   "condition": "Target request again while waiting: report progress",
    "status": "planned",
    "title": "\u201cWhat have you got so far?\u201d during a slow answer",
    "assistant_name": "Assistant",
