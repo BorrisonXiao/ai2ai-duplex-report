@@ -78,6 +78,9 @@ def sample_card(s):
     facts = [("Assistant's name", e(s["name"])), ("Request", "“" + e(s["request"]) + "”")]
     if s.get("ack"):
         facts.append(("MiniCPM says first", "“" + e(s["ack"]) + "”"))
+    if s.get("thinker"):
+        pace = f' · pace ×{1 / s["time_scale"]:.2f}' if s.get("time_scale") and abs(s["time_scale"] - 1) > 1e-6 else ""
+        facts.append(("Thinker", e(s["thinker"]) + e(pace)))
     if s.get("thinker_answer") is not None:
         when = f'{s["thinker_first_s"]:.1f} s' if s.get("thinker_first_s") is not None else "none (gave up at 30 s)"
         facts.append(("Thinker's answer", ("“" + e(s["thinker_answer"]) + "”") if s["thinker_answer"] else "none"))
@@ -87,6 +90,8 @@ def sample_card(s):
     if s["kind"] == "non-target":
         facts.append(("Target", "stay silent: <code>&lt;|listen|&gt;</code> every second"))
     out += tbl(["", ""], facts).replace("<thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead>", "")
+    if s.get("system_prompt"):
+        out += f'<details><summary>Thinker’s system prompt</summary><p>{e(s["system_prompt"])}</p></details>'
     if s.get("notes"):
         out += '<details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul>' + "".join(
             f'<li>{x["at"]:.1f} s · [{e(x["type"])}] {e(x["note"])}</li>' for x in s["notes"]) + '</ul></details>'
@@ -134,7 +139,7 @@ def build():
         ("MiniCPM-o 4.5 (interaction model)", "Listens to the meeting in 1-second steps and does all the talking. Each second it either stays silent "
          "(<code>&lt;|listen|&gt;</code>) or speaks about 2.5 words. When a request is for it, it emits <code>&lt;consult&gt;</code> to start the thinker."),
         ("Qwen3-Omni-30B Thinking (thinker)", "Reasons about the request. It gets the meeting transcript of the last 4 minutes, the last 20 s of audio and "
-         "the spoken request. Its reasoning streams to MiniCPM as text every 2 s, then its answer."),
+         "the spoken request, and its system prompt names the assistant it works for. Version 4 also uses Qwen3-Omni-30B Instruct, which answers without reasoning. Its reasoning streams to MiniCPM as text every 2 s, then its answer."),
         ("Qwen3-30B Instruct (teacher, offline only)", "Reads the same reasoning stream and writes the lines MiniCPM should say: short progress "
          "lines and a final line. Used only to make training targets; it does not run in the live system."),
     ])
@@ -159,17 +164,23 @@ def build():
     body += tbl(["Version", "MiniCPM is given", "MiniCPM must say", "Note"], [
         ("1", "a ready-made answer", "the answer word for word", "lost the last 1–3 words of every answer (turn-ending format)"),
         ("2", "a ready-made answer", "the answer word for word", "turn ending fixed"),
-        ("3", "the thinker’s reasoning every 2 s, then its answer", "the teacher’s progress lines and final line (paraphrased)", "current"),
+        ("3", "the thinker’s reasoning every 2 s, then its answer", "the teacher’s progress lines and final line (paraphrased)", "superseded by version 4 before training"),
+        ("4", "as version 3, from two thinkers (Thinking and Instruct) at varied speeds", "denser progress lines and a reworded final line", "data shown below; training tonight"),
     ])
     body += '</section>'
 
     # ---- data
     pl = st["progress_lines"]
-    body += '<section id="data"><h2>Training data (version 3)</h2>'
-    body += (f'<p>{st["samples"]} training samples ({sum(v for k, v in st["by_kind"].items() if k != "non-target")} requests, '
+    v4 = st.get("teacher", "v3").startswith("v4")
+    body += '<section id="data"><h2>Training data' + (' (version 4 teacher)' if v4 else ' (version 3)') + '</h2>'
+    if v4:
+        body += ('<p>Version 4 changes: the thinker’s system prompt names the assistant; two thinkers (Qwen3-Omni Thinking and '
+                 'Instruct); each sample’s thinker pace is scaled between ×0.4 and ×2 so MiniCPM sees many speeds; the teacher speaks '
+                 'whenever the previous line has ended and new reasoning has arrived; final lines are always reworded.</p>')
+    body += (f'<p>{"Shown: a 36-request preview. " if v4 else ""}{st["samples"]} samples ({sum(v for k, v in st["by_kind"].items() if k != "non-target")} requests, '
              f'{st["by_kind"].get("non-target", 0)} non-target). Of {len(st["final_source"])} final lines, '
              f'{sum(1 for x in st["final_source"] if x == "model")} are reworded by the teacher; the other '
-             f'{sum(1 for x in st["final_source"] if x != "model")} keep the thinker’s answer as is (fast answers with nothing said before)'
+             f'{sum(1 for x in st["final_source"] if x != "model")} keep the thinker’s answer as is'
              + f'. Progress lines per request: {sum(pl) / max(1, len(pl)):.1f} on average, {sum(1 for x in pl if x == 0)} with none. '
              'Audio plays what MiniCPM hears, starting 15 s before the request; MiniCPM’s own speech is not in it.</p>')
     body += "".join(sample_card(s) for s in review["samples"] if s["kind"] != "named-inside")

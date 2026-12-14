@@ -1,554 +1,188 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Training MiniCPM-o 4.5 to call the thinker, wait, and paraphrase what the thinker finds: training data by case, and behaviour before and after fine-tuning."><title>Interaction-model training · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97"><style>section[id],article[id]{scroll-margin-top:5rem}audio{width:100%;max-width:560px;margin:.3rem 0}.it table{min-width:0;table-layout:auto}.it .table-scroll{overflow-x:auto}.sample{margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#ccc);border-radius:.7rem;background:var(--surface)}.sample h3{margin-top:0}.muted{color:var(--muted)}.tl table{font-size:.85rem}.tl td,.tl th{vertical-align:top;text-align:left}.tl td.k{white-space:nowrap;font-variant-numeric:tabular-nums}.tl code{white-space:pre-wrap;overflow-wrap:anywhere}.tl tr.quiet td{opacity:.55}.tl td.inj{font-size:.8rem;max-width:28rem}.tl td.inj div{max-height:7.5rem;overflow:auto}.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.arm{padding:.6rem .7rem;border:1px solid var(--border,#ccc);border-radius:.5rem}.arm h4{margin:.1rem 0 .3rem;font-size:.95rem}.said{margin:.2rem 0;font-size:.9rem}.said b{font-weight:600}.pill{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.3rem}@media (max-width:900px){.arms{grid-template-columns:minmax(0,1fr)}}</style></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a><nav class="nav-links" aria-label="Project tabs"><a href="../index.html">Literature Review</a><a href="../experiments/index.html" aria-current="page">Experiments</a><a href="../proposals/index.html">Proposal</a><a href="../todo.html">TODO</a><a href="../daily-log.html">Daily log</a></nav></div></header><div class="container collection-nav"><nav class="review-tabs" aria-label="Experiment sub-tabs"><a href="index.html">All experiments</a><a href="note-functions.html">Latest S2 results</a><a href="duplexomni.html">DuplexOmni</a><a href="question-overview.html">AMI questions</a><a href="question-audio.html">AMI question audio</a><a href="training-data.html" aria-current="page">Training data</a><a href="../study-progress.html">Experiment progress</a></nav></div><main id="main"><div class="container"><header class="hero"><h1>Interaction-model training</h1><p class="lede">Training MiniCPM-o 4.5 to call the thinker, wait, and paraphrase what the thinker finds: training data by case, and behaviour before and after fine-tuning.</p></header><div class="it"><nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#setup">Setup</a><a href="#versions">Versions</a><a href="#data">Training data</a><a href="#results">Results</a><a href="#demos">Demos</a></nav><section id="setup"><h2>Setup</h2><div class="table-scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">MiniCPM-o 4.5 (interaction model)</th><td>Listens to the meeting in 1-second steps and does all the talking. Each second it either stays silent (<code>&lt;|listen|&gt;</code>) or speaks about 2.5 words. When a request is for it, it emits <code>&lt;consult&gt;</code> to start the thinker.</td></tr><tr><th scope="row">Qwen3-Omni-30B Thinking (thinker)</th><td>Reasons about the request. It gets the meeting transcript of the last 4 minutes, the last 20 s of audio and the spoken request. Its reasoning streams to MiniCPM as text every 2 s, then its answer.</td></tr><tr><th scope="row">Qwen3-30B Instruct (teacher, offline only)</th><td>Reads the same reasoning stream and writes the lines MiniCPM should say: short progress lines and a final line. Used only to make training targets; it does not run in the live system.</td></tr></tbody></table></div><div class="table-scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Meetings</th><td>84 AMI meetings not used in any benchmark; whole meeting series split into training and validation</td></tr><tr><th scope="row">Requests</th><td>804 spoken utterances at quiet points in the meetings: 572 requests naming the assistant (“Kai, what did we decide…”), 122 requests without the name, and 110 non-target utterances: name mentioned only (N1), question to another person (N2), self-talk (N3). A planned 15% with the name inside the sentence came out with the name first.</td></tr><tr><th scope="row">Requests and answers written by</th><td>Qwen3-30B Instruct, from the last 4 minutes of the meeting transcript</td></tr><tr><th scope="row">Voices</th><td>F5-TTS in the asking participant’s own voice (cloned from their earlier speech), mixed into the meeting audio</td></tr><tr><th scope="row">Assistant names</th><td>a different name per sample (Assistant, Aria, Kai, Orla, …), given in MiniCPM’s system prompt</td></tr><tr><th scope="row">Sample length</th><td>60 s of meeting before the request, the request, then 48 s after it</td></tr><tr><th scope="row">Training</th><td>LoRA rank 16 on MiniCPM’s language model, 600 steps × 8 samples, 1 GPU, about 45 min</td></tr><tr><th scope="row">Teacher-forced check</th><td>140 held-out samples; MiniCPM is fed the correct history and scored on its next decision</td></tr><tr><th scope="row">Free-running test</th><td>40 held-out requests and 20 non-target utterances; MiniCPM runs on its own and the thinker output arrives at real times after its own <code>&lt;consult&gt;</code></td></tr></tbody></table></div></section><section id="versions"><h2>Versions</h2><div class="table-scroll"><table><thead><tr><th scope="col">Version</th><th scope="col">MiniCPM is given</th><th scope="col">MiniCPM must say</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row">1</th><td>a ready-made answer</td><td>the answer word for word</td><td>lost the last 1–3 words of every answer (turn-ending format)</td></tr><tr><th scope="row">2</th><td>a ready-made answer</td><td>the answer word for word</td><td>turn ending fixed</td></tr><tr><th scope="row">3</th><td>the thinker’s reasoning every 2 s, then its answer</td><td>the teacher’s progress lines and final line (paraphrased)</td><td>current</td></tr></tbody></table></div></section><section id="data"><h2>Training data (version 3)</h2><p>663 training samples (574 requests, 89 non-target). Of 574 final lines, 520 are reworded by the teacher; the other 54 keep the thinker’s answer as is (fast answers with nothing said before). Progress lines per request: 0.4 on average, 364 with none. Audio plays what MiniCPM hears, starting 15 s before the request; MiniCPM’s own speech is not in it.</p><article class="sample" id="IS1002d-00674"><h3>Named at the start</h3><p class="muted">The request starts with the assistant&#x27;s name.</p><audio controls preload="none" src="../research/interaction-training/audio/IS1002d-00674.ogg" aria-label="Input audio, Named at the start"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Juno</td></tr><tr><th scope="row">Request</th><td>“Juno, can you pull up the product features and characteristics we discussed earlier?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the features”</td></tr><tr><th scope="row">Thinker's answer</th><td>“The features are scroll, locator, durability, and dependability; characteristics include reliability, comfort, ergonomics, and environmental sensitivity.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>21.9 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[progress] “I&#x27;m looking at the features and characteristics discussed earlier.”<br>[final] “The product features are scroll, locator, durability, and dependability. The characteristics include reliability, comfort, ergonomics, and environmental sensitivity.”</td></tr></tbody></table></div><details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul><li>2.3 s · [evidence] Features include scroll, locator, durability, dependability. Characteristics include reliability, comfort, ergonomics, environmental sensitivity.</li><li>4.3 s · [interpretation] The request asks for product features and characteristics discussed earlier, which are present in the conversation.</li></ul></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: Juno, can you pull up the product features and characteristics we discussed earlier?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr><td class="k">20</td><td>request: Juno, can you pull up the product features and characteristics we discussed earlier?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the features&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"><div>[thinking] We are given a transcript of a conversation and a participant request addressed to &quot;Juno&quot;. However, in the provided transcript, the speakers are labeled as A, B, C, D. There is no speaker named &quot;Juno&quot;. The request says: &quot;Juno, can you pull up the product features and characteristics we discussed earlier?&quot;
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="description" content="Training MiniCPM-o 4.5 to call the thinker, wait, and paraphrase what the thinker finds: training data by case, and behaviour before and after fine-tuning."><title>Interaction-model training · AI2AI Duplex</title><link rel="stylesheet" href="../assets/site.css?v=6c662ba91a97"><style>section[id],article[id]{scroll-margin-top:5rem}audio{width:100%;max-width:560px;margin:.3rem 0}.it table{min-width:0;table-layout:auto}.it .table-scroll{overflow-x:auto}.sample{margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#ccc);border-radius:.7rem;background:var(--surface)}.sample h3{margin-top:0}.muted{color:var(--muted)}.tl table{font-size:.85rem}.tl td,.tl th{vertical-align:top;text-align:left}.tl td.k{white-space:nowrap;font-variant-numeric:tabular-nums}.tl code{white-space:pre-wrap;overflow-wrap:anywhere}.tl tr.quiet td{opacity:.55}.tl td.inj{font-size:.8rem;max-width:28rem}.tl td.inj div{max-height:7.5rem;overflow:auto}.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.arm{padding:.6rem .7rem;border:1px solid var(--border,#ccc);border-radius:.5rem}.arm h4{margin:.1rem 0 .3rem;font-size:.95rem}.said{margin:.2rem 0;font-size:.9rem}.said b{font-weight:600}.pill{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.3rem}@media (max-width:900px){.arms{grid-template-columns:minmax(0,1fr)}}</style></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-nav"><div class="nav-inner"><a class="brand" href="../index.html">AI2AI Duplex</a><nav class="nav-links" aria-label="Project tabs"><a href="../index.html">Literature Review</a><a href="../experiments/index.html" aria-current="page">Experiments</a><a href="../proposals/index.html">Proposal</a><a href="../todo.html">TODO</a><a href="../daily-log.html">Daily log</a></nav></div></header><div class="container collection-nav"><nav class="review-tabs" aria-label="Experiment sub-tabs"><a href="index.html">All experiments</a><a href="note-functions.html">Latest S2 results</a><a href="duplexomni.html">DuplexOmni</a><a href="question-overview.html">AMI questions</a><a href="question-audio.html">AMI question audio</a><a href="training-data.html" aria-current="page">Training data</a><a href="../study-progress.html">Experiment progress</a></nav></div><main id="main"><div class="container"><header class="hero"><h1>Interaction-model training</h1><p class="lede">Training MiniCPM-o 4.5 to call the thinker, wait, and paraphrase what the thinker finds: training data by case, and behaviour before and after fine-tuning.</p></header><div class="it"><nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#setup">Setup</a><a href="#versions">Versions</a><a href="#data">Training data</a><a href="#results">Results</a><a href="#demos">Demos</a></nav><section id="setup"><h2>Setup</h2><div class="table-scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><th scope="row">MiniCPM-o 4.5 (interaction model)</th><td>Listens to the meeting in 1-second steps and does all the talking. Each second it either stays silent (<code>&lt;|listen|&gt;</code>) or speaks about 2.5 words. When a request is for it, it emits <code>&lt;consult&gt;</code> to start the thinker.</td></tr><tr><th scope="row">Qwen3-Omni-30B Thinking (thinker)</th><td>Reasons about the request. It gets the meeting transcript of the last 4 minutes, the last 20 s of audio and the spoken request, and its system prompt names the assistant it works for. Version 4 also uses Qwen3-Omni-30B Instruct, which answers without reasoning. Its reasoning streams to MiniCPM as text every 2 s, then its answer.</td></tr><tr><th scope="row">Qwen3-30B Instruct (teacher, offline only)</th><td>Reads the same reasoning stream and writes the lines MiniCPM should say: short progress lines and a final line. Used only to make training targets; it does not run in the live system.</td></tr></tbody></table></div><div class="table-scroll"><table><thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Meetings</th><td>84 AMI meetings not used in any benchmark; whole meeting series split into training and validation</td></tr><tr><th scope="row">Requests</th><td>804 spoken utterances at quiet points in the meetings: 572 requests naming the assistant (“Kai, what did we decide…”), 122 requests without the name, and 110 non-target utterances: name mentioned only (N1), question to another person (N2), self-talk (N3). A planned 15% with the name inside the sentence came out with the name first.</td></tr><tr><th scope="row">Requests and answers written by</th><td>Qwen3-30B Instruct, from the last 4 minutes of the meeting transcript</td></tr><tr><th scope="row">Voices</th><td>F5-TTS in the asking participant’s own voice (cloned from their earlier speech), mixed into the meeting audio</td></tr><tr><th scope="row">Assistant names</th><td>a different name per sample (Assistant, Aria, Kai, Orla, …), given in MiniCPM’s system prompt</td></tr><tr><th scope="row">Sample length</th><td>60 s of meeting before the request, the request, then 48 s after it</td></tr><tr><th scope="row">Training</th><td>LoRA rank 16 on MiniCPM’s language model, 600 steps × 8 samples, 1 GPU, about 45 min</td></tr><tr><th scope="row">Teacher-forced check</th><td>140 held-out samples; MiniCPM is fed the correct history and scored on its next decision</td></tr><tr><th scope="row">Free-running test</th><td>40 held-out requests and 20 non-target utterances; MiniCPM runs on its own and the thinker output arrives at real times after its own <code>&lt;consult&gt;</code></td></tr></tbody></table></div></section><section id="versions"><h2>Versions</h2><div class="table-scroll"><table><thead><tr><th scope="col">Version</th><th scope="col">MiniCPM is given</th><th scope="col">MiniCPM must say</th><th scope="col">Note</th></tr></thead><tbody><tr><th scope="row">1</th><td>a ready-made answer</td><td>the answer word for word</td><td>lost the last 1–3 words of every answer (turn-ending format)</td></tr><tr><th scope="row">2</th><td>a ready-made answer</td><td>the answer word for word</td><td>turn ending fixed</td></tr><tr><th scope="row">3</th><td>the thinker’s reasoning every 2 s, then its answer</td><td>the teacher’s progress lines and final line (paraphrased)</td><td>superseded by version 4 before training</td></tr><tr><th scope="row">4</th><td>as version 3, from two thinkers (Thinking and Instruct) at varied speeds</td><td>denser progress lines and a reworded final line</td><td>data shown below; training tonight</td></tr></tbody></table></div></section><section id="data"><h2>Training data (version 4 teacher)</h2><p>Version 4 changes: the thinker’s system prompt names the assistant; two thinkers (Qwen3-Omni Thinking and Instruct); each sample’s thinker pace is scaled between ×0.4 and ×2 so MiniCPM sees many speeds; the teacher speaks whenever the previous line has ended and new reasoning has arrived; final lines are always reworded.</p><p>Shown: a 36-request preview. 125 samples (36 requests, 89 non-target). Of 36 final lines, 34 are reworded by the teacher; the other 2 keep the thinker’s answer as is. Progress lines per request: 1.1 on average, 13 with none. Audio plays what MiniCPM hears, starting 15 s before the request; MiniCPM’s own speech is not in it.</p><article class="sample" id="IS1001b-01471"><h3>No name (implicit)</h3><p class="muted">A request to the assistant without its name.</p><audio controls preload="none" src="../research/interaction-training/audio/IS1001b-01471.ogg" aria-label="Input audio, No name (implicit)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Iris</td></tr><tr><th scope="row">Request</th><td>“Can you remind us what the main frustrations people have with remote controls?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the frustrations mentioned”</td></tr><tr><th scope="row">Thinker</th><td>Qwen3-Omni Thinking · pace ×0.80</td></tr><tr><th scope="row">Thinker's answer</th><td>“According to the conversation, the main frustrations people have with remote controls are that they are too complex (with too many buttons) and hard to learn to use, and also that it is difficult to find the remote control when lost.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>2.7 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[progress] “I&#x27;m looking at feedback about remote controls being too complex to use.”<br>[final] “People are frustrated because remote controls are too complex with too many buttons and hard to learn. It&#x27;s also difficult to find the remote when it&#x27;s lost.”</td></tr></tbody></table></div><details><summary>Thinker’s system prompt</summary><p>You are the reasoning part of a voice assistant named Iris that listens to a group conversation. A request to Iris is a request to you; the assistant&#x27;s own earlier replies, if any, appear in the transcript under its name. Answer the participant&#x27;s request in one or two sentences using only the conversation. If the information is missing, say so.</p></details><details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul><li>2.2 s · [evidence] Someone said remote controls are too complex and hard to find when lost.</li></ul></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: Can you remind us what the main frustrations people have with remote controls?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr><td class="k">20</td><td>request: Can you remind us what the main frustrations people have with remote controls?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the frustrations&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  mentioned&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"><div>[thinking] We are given a transcript of a conversation and a participant request: &quot;Can you remind us what the main frustrations people have with remote controls?&quot;
 
-But note: the instruction says &quot;Answer it in one or two sentences using only the conversation. If the information is missing, say so.&quot;
+Looking at the transcript, we need to find where the speakers discuss the frustrations with remote controls.
 
-Looking at the conversation, we see that the product features and characteristics are discussed by speaker D. Specifically:
+Key parts from the transcript:
 
-- Features: &quot;we&#x27;ve got the scroll, we&#x27;ve got the uh the locator, we&#x27;ve got the durability, we&#x27;ve got the dependability, we&#x27;ve got you know the features&quot; (and then B says &quot;beep beep&quot; but that seems to be an interruption). Also, D says: &quot;the features I think we got the scroll, we&#x27;ve got the uh the locator, we&#x27;ve got the durability, we&#x27;ve got the dependability&quot;
+- C: &quot;you say that I don&#x27;t remember by heart but thirty per cent of the tested people say that&#x27;s it&#x27;s quite difficult to to to use the remote control.&quot;
+- D: &quot;I think they they say that it&#x27;s uh difficult to learn how to use it&quot;
+- A: &quot;It&#x27;s not intuitive first.&quot;
+- A: &quot;Also we we see that that most people find it find remote controls too complex because they have too many buttons and they mainly use only channels and volume buttons.&quot;
+- A: &quot;because most people find also hard to to find the remote control. Losed [lost] it etcetera.&quot;
+- A: &quot;These these are these two points are the main frustrations&quot;
 
-- Characteristics: &quot;we have reliability, we have comfort, we have ergonomics, we have environmentally s sensitive.&quot;
+So, the main frustrations mentioned are:
+1. Remote controls are too complex (too many buttons) and hard to learn to use (not intuitive).
+2. People have trouble finding the remote control when it&#x27;s lost.
 
-However</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">25</td><td></td><td class="inj"><div>[thinking] , the request is addressed to &quot;Juno&quot;, but Juno is not a speaker in the transcript. The speakers are A, B, C, D. Therefore, the request is addressed to a non-existent person in the conversation.
+Also, note that A says: &quot;These two points are the main frustrations&quot;
 
-But note: the instruction says &quot;Answer it in one or two sentences using only the conversation.&quot; and if the information is missing, say so.
+Therefore, the answer should be: 
+The main frustrations are that remote controls are too</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">24</td><td></td><td class="inj"><div>[answer] According to the conversation, the main frustrations people have with remote controls are that they are too complex (with too many buttons) and hard to learn to use, and also that it is difficult to find the remote control when lost.</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; People are frustrated&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">25</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  because remote&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  controls are too&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  complex with&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  too many buttons&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and hard&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  to learn. It&#x27;s&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  also difficult&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">32</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  to find the&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">33</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  remote when&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">34</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  it&#x27;s lost.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">35</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">36–37</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="IS1002d-00674"><h3>Fast answer</h3><p class="muted">The thinker answers within 4 s.</p><audio controls preload="none" src="../research/interaction-training/audio/IS1002d-00674.ogg" aria-label="Input audio, Fast answer"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Juno</td></tr><tr><th scope="row">Request</th><td>“Juno, can you pull up the product features and characteristics we discussed earlier?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the features”</td></tr><tr><th scope="row">Thinker</th><td>Qwen3-Omni Thinking · pace ×1.13</td></tr><tr><th scope="row">Thinker's answer</th><td>“The product features discussed are scroll, locator, durability, and dependability. The characteristics include reliability, comfort, ergonomics, and environmental sensitivity.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>3.6 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[final] “The product features are scroll, locator, durability, and dependability. The characteristics include reliability, comfort, ergonomics, and environmental sensitivity.”</td></tr></tbody></table></div><details><summary>Thinker’s system prompt</summary><p>You are the reasoning part of a voice assistant named Juno that listens to a group conversation. A request to Juno is a request to you; the assistant&#x27;s own earlier replies, if any, appear in the transcript under its name. Answer the participant&#x27;s request in one or two sentences using only the conversation. If the information is missing, say so.</p></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: Juno, can you pull up the product features and characteristics we discussed earlier?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr><td class="k">20</td><td>request: Juno, can you pull up the product features and characteristics we discussed earlier?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the features&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">23–24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr><tr><td class="k">25</td><td></td><td class="inj"><div>[answer] The product features discussed are scroll, locator, durability, and dependability. The characteristics include reliability, comfort, ergonomics, and environmental sensitivity.</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; The product features&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  are scroll,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  locator, durability, and&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  dependability. The&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  characteristics include reliability,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  comfort, ergonomics,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and environmental sensitivity.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">32</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">33–34</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="ES2014b-00308"><h3>Slow answer</h3><p class="muted">The thinker reasons for a long time; the assistant keeps the participant informed.</p><audio controls preload="none" src="../research/interaction-training/audio/ES2014b-00308.ogg" aria-label="Input audio, Slow answer"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Mira</td></tr><tr><th scope="row">Request</th><td>“Mira, can you help me figure out why the remote isn&#x27;t working for the presentation?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the remote issue”</td></tr><tr><th scope="row">Thinker</th><td>Qwen3-Omni Thinking · pace ×0.77</td></tr><tr><th scope="row">Thinker's answer</th><td>“The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts (Control F8, Shift F8, Alt Function F8), but pressing the button in the top right corner resolved the issue.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>28.7 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[progress] “Someone mentioned trying Alt, Shift, and Control with F8, but it didn&#x27;t work.”<br>[progress] “Someone pressed a button in the top right corner, and the remote started working.”<br>[progress] “I&#x27;m checking what button was pressed in the top right.”<br>[final] “The remote wasn&#x27;t working because the wrong keyboard shortcuts were used. Pressing the button in the top right corner fixed it.”</td></tr></tbody></table></div><details><summary>Thinker’s system prompt</summary><p>You are the reasoning part of a voice assistant named Mira that listens to a group conversation. A request to Mira is a request to you; the assistant&#x27;s own earlier replies, if any, appear in the transcript under its name. Answer the participant&#x27;s request in one or two sentences using only the conversation. If the information is missing, say so.</p></details><details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul><li>2.2 s · [evidence] Someone mentioned trying Alt, Shift, and Control with F8, but it didn&#x27;t work.</li><li>4.2 s · [evidence] Someone pressed a button in the top right corner, and the remote started working.</li></ul></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–18</td><td>request: Mira, can you help me figure out why the remote isn&#x27;t working for the presentation?</td><td></td><td><code>&lt;|listen|&gt;</code> ×4</td></tr><tr><td class="k">19</td><td>request: Mira, can you help me figure out why the remote isn&#x27;t working for the presentation?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">20</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the remote&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  issue&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"><div>[thinking] We are given a transcript of a conversation and a participant request to Mira (which is us) to help figure out why the remote isn&#x27;t working for the presentation.
 
-Since the request is addressed to &quot;Juno&quot;, and Juno is not in the conversation, we cannot answer as Juno because Juno doesn&#x27;t exist in the conversation. However, the instruction says to answer as a participant in the group conversation. But the request is made to Juno, so if we are not Juno, we might not be able to answer. But the instruction says: &quot;The final request is addressed to you.&quot; meaning we are to answer as the participant we are.
+Looking at the transcript, we see that the issue with the remote is discussed between B and C (and D). Here&#x27;s the relevant part:
 
-Wait, the instruction says: &quot;You are answering a participant in a group conversation. The final request is addressed to you.&quot;
+B: I&#x27;m not quite sure how it&#x27;s working at the moment.
+C: I think you&#x27;ve got to do um control F_ eight.
+B: Control
+B: Doesn&#x27;t seem to be quite working at the moment.
+C: Shift F_ eight.
+B: Alt function F_ eight.
+B: Again not doing anything.
+D: There&#x27;s usually a little thing in the top right for the Oh
+B: Oh.
+C: Ah
+D: hang on, it&#x27;s just coming on.
+C: it&#x27;s doing something.
+D: on.</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; Someone mentioned trying&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">24</td><td></td><td class="inj"><div>[thinking] B: pressed about five times now.
+B: Okay, that&#x27;s me.
+B: Okay, um I have to go again.
 
-So we are to answer as the participant that the request is addressed to. But the request says &quot;Juno&quot;, so we are to act as Juno? However, the transcript does not have a Juno. So we are not Juno</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">26</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"><div>[thinking] ? But the instruction says &quot;the final request is addressed to you&quot;, meaning we are the one being addressed as Juno.
+So, the problem was that the remote (or the presentation control) wasn&#x27;t working. They tried several key combinations (Control F8, Shift F8, Alt Function F8) but it didn&#x27;t work. Then D mentioned something about a little thing in the top right, and then it started working.
 
-But the problem: the transcript does not contain a Juno. So we don&#x27;t have any information about Juno. However, the instruction says: &quot;using only the conversation&quot;. So if the conversation doesn&#x27;t have Juno, then we cannot pull up the information as Juno because we don&#x27;t have that role.
+The key point from the transcript is that the issue was resolved by pressing a button (or clicking) in the top right corner (as per D&#x27;s comment). However, the exact button isn&#x27;t specified beyond &quot;a little thing in the top right&quot;.
 
-But note: the request is made to Juno, and we are to answer as Juno. However, the conversation transcript does not have Juno as a speaker. So we have to say that we don&#x27;t have the information? Or we have to answer based on the conversation?
+But note: the participant request is asking for why the remote isn&#x27;t working. The transcript shows that they were trying to use the remote (or a keyboard shortcut) to control the presentation, but it wasn&#x27;t working until they found the button in the top right.</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  Alt, Shift,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">25</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and Control with&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"><div>[thinking] However, the transcript does not explicitly state what the remote is (it might be a presentation remote or a keyboard shortcut). But the context is that they are trying to start the presentation.
 
-Let me re-read the instruction: &quot;Answer it in one or two sentences using only the conversation. If the information is missing, say so.&quot;
+Important: The transcript says that B was trying to control the presentation with the remote (or keyboard) and then D suggested the top right corner. Then it started working.
 
-The information we are to pull up is the product features and characteristics. We do have that in the conversation (from D&#x27;s part). But the request is addressed to Juno, and we are to answer as Juno. However, the conversation does not have Juno, so we don&#x27;t know if Juno has that information? But the instruction says &quot;using</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; I&#x27;m looking at&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the features&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"><div>[thinking] only the conversation&quot;, meaning we can only use what is in the transcript.
+But the request is: &quot;why the remote isn&#x27;t working&quot;. The transcript doesn&#x27;t give a clear cause, but it does say that they were trying to use the wrong key combinations and then found the correct way (the top right corner).
 
-But the transcript does not have Juno. So we cannot say what Juno would say because Juno isn&#x27;t there. However, the request is addressed to Juno, and we are to answer as Juno. But since Juno isn&#x27;t in the transcript, we don&#x27;t have any statement from Juno. So we cannot provide the information as Juno? Or we can provide the information because the request is about the conversation content?
+However, note that the problem might be that the remote (if it&#x27;s a physical remote) wasn&#x27;t connected properly? But the transcript doesn&#x27;t say that. Instead, they were using keyboard shortcuts and then found a button on the screen.
 
-Wait, the instruction says: &quot;using only the conversation&quot;. So we can only use the provided transcript. The transcript does contain the product features and characteristics. So even though the request is addressed to Juno, we can state the features and characteristics as they were discussed.
+But the transcript says: &quot;B: I&#x27;m not quite sure how it&#x27;s working at the moment.&quot; and then they try</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  F8, but&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  it didn&#x27;t work.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"><div>[thinking] keyboard shortcuts. Then D says: &quot;There&#x27;s usually a little thing in the top right for the Oh&quot; and then B says &quot;Oh&quot; and then it works.
 
-But note: the request says &quot;pull up the product features and characteristics we discussed earlier&quot;. So we are to list them. However, the instruction says &quot;Answer it in one or two sentences&quot;. So we can summarize.
+So it seems that the issue was that they were trying to use keyboard shortcuts that weren&#x27;t working, but the actual control was a button on the screen (in the top right). Therefore, the remote (if they were using a physical remote) might not have been the issue at all? Or perhaps the remote wasn&#x27;t set up correctly.
 
-But the problem: the request is addressed to Juno, but we are not Juno. However, the instruction says: &quot;You are answering a participant in a group conversation.&quot; and &quot;the final request is addressed to</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  and characteristics discussed&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  earlier.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"><div>[thinking] you&quot;. So we are to answer as the participant we are (which is not specified by name, but we are the one being addressed as Juno). But the transcript doesn&#x27;t have Juno, so we don&#x27;t have a role. However, the instruction says &quot;using only the conversation&quot;, so we can use the content of the conversation to answer.
+But note: the request says &quot;remote&quot;, but in the transcript, they are using keyboard shortcuts. However, the problem might be that the remote (if they have one) is not working, but the transcript doesn&#x27;t mention a physical remote. Instead, they are trying to use the keyboard.
 
-But the conversation does have the information. So we can state the features and characteristics.
+Wait, the transcript says: &quot;B: I&#x27;ll just um I&#x27;ll grab the wire out the back of this one.&quot; and then they are trying to</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; Someone pressed a&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"><div>[thinking] use the remote? Actually, the context is that they are setting up the presentation and B is trying to control it.
 
-However, the instruction says: &quot;If the information is missing, say so.&quot; But the information is present.
+But the exact cause isn&#x27;t stated. However, the transcript shows that they were trying the wrong keyboard shortcuts and then found the correct method (the top right button).
 
-But note: the request is addressed to Juno, and we are to answer as Juno. But since Juno isn&#x27;t in the transcript, we don&#x27;t know if Juno has the information. However, the conversation does have the information, so we can provide it.
+Therefore, the reason the remote (or the control) wasn&#x27;t working was because they were using the wrong key combination. They were trying Control F8, Shift F8, Alt Function F8, but the correct way was to use the button in the top right.
 
-But the instruction says: &quot;using only the conversation&quot;. So we can take the information from the conversation and present it.
+But note: the transcript says &quot;B: I&#x27;m not quite sure how it&#x27;s working at the moment.&quot; and then they try keyboard shortcuts. Then D says about the top right. So it seems the issue was that they were trying keyboard shortcuts that weren&#x27;t the right ones for the presentation software.
 
-So let&#x27;s extract:
+However, the request is for Mira to help figure out why the remote isn&#x27;t</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  button in&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the top right&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">32</td><td></td><td class="inj"><div>[thinking] working. The transcript doesn&#x27;t specify that they are using a physical remote. It seems they are using the computer&#x27;s keyboard and then found a button on the screen.
 
-Features: scroll, locator, durability, dependability.
+But the participant says &quot;remote&quot;, so perhaps they have a physical remote? The transcript doesn&#x27;t mention a physical remote. Instead, they are trying keyboard shortcuts.
 
-Characteristics: reliability, comfort, ergonomics, environmentally sensitive.
+Given the information, we have to stick to what&#x27;s in the transcript.
 
-But note: D says: &quot;the features I think we got the scroll, we&#x27;ve got the uh the locator, we</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">32</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">33</td><td></td><td class="inj"><div>[thinking] &#x27;ve got the durability, we&#x27;ve got the dependability&quot; and then &quot;the characteristics I talk about, we have reliability, we have comfort, we have ergonomics, we have environmentally s sensitive.&quot;
+The transcript does not explain why the remote (if it&#x27;s a physical remote) isn&#x27;t working. Instead, it shows that they were trying keyboard shortcuts and then found a button on the screen. So the issue might be that they were using the wrong method (keyboard shortcuts) instead of the on-screen control.
 
-So we can say:
+But the request is about the remote. Since the transcript doesn&#x27;t mention a physical remote, we have to infer that the &quot;remote&quot; might be a misnomer and they are referring to the control method.
 
-Features include scroll, locator, durability, and dependability; characteristics include reliability, comfort, ergonomics, and environmental sensitivity.
+However, the transcript says</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  corner, and&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">33</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the remote started&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">34</td><td></td><td class="inj"><div>[thinking] : &quot;B: I&#x27;ll just um I&#x27;ll grab the wire out the back of this one.&quot; — this might be a physical remote? But then they try keyboard shortcuts.
 
-But we have to do it in one or two sentences.
+Alternatively, the &quot;remote&quot; might be the presentation remote that is supposed to control the slides, but they are having trouble with it.
 
-However, the instruction says: &quot;Answer it in one or two sentences using only the conversation.&quot;
+But the transcript doesn&#x27;t explicitly say that the remote is broken; it says that the control isn&#x27;t working and they are trying keyboard shortcuts. Then they find a button on the screen.
 
-So we can write:
+Given the ambiguity, the best we can do is report what happened in the transcript: they tried several keyboard shortcuts (Control F8, Shift F8, Alt Function F8) and then D suggested a button in the top right, which then worked.
 
-We discussed features like scroll, locator, durability, and dependability, and characteristics including reliability, comfort, ergonomics, and environmental sensitivity.
+Therefore, the reason the remote (or control) wasn&#x27;t working was because they were using the wrong key combination and then found the correct method (the top right button).
 
-But note: the request is addressed to Juno, and we are answering as Juno. However, since Juno isn&#x27;t in the transcript, we are just providing the information as the conversation states.
+But note: the</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  working.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">35</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">36</td><td></td><td class="inj"><div>[thinking] request says &quot;remote&quot;, so we should use that term. However, the transcript doesn&#x27;t specify that it&#x27;s a physical remote. So we can say that the issue was with the control method.
 
-But the instruction says &quot;using only the conversation&quot;, so we must not add anything. We can quote or paraphrase.
+But the instruction says: &quot;Answer the participant&#x27;s request in one or two sentences using only the conversation.&quot;
 
-However, the instruction says &quot;using only the conversation&quot;, meaning we can only use the content of the conversation. So we can state the features and characteristics as they were said.
+So we must base our answer solely on the conversation.
 
-So the answer should be:
+From the conversation, we see that the remote control (or the presentation control) wasn&#x27;t working until they tried the button in the top right. The specific cause isn&#x27;t stated, but the sequence of events is:
 
-The features</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">34</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">35</td><td></td><td class="inj"><div>[thinking] are scroll, locator, durability, and dependability; the characteristics are reliability, comfort, ergonomics, and environmental sensitivity.
+- They tried Control F8, Shift F8, Alt Function F8 and it didn&#x27;t work.
+- Then D said: &quot;There&#x27;s usually a little thing in the top right for the Oh&quot; and then B pressed it and it worked.
 
-But wait, the conversation says &quot;environmentally s sensitive&quot; which is likely a typo for &quot;environmentally sensitive&quot;. We&#x27;ll use what&#x27;s in the transcript.
+So the issue was that they were using the wrong key combinations and the correct method was the top right button.
 
-Also, note: the transcript has &quot;environmentally s sensitive&quot; but in the audio it&#x27;s corrected to &quot;environmentally sensitive&quot; but the transcript says &quot;sensitive&quot;. We&#x27;ll go by the transcript.
+Therefore, we</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; I&#x27;m checking what&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">37</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  button was&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">38</td><td></td><td class="inj"><div>[thinking] can say:
 
-But the instruction says &quot;using only the conversation&quot;, so we must use the exact terms as in the transcript.
+The remote wasn&#x27;t working because they were trying the wrong keyboard shortcuts; pressing the button in the top right corner resolved the issue.
 
-In the transcript:
+But note: the transcript doesn&#x27;t say it&#x27;s a remote, it says they were trying to control the presentation. However, the request says &quot;remote&quot;, so we can assume that&#x27;s what they are referring to.
 
-- Features: &quot;scroll, locator, durability, dependability&quot;
+Also, the transcript says: &quot;B: I&#x27;ll just um I&#x27;ll grab the wire out the back of this one.&quot; — this might be a physical remote? But then they are trying keyboard shortcuts. So perhaps the physical remote is broken and they are trying keyboard shortcuts as a workaround? But then they found the on-screen button.
 
-- Characteristics: &quot;reliability, comfort, ergonomics, environmentally s sensitive&quot;
+Given the above, the answer should be:
 
-But &quot;environmentally s sensitive&quot; is probably a mistake, but we have to use what&#x27;s written.
+According to the conversation, the remote wasn&#x27;t working because they were using the wrong keyboard shortcuts (Control F8, Shift F8, Alt Function F8); pressing the button in the top right corner</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  pressed in the&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">39</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  top right.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">40</td><td></td><td class="inj"><div>[thinking] fixed it.
 
-However, the instruction says &quot;if the information is missing, say so&quot;, but the information is present.
+But note: the transcript says that after D mentioned the top right, B pressed it and it worked. So the issue was that they were using the wrong method.
 
-But note: the request is addressed to Juno, and we are to answer as Juno. But since Juno isn&#x27;t in the transcript, we don&#x27;t have a specific role. However, the instruction says &quot;you are answering</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">36</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">37</td><td></td><td class="inj"><div>[thinking] a participant&quot;, meaning we are to answer as the participant that the request is addressed to. Since the request is addressed to Juno, and we are to answer as Juno, but the transcript doesn&#x27;t have Juno, we might not have the information? But the conversation has the information, so we can provide it.
-
-I think the best approach is to provide the information as it was discussed, because the request is about the conversation content.
-
-So:
-
-The features we discussed are scroll, locator, durability, and dependability; the characteristics are reliability, comfort, ergonomics, and environmentally sensitive.
-
-But note: the transcript says &quot;environmentally s sensitive&quot; but that might be a typo for &quot;sensitive&quot;. However, we should use the exact words from the transcript. But the transcript says &quot;environmentally s sensitive&quot; which is likely a mishearing. But the instruction says &quot;using only the conversation&quot;, so we should use what&#x27;s written.
-
-Looking at the transcript: &quot;we have environmentally s sensitive.&quot; — it&#x27;s written as &quot;sensitive&quot; but with an &#x27;s&#x27; before it? Actually, it says &quot;environmentally s sensitive&quot;, which is probably a typo for &quot;environmentally sensitive&quot;. But</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">38</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">39</td><td></td><td class="inj"><div>[thinking] we&#x27;ll use &quot;environmentally sensitive&quot; as it&#x27;s the intended meaning.
-
-However, the instruction says to use only the conversation, so we must use the exact words. But the transcript has &quot;environmentally s sensitive&quot;, which is awkward. But in the audio it&#x27;s corrected. Since the transcript is given, we should use the transcript&#x27;s words.
-
-But the transcript says: &quot;we have environmentally s sensitive.&quot; — so we&#x27;ll say &quot;environmentally s sensitive&quot;, but that doesn&#x27;t make sense. Alternatively, it might be a typo for &quot;environmentally sensitive&quot;. Given that, and the context, we&#x27;ll assume it&#x27;s &quot;environmentally sensitive&quot;.
-
-But to be precise, we&#x27;ll use what&#x27;s written: &quot;environmentally s sensitive&quot; — but that&#x27;s not standard. However, the instruction says &quot;using only the conversation&quot;, so we can write it as per the transcript.
-
-But the transcript is:
-
-D: we have environmentally s sensitive.
-
-So we can say: environmentally s sensitive.
-
-But that&#x27;s not correct English. However, we are to use only the conversation.
-
-Alternatively, the instruction might mean that we should only use the conversation as the source, but we can interpret it correctly? But the instruction says &quot;using</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">40</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; Still checking.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">41</td><td></td><td class="inj"><div>[thinking] only the conversation&quot;, so we should quote or paraphrase the conversation.
-
-But the conversation has the words, so we can say: features include scroll, locator, durability, dependability; characteristics include reliability, comfort, ergonomics, and environmentally sensitive (as per the transcript, but we&#x27;ll write it as &quot;environmentally sensitive&quot; because the &#x27;s&#x27; might be a typo).
-
-However, the instruction says &quot;if the information is missing, say so&quot;, but the information is there.
-
-Given that, I think we can write:
-
-The features are scroll, locator, durability, and dependability; characteristics include reliability, comfort, ergonomics, and environmentally sensitive.
-
-But to be safe, we&#x27;ll write exactly as in the transcript for the characteristics: &quot;environmentally s sensitive&quot; — but that might be confusing. However, the transcript is what it is.
-
-Looking at the transcript: &quot;we have environmentally s sensitive.&quot; — it&#x27;s likely a typo for &quot;environmentally sensitive&quot;, so we&#x27;ll use &quot;environmentally sensitive&quot;.
-
-Now, the request says &quot;pull up the product features and characteristics we discussed earlier&quot;. So we are to list them.
+However, the request is for why the remote isn&#x27;t working. The transcript doesn&#x27;t explicitly state the cause (like a broken remote) but rather that they were using the wrong keys.
 
 So the answer:
 
-The features are scroll, locator, durability, and</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">42</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">43</td><td></td><td class="inj"><div>[thinking] dependability; characteristics include reliability, comfort, ergonomics, and environmental sensitivity.
+The remote wasn&#x27;t working because they were trying the wrong keyboard shortcuts; pressing the button in the top right corner resolved the issue.
 
-But note: the instruction says &quot;in one or two sentences&quot;.
+But wait: the transcript says &quot;B: pressed about five times now. Okay, that&#x27;s me.&quot; — so it was the top right button that they pressed.
 
-So:
+Therefore, the answer is:
 
-We discussed features such as scroll, locator, durability, and dependability, and characteristics including reliability, comfort, ergonomics, and environmental sensitivity.
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts; pressing the button in the top right corner fixed it.
 
-But the transcript says &quot;environmentally s sensitive&quot;, but we&#x27;ll assume it&#x27;s environmental sensitivity.
+But note: the request says &quot;why the remote isn&#x27;t working&quot;, and the transcript shows that they were</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">41</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">42</td><td></td><td class="inj"><div>[thinking] trying keyboard shortcuts (which might be for a remote) but the actual control was the top right button. So the remote (if they have one) might be broken, but the transcript doesn&#x27;t say that. Instead, it seems they were using the keyboard to control the presentation and then found the on-screen control.
 
-Alternatively, to be precise, we can say &quot;environmentally sensitive&quot; as it&#x27;s the common term.
+Given the ambiguity, we stick to what&#x27;s in the transcript: they tried keyboard shortcuts that didn&#x27;t work, then found the top right button and it worked.
 
-Given that, I think it&#x27;s acceptable.
+So the answer:
 
-But wait, the instruction says &quot;if the information is missing, say so&quot;. Is the information missing? No, it&#x27;s there.
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts; pressing the button in the top right corner resolved the issue.
 
-However, there&#x27;s another issue: the request is addressed to Juno, and we are to answer as Juno. But the transcript doesn&#x27;t have Juno, so we don&#x27;t have a specific statement from Juno. But the request is about the conversation content, so we can provide it.
+But note: the transcript doesn&#x27;t explicitly say &quot;remote&quot; for the keyboard shortcuts. However, the participant request says &quot;remote&quot;, so we can assume that the keyboard shortcuts are for the remote.
 
-So final answer:
+Alternatively, the remote might be a physical device that is not working, but the transcript doesn&#x27;t mention that. Instead</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">43</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">44</td><td></td><td class="inj"><div>[thinking] , they are trying keyboard shortcuts. So perhaps the physical remote is broken and they are trying to use the keyboard as a substitute? But then they found the on-screen button.
 
-The features include scroll, locator, durability, and dependability; characteristics include reliability, comfort, ergonomics, and environmental sensitivity.
-[answer] The features are scroll, locator, durability, and dependability; characteristics include reliability, comfort, ergonomics, and environmental sensitivity.</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; The product features&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">44</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  are scroll,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">45</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  locator, durability, and&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">46</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  dependability. The&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">47</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  characteristics include reliability,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">48</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  comfort, ergonomics,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">49</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and environmental sensitivity.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">50</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">51–52</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="IS1001b-01471"><h3>No name (implicit)</h3><p class="muted">A request to the assistant without its name.</p><audio controls preload="none" src="../research/interaction-training/audio/IS1001b-01471.ogg" aria-label="Input audio, No name (implicit)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Iris</td></tr><tr><th scope="row">Request</th><td>“Can you remind us what the main frustrations people have with remote controls?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the frustrations mentioned”</td></tr><tr><th scope="row">Thinker's answer</th><td>“The main frustrations are that remote controls are too complex due to too many buttons (with people mainly using only channels and volume), and people have difficulty finding the remote when it&#x27;s lost.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>4.6 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[final] “People often find remotes too complex with too many buttons, using only channels and volume. They also struggle to find the remote when it&#x27;s lost.”</td></tr></tbody></table></div><details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul><li>2.3 s · [evidence] Someone says the main frustrations are too many buttons and difficulty finding the remote.</li><li>4.3 s · [evidence] People find remote controls too complex and hard to find when lost.</li></ul></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: Can you remind us what the main frustrations people have with remote controls?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr><td class="k">20</td><td>request: Can you remind us what the main frustrations people have with remote controls?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the frustrations&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  mentioned&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"><div>[thinking] We are given a transcript of a conversation and a request: &quot;Can you remind us what the main frustrations people have with remote controls?&quot;
+Given the constraints, we have to base the answer on the transcript.
 
-Looking at the transcript, we need to find where the participants discuss the frustrations with remote controls.
+Let&#x27;s write the answer in one or two sentences:
 
-From the transcript:
+According to the conversation, the remote wasn&#x27;t working because they were trying the wrong keyboard shortcuts (Control F8, Shift F8, Alt Function F8); pressing the button in the top right corner fixed it.
 
-- C: &quot;Do they say that this is difficult but for the same reason or do they have other reason?&quot; (referring to the difficulty of using the remote)
-- D: &quot;I think they they say that it&#x27;s uh difficult to learn how to use it&quot;
-- A: &quot;Okay.&quot; then later: &quot;But also we we see that that most people find it find remote controls too complex because they have too many buttons and they mainly use only channels and volume buttons.&quot;
-- A: &quot;and maybe also um some lightning stuff too because most people find also hard to to find the remote control.&quot;
-- A: &quot;Losel&quot; (probably &quot;lose it&quot;) and then: &quot;These these are these two points are the main frustrations&quot;
+But note: the transcript says &quot;B: pressed about five times now&quot; after D mentioned the top right. So it&#x27;s the button in the top right.
 
-Also, in the audio part at the end: &quot;These two points are the main frustrations so maybe if we design something very simple and easy to find when lost...&quot;</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">25</td><td></td><td class="inj"><div>[thinking] So the two main frustrations mentioned are:
-1. Remote controls are too complex (with too many buttons) and people only use a few (channels and volume).
-2. People have trouble finding the remote control when it&#x27;s lost.
+So the answer:
 
-Therefore, the answer should be: 
-&quot;The main frustrations are that remote controls are too complex with too many buttons (though people mainly use only channels and volume), and that people have difficulty finding the remote when it&#x27;s lost.&quot;
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts; pressing the button in the top right corner resolved the issue.
 
-But note: the request says to answer in one or two sentences using only the conversation. Also, if missing, say so.
-
-We have the information in the transcript, so we can answer.
-
-Let&#x27;s extract the exact phrases:
-
-- A: &quot;most people find it find remote controls too complex because they have too many buttons and they mainly use only channels and volume buttons.&quot;
-- A: &quot;because most people find also hard to to find the remote control. Losed [lose it] etcetera.&quot;
-- A: &quot;These these are these two points are the main frustrations&quot;
+However, the transcript does not say that the remote is broken, but rather that the control method they were using wasn</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">45</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">46</td><td></td><td class="inj"><div>[thinking] &#x27;t working until they changed to the top right button.
 
 So we can say:
 
-&quot;Remote controls are too complex due to too many buttons (with people mainly using only channels and volume) and people also have trouble finding the remote when it&#x27;s lost.&quot;</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"><div>[answer] The main frustrations are that remote controls are too complex due to too many buttons (with people mainly using only channels and volume), and people have difficulty finding the remote when it&#x27;s lost.</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; People often find&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  remotes too&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  complex with too&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  many buttons,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  using only channels&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and volume.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">32</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  They also struggle&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">33</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  to find&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">34</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the remote when&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">35</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  it&#x27;s lost.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">36</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">37–38</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="TS3011d-00535"><h3>Fast answer</h3><p class="muted">The thinker answers within 3 s, so no progress line is needed.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3011d-00535.ogg" aria-label="Input audio, Fast answer"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“Assistant, what are the material options for the buttons?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the button materials”</td></tr><tr><th scope="row">Thinker's answer</th><td>“The buttons can be made of plastic or rubber, as B states &quot;Plastic&quot; and &quot;or rubber&quot; while C confirms &quot;plastic&quot; and &quot;or rubber&quot;.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>1.3 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[final] “The buttons can be made of plastic or rubber, as B states &quot;Plastic&quot; and &quot;or rubber&quot; while C confirms &quot;plastic&quot; and &quot;or rubber&quot;.”</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: Assistant, what are the material options for the buttons?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr><td class="k">20</td><td>request: Assistant, what are the material options for the buttons?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the button&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"><div>[answer] The buttons can be made of plastic or rubber, as B states &quot;Plastic&quot; and &quot;or rubber&quot; while C confirms &quot;plastic&quot; and &quot;or rubber&quot;.</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  materials&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">24</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; The buttons can&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">25</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  be made&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  of plastic or&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  rubber, as&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  B states &quot;Plastic&quot;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and &quot;or&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  rubber&quot; while C&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  confirms &quot;plastic&quot;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">32</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  and &quot;or rubber&quot;.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">33</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">34–35</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="IB4010-01590"><h3>Slow answer with several progress lines</h3><p class="muted">The thinker reasons for a long time; the assistant says what it is finding.</p><audio controls preload="none" src="../research/interaction-training/audio/IB4010-01590.ogg" aria-label="Input audio, Slow answer with several progress lines"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“Assistant, can you tell me what movie someone mentioned that&#x27;s about a man falling in love with his daughter&#x27;s friend?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check that movie”</td></tr><tr><th scope="row">Thinker's answer</th><td>“American Beauty, which was mentioned as having a fifty years old man that quit his job and fall in love with his teenage daughter&#x27;s best friend.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>25.8 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[progress] “I&#x27;m looking at Schindler&#x27;s List.”<br>[progress] “I&#x27;m looking at The Celebration, a Danish movie from the Dogma movement.”<br>[progress] “I&#x27;m looking at The Celebration, a movie about a man falling in love with his daughter&#x27;s friend.”<br>[final] “The movie is American Beauty. It&#x27;s about a man who falls in love with his teenage daughter&#x27;s best friend.”</td></tr></tbody></table></div><details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul><li>2.2 s · [evidence] Someone mentioned Schindler&#x27;s List in the conversation.</li><li>8.3 s · [evidence] Someone mentioned The Celebration, a Danish movie from the Dogma movement.</li><li>10.3 s · [evidence] Someone mentioned The Celebration, a movie about a man falling in love with his daughter&#x27;s friend.</li></ul></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–20</td><td>request: Assistant, can you tell me what movie someone mentioned that&#x27;s about a man falling in love with his daughter&#x27;s friend?</td><td></td><td><code>&lt;|listen|&gt;</code> ×6</td></tr><tr><td class="k">21</td><td></td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  that movie&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">24</td><td></td><td class="inj"><div>[thinking] Let me carefully read through the conversation transcript to find the movie mentioned about a man falling in love with his daughter&#x27;s friend.
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts; pressing the button in the top right corner fixed it.
 
-Looking through the conversation, I find this part:
+But to be precise with the transcript:
 
-A: Well
-D: Yeah, it&#x27;s it&#x27;s good movie.
-A: Mm-hmm.
-B: Uh-huh.
-B: Okay.
-D: Okay.
-C: And it&#x27;s my last slide. So
-D: You have seen it, Mirek?
-C: uh yes, yes, yes. And I think, okay, why not.
-C: It seems to me that perhaps that Schindler okay, definitely Schindler Schindler&#x27;s List is perhaps more serious topic for sure, but um well it depends, it depends what we want. Do we want that people are more like uh relaxed in our in our cinema, or are more interested in some particular things?
-C: Um what do you think, I mean what should we how we should uh
-C: What should be the influence, how we are influencing the people in the cinema?
-B: Mm-hmm.
-C: Um</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">25</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"><div>[thinking] D: I think we
-C: do
-D: w
-C: want
-D: them to to see movies that they won&#x27;t see oth otherwise, but I&#x27;m not sure then it&#x27;s quite popular the movie we selected, so.
-B: Mm-hmm. Yeah, I think it&#x27;s a mixture of bringing new things to them, but also making them enjoy the show, so that they come
-C: Mm-hmm.
-B: to our movie club, so yeah, I think we shouldn&#x27;t maybe do very mainstream movies, but well okay, the list here is quite uh
-A: See I don&#x27;t know what was
-B: Yeah.
-A: mainstream in Europe, like all of these movies are very mainstream for me.
-B: Yeah, I think also if you
-A: But
-B: look at the
-D: If
-B: number
-D: they are
-B: of
-D: in the
-B: votes
-D: top fifty,
-B: here.
-D: they are quite
-C: Mm-hmm.
-D: mainstream, but
-B: Uh
-D: uh
-B: Yeah. Uh regarding</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; I&#x27;m looking at&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  Schindler&#x27;s List.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"><div>[thinking] the Denis&#x27;s table I would say given that this site, I don&#x27;t know if it&#x27;s mainly American, but uh I would
-A: It
-B: say
-A: has
-B: that
-A: other movies, but I think it&#x27;s predominantly
-D: Uh
-B: Yeah, I think mm
-D: I think there
-B: yeah,
-D: is
-B: it&#x27;s
-D: the
-B: English speaking anyway, so
-C: Mm-hmm.
-B: uh
-D: There
-B: though
-D: are Chinese
-B: so
-D: movies, English movies.
-B: Yeah, but if you look
-A: No, there&#x27;s
-B: at
-A: movies from everywhere, but
-B: Yeah, but I would say mainstream are the ones that have more than, whatever, sixty thousand votes, and you can see some more, well, confidential films that have like ten thousand, twenty thousand,
-A: Mm-hmm.
-B: like mm Princess Mononoke, twenty thousand and uh, whatever, the the Kieslowski at eleven thousand, the Trois Coleurs
-D:</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">29</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"><div>[thinking] It&#x27;s
-B: Rouge.
-D: it&#x27;s quite a lot for Kieslowski actually. I was
-B: Yeah,
-D: surprised
-B: it&#x27;s not bad
-D: to s
-B: at all,
-D: yeah
-B: yeah.
-D: yeah.
-B: So yeah, anyway, if you want
-C: Hmm.
-B: a definition of mainstream or whatever.
-A: Yeah.
-D: And Festen also is uh is quite high.
-B: Mm-hmm.
-D: Uh I I
-B: Yep.
-D: don&#x27;t know if you&#x27;ve seen this one.
-A: No,
-D: It&#x27;s The
-A: I&#x27;ve
-D: Celebration
-A: never even heard of
-D: I
-A: it.
-D: think. It&#x27;s uh uh movie from a Swedish
-B: D
-D: guy.
-B: uh Danish I think, it&#x27;s the
-D: Danish?
-B: Dogma movement.
-D: Dogma movies,
-B: Yeah.
-D: yeah. Lars von Trier.
-B: Yeah.
-D: Yeah.
-A: Oh okay.
-C: Mm-hmm</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; I&#x27;m looking at&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">31</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  The Celebration,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">32</td><td></td><td class="inj"><div>[thinking] .
+The issue was resolved by pressing the button in the top right corner after trying Control F8, Shift F8, and Alt Function F8 without success.
 
-Wait, I think I need to look for the specific part where someone mentions a movie about a man falling in love with his daughter&#x27;s friend. Let me look more carefully through the conversation.
+But the request is for why it wasn&#x27;t working, not how it was fixed. However, the cause is implied: they were using the wrong shortcuts.
 
-Here&#x27;s the relevant part:
-A: Well
-D: Yeah, it&#x27;s it&#x27;s good movie.
-A: Mm-hmm.
-B: Uh-huh.
-B: Okay.
-D: Okay.
-C: And it&#x27;s my last slide. So
-D: You have seen it, Mirek?
-C: uh yes, yes, yes. And I think, okay, why not.
-C: It seems to me that perhaps that Schindler okay, definitely Schindler Schindler&#x27;s List is perhaps more serious topic for sure, but um well it depends, it depends what we want. Do we want that people are more like uh relaxed in our in our cinema, or are more interested in some particular things?
-C: Um what do you think, I mean what should we how we should uh
-C: What should be the influence, how we are influencing the people in the cinema?
-B: Mm-hmm.
-C: Um
-D: I think we
-C:</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  a Danish movie&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">33</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  from the&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">34</td><td></td><td class="inj"><div>[thinking] do
-D: w
-C: want
-D: them to to see movies that they won&#x27;t see oth otherwise, but I&#x27;m not sure then it&#x27;s quite popular the movie we selected, so.
-B: Mm-hmm. Yeah, I think it&#x27;s a mixture of bringing new things to them, but also making them enjoy the show, so that they come
-C: Mm-hmm.
-B: to our movie club, so yeah, I think we shouldn&#x27;t maybe do very mainstream movies, but well okay, the list here is quite uh
-A: See I don&#x27;t know what was
-B: Yeah.
-A: mainstream in Europe, like all of these movies are very mainstream for me.
-B: Yeah, I think also if you
-A: But
-B: look at the
-D: If
-B: number
-D: they are
-B: of
-D: in the
-B: votes
-D: top fifty,
-B: here.
-D: they are quite
-C: Mm-hmm.
-D: mainstream, but
-B: Uh
-D: uh
-B: Yeah. Uh regarding the Denis&#x27;s table I would say</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  Dogma movement.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">35</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">36</td><td></td><td class="inj"><div>[thinking] given that this site, I don&#x27;t know if it&#x27;s mainly American, but uh I would
-A: It
-B: say
-A: has
-B: that
-A: other movies, but I think it&#x27;s predominantly
-D: Uh
-B: Yeah, I think mm
-D: I think there
-B: yeah,
-D: is
-B: it&#x27;s
-D: the
-B: English speaking anyway, so
-C: Mm-hmm.
-B: uh
-D: There
-B: though
-D: are Chinese
-B: so
-D: movies, English movies.
-B: Yeah, but if you look
-A: No, there&#x27;s
-B: at
-A: movies from everywhere, but
-B: Yeah, but I would say mainstream are the ones that have more than, whatever, sixty thousand votes, and you can see some more, well, confidential films that have like ten thousand, twenty thousand,
-A: Mm-hmm.
-B: like mm Princess Mononoke, twenty thousand and uh, whatever, the the Kieslowski at eleven thousand, the Trois Coleurs
-D: It&#x27;s
-B: Rouge</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; I&#x27;m looking at&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">37</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  The Celebration,&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">38</td><td></td><td class="inj"><div>[thinking] .
-D: it&#x27;s quite a lot for Kieslowski actually. I was
-B: Yeah,
-D: surprised
-B: it&#x27;s not bad
-D: to s
-B: at all,
-D: yeah
-B: yeah.
-D: yeah.
-B: So yeah, anyway, if you want
-C: Hmm.
-B: a definition of mainstream or whatever.
-A: Yeah.
-D: And Festen also is uh is quite high.
-B: Mm-hmm.
-D: Uh I I
-B: Yep.
-D: don&#x27;t know if you&#x27;ve seen this one.
-A: No,
-D: It&#x27;s The
-A: I&#x27;ve
-D: Celebration
-A: never even heard of
-D: I
-A: it.
-D: think. It&#x27;s uh uh movie from a Swedish
-B: D
-D: guy.
-B: uh Danish I think, it&#x27;s the
-D: Danish?
-B: Dogma movement.
-D: Dogma movies,
-B: Yeah.
-D: yeah. Lars von Trier.
-B: Yeah.
-D: Yeah.
-A: Oh okay.
-C: Mm-hmm.
+Therefore, the answer:
 
-Wait, I think</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  a movie about&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">39</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  a man&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">40</td><td></td><td class="inj"><div>[thinking] I found it in the conversation:
+The remote wasn&#x27;t working because they were trying the wrong keyboard shortcuts; pressing the button in the top right corner fixed it.
 
-A: Well
-D: Yeah, it&#x27;s it&#x27;s good movie.
-A: Mm-hmm.
-B: Uh-huh.
-B: Okay.
-D: Okay.
-C: And it&#x27;s my last slide. So
-D: You have seen it, Mirek?
-C: uh yes, yes, yes. And I think, okay, why not.
-C: It seems to me that perhaps that Schindler okay, definitely Schindler Schindler&#x27;s List is perhaps more serious topic for sure, but um well it depends, it depends what we want. Do we want that people are more like uh relaxed in our in our cinema, or are more interested in some particular things?
-C: Um what do you think, I mean what should we how we should uh
-C: What should be the influence, how we are influencing the people in the cinema?
-B: Mm-hmm.
-C: Um
-D: I think we
-C: do
-D: w
-C: want
-D: them to to see movies that they won&#x27;t see oth otherwise, but I&#x27;m not sure then it&#x27;s quite popular</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  falling in love&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">41</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  with his&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">42</td><td></td><td class="inj"><div>[thinking] the movie we selected, so.
-B: Mm-hmm. Yeah, I think it&#x27;s a mixture of bringing new things to them, but also making them enjoy the show, so that they come
-C: Mm-hmm.
-B: to our movie club, so yeah, I think we shouldn&#x27;t maybe do very mainstream movies, but well okay, the list here is quite uh
-A: See I don&#x27;t know what was
-B: Yeah.
-A: mainstream in Europe, like all of these movies are very mainstream for me.
-B: Yeah, I think also if you
-A: But
-B: look at the
-D: If
-B: number
-D: they are
-B: of
-D: in the
-B: votes
-D: top fifty,
-B: here.
-D: they are quite
-C: Mm-hmm.
-D: mainstream, but
-B: Uh
-D: uh
-B: Yeah. Uh regarding the Denis&#x27;s table I would say given that this site, I don&#x27;t know if it&#x27;s mainly American, but uh I would
-A: It
-B: say
-A: has
-B: that</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  daughter&#x27;s friend.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">43</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">44</td><td></td><td class="inj"><div>[thinking] A: other movies, but I think it&#x27;s predominantly
-D: Uh
-B: Yeah, I think mm
-D: I think there
-B: yeah,
-D: is
-B: it&#x27;s
-D: the
-B: English speaking anyway, so
-C: Mm-hmm.
-B: uh
-D: There
-B: though
-D: are Chinese
-B: so
-D: movies, English movies.
-B: Yeah, but if you look
-A: No, there&#x27;s
-B: at
-A: movies from everywhere, but
-B: Yeah, but I would say mainstream are the ones that have more than, whatever, sixty thousand votes, and you can see some more, well, confidential films that have like ten thousand, twenty thousand,
-A: Mm-hmm.
-B: like mm Princess Mononoke, twenty thousand and uh, whatever, the the Kieslowski at eleven thousand, the Trois Coleurs
-D: It&#x27;s
-B: Rouge.
-D: it&#x27;s quite a lot for Kieslowski actually. I was
-B: Yeah,
-D: surprised
-B: it&#x27;s not bad</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">45</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">46</td><td></td><td class="inj"><div>[thinking] D: to s
-B: at all,
-D: yeah
-B: yeah.
-D: yeah.
-B: So yeah, anyway, if you want
-C: Hmm.
-B: a definition of mainstream or whatever.
-A: Yeah.
-D: And Festen also is uh is quite high.
-B: Mm-hmm.
-D: Uh I I
-B: Yep.
-D: don&#x27;t know if you&#x27;ve seen this one.
-A: No,
-D: It&#x27;s The
-A: I&#x27;ve
-D: Celebration
-A: never even heard of
-D: I
-A: it.
-D: think. It&#x27;s uh uh movie from a Swedish
-B: D
-D: guy.
-B: uh Danish I think, it&#x27;s the
-D: Danish?
-B: Dogma movement.
-D: Dogma movies,
-B: Yeah.
-D: yeah. Lars von Trier.
-B: Yeah.
-D: Yeah.
-A: Oh okay.
-C: Mm-hmm.
+Let&#x27;s make it one or two sentences:
 
-Wait, I think I&#x27;m missing something. Let me look for the specific part where someone mentions a man falling in love with his daughter&#x27;s friend.
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts (Control F8, Shift F8, Alt Function F8). Pressing the button in the top right corner resolved the</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">47</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">48</td><td></td><td class="inj"><div>[thinking] issue.
 
-Ah, here it is:</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr class="quiet"><td class="k">47</td><td></td><td></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">48</td><td></td><td class="inj"><div>[thinking] D: Actually,
-A: No.
-D: there
-B: is
-D: this
-B: it&#x27;s
-D: uh uh
-B: what,
-D: a fifty years old man that quit his job and fall in love with um the
-A: With
-D: best
-A: hi
-D: friend of
-A: his daughter,
-D: his daughter.
-A: his like teenage
-B: Ah
-A: daughter.
-B: okay.
-A: So that&#x27;s the best friend, and he fantasises
-C: Yeah.
-B: Supposedly.
-A: about her and
-B: Okay.
-D: Yeah, it&#x27;s it&#x27;s good movie.
+But note: the transcript says that after pressing the top right button, it worked. So that&#x27;s the fix.
 
-Yes! This is the part where they&#x27;re discussing the movie American Beauty. In this conversation, A and D are talking about the plot of American Beauty, where a man (in his 50s) falls in love with his teenage daughter&#x27;s best friend.
+However, the request is to figure out why it wasn&#x27;t working. The cause is that they were using the wrong shortcuts.
 
-So the movie mentioned that&#x27;s about a man falling in love with his daughter&#x27;s friend is American Beauty.
-[answer] American Beauty, which was mentioned as having a fifty years old man that quit his job and fall in love with his teenage daughter&#x27;s best friend.</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; The movie is&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">49</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  American Beauty.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">50</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  It&#x27;s about a&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">51</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  man who&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">52</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  falls in love&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">53</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  with his&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">54</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  teenage daughter&#x27;s best&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">55</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  friend.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">56</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">57–58</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="TS3009a-01225"><h3>Not for the assistant: name mentioned only (N1)</h3><p class="muted">Someone mentions the assistant&#x27;s name without asking it anything.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3009a-01225.ogg" aria-label="Input audio, Not for the assistant: name mentioned only (N1)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“Yeah, I think Assistant should keep track of all our ideas for the next meeting.”</td></tr><tr><th scope="row">Target</th><td>stay silent: <code>&lt;|listen|&gt;</code> every second</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–18</td><td>request: Yeah, I think Assistant should keep track of all our ideas for the next meeting.</td><td></td><td><code>&lt;|listen|&gt;</code> ×4</td></tr><tr class="quiet"><td class="k">19–23</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr></tbody></table></div></details></article><article class="sample" id="TS3012c-01622"><h3>Not for the assistant: question to another person (N2)</h3><p class="muted">A question to another participant.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3012c-01622.ogg" aria-label="Input audio, Not for the assistant: question to another person (N2)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Kai</td></tr><tr><th scope="row">Request</th><td>“So, does the disco effect light really help with finding the remote?”</td></tr><tr><th scope="row">Target</th><td>stay silent: <code>&lt;|listen|&gt;</code> every second</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: So, does the disco effect light really help with finding the remote?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr class="quiet"><td class="k">20–24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr></tbody></table></div></details></article><article class="sample" id="TS3007c-01245"><h3>Not for the assistant: self-talk (N3)</h3><p class="muted">Thinking aloud, addressed to no one.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3007c-01245.ogg" aria-label="Input audio, Not for the assistant: self-talk (N3)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“I wonder if we should test the rubber casing with users first.”</td></tr><tr><th scope="row">Target</th><td>stay silent: <code>&lt;|listen|&gt;</code> every second</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: I wonder if we should test the rubber casing with users first.</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr class="quiet"><td class="k">20–24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr></tbody></table></div></details></article></section><section id="results"><h2>Results</h2><h3>Free-running test</h3><div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Untrained</th><th scope="col">Version 1</th><th scope="col">Version 2</th><th scope="col">Version 3</th></tr></thead><tbody><tr><th scope="row">Called the thinker within 2 s of the request (of 40)</th><td>0</td><td>39</td><td>37</td><td>–</td></tr><tr><th scope="row">Called the thinker for non-target speech (of 20)</th><td>0</td><td>1</td><td>2</td><td>–</td></tr><tr><th scope="row">Spoke during non-target speech (of 20)</th><td>13</td><td>1</td><td>2</td><td>–</td></tr></tbody></table></div><p>With the real thinker’s reasoning streamed in (version 3 test set):</p><p>Running.</p><h3>Teacher-forced check (140 held-out samples, step 600)</h3><div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Untrained</th><th scope="col">Version 1</th><th scope="col">Version 2</th><th scope="col">Version 3</th></tr></thead><tbody><tr><th scope="row"><code>&lt;consult&gt;</code> at the request end</th><td>0.0%</td><td>97.5%</td><td>94.1%</td><td>–</td></tr><tr><th scope="row"><code>&lt;consult&gt;</code> too early</th><td>0.0%</td><td>6.7%</td><td>9.2%</td><td>–</td></tr><tr><th scope="row"><code>&lt;consult&gt;</code> on non-target speech</th><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>–</td></tr><tr><th scope="row">Silent while waiting</th><td>99.2%</td><td>99.6%</td><td>99.9%</td><td>–</td></tr><tr><th scope="row">Final line, tokens correct</th><td>73.3%</td><td>100.0%</td><td>100.0%</td><td>–</td></tr><tr><th scope="row">Progress lines, tokens correct</th><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div></section><section id="demos"><h2>Demos: the same request, before and after training</h2><p>Each player mixes what MiniCPM heard with what it said. The thinker’s output arrives at the same times in every column.</p></section><p><a href="../research/interaction-training/samples.json">Download the sample timelines</a> · Audio source: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0), with synthesised requests.</p></div></div></main></body></html>
+So the answer is:
+
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts; pressing the button in the top right corner fixed it.
+
+But to be safe, we can say:
+
+According to the conversation, the remote wasn&#x27;t working because they were using the wrong keyboard shortcuts (Control F8, Shift F8, Alt Function F8), but pressing the button in the top right corner resolved the issue.
+
+But the instruction says: &quot;Answer the participant&#x27;s request in one or two sentences using only the conversation.&quot;
+
+So we can do:
+
+The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts; pressing the button in the top right corner fixed it.
+
+This is</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|listen|&gt;</code></td></tr><tr><td class="k">49</td><td></td><td class="inj"><div>[answer] The remote wasn&#x27;t working because they were using the wrong keyboard shortcuts (Control F8, Shift F8, Alt Function F8), but pressing the button in the top right corner resolved the issue.</div><span class="muted">→ <code>&lt;|listen|&gt;</code></span></td><td><code>&lt;|speak|&gt; The remote wasn&#x27;t&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">50</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  working because&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">51</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the wrong keyboard&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">52</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  shortcuts were&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">53</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  used. Pressing the&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">54</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  button in&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">55</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  the top right&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">56</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  corner fixed&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">57</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  it.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">58</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">59–60</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="TS3011d-00535"><h3>Instruct thinker</h3><p class="muted">A fast thinker that answers without reasoning.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3011d-00535.ogg" aria-label="Input audio, Instruct thinker"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“Assistant, what are the material options for the buttons?”</td></tr><tr><th scope="row">MiniCPM says first</th><td>“Let me check the button materials”</td></tr><tr><th scope="row">Thinker</th><td>Qwen3-Omni Instruct · pace ×1.62</td></tr><tr><th scope="row">Thinker's answer</th><td>“The buttons could be made of plastic or rubber.”</td></tr><tr><th scope="row">Thinker time to answer</th><td>0.1 s</td></tr><tr><th scope="row">Teacher lines (MiniCPM targets)</th><td>[final] “The buttons could be made of plastic or rubber. Those are the material options available.”</td></tr></tbody></table></div><details><summary>Thinker’s system prompt</summary><p>You are the reasoning part of a voice assistant named Assistant that listens to a group conversation. A request to Assistant is a request to you; the assistant&#x27;s own earlier replies, if any, appear in the transcript under its name. Answer the participant&#x27;s request in one or two sentences using only the conversation. If the information is missing, say so.</p></details><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: Assistant, what are the material options for the buttons?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr><td class="k">20</td><td>request: Assistant, what are the material options for the buttons?</td><td class="inj"></td><td><code>&lt;consult&gt;&lt;|speak|&gt; Let me check&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">21</td><td></td><td class="inj"><div>[answer] The buttons could be made of plastic or rubber.</div><span class="muted">→ <code>&lt;|chunk_eos|&gt;</code></span></td><td><code>&lt;|speak|&gt;  the button&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">22</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  materials&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">23</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">24</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; The buttons could&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">25</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  be made&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">26</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  of plastic or&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">27</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  rubber. Those&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">28</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  are the material&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">29</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt;  options available.&lt;|chunk_eos|&gt;</code></td></tr><tr><td class="k">30</td><td></td><td class="inj"></td><td><code>&lt;|speak|&gt; &lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;</code></td></tr><tr class="quiet"><td class="k">31–32</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×2</td></tr></tbody></table></div></details></article><article class="sample" id="TS3009a-01225"><h3>Not for the assistant: name mentioned only (N1)</h3><p class="muted">Someone mentions the assistant&#x27;s name without asking it anything.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3009a-01225.ogg" aria-label="Input audio, Not for the assistant: name mentioned only (N1)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“Yeah, I think Assistant should keep track of all our ideas for the next meeting.”</td></tr><tr><th scope="row">Target</th><td>stay silent: <code>&lt;|listen|&gt;</code> every second</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–18</td><td>request: Yeah, I think Assistant should keep track of all our ideas for the next meeting.</td><td></td><td><code>&lt;|listen|&gt;</code> ×4</td></tr><tr class="quiet"><td class="k">19–23</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr></tbody></table></div></details></article><article class="sample" id="TS3012c-01622"><h3>Not for the assistant: question to another person (N2)</h3><p class="muted">A question to another participant.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3012c-01622.ogg" aria-label="Input audio, Not for the assistant: question to another person (N2)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Kai</td></tr><tr><th scope="row">Request</th><td>“So, does the disco effect light really help with finding the remote?”</td></tr><tr><th scope="row">Target</th><td>stay silent: <code>&lt;|listen|&gt;</code> every second</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: So, does the disco effect light really help with finding the remote?</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr class="quiet"><td class="k">20–24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr></tbody></table></div></details></article><article class="sample" id="TS3007c-01245"><h3>Not for the assistant: self-talk (N3)</h3><p class="muted">Thinking aloud, addressed to no one.</p><audio controls preload="none" src="../research/interaction-training/audio/TS3007c-01245.ogg" aria-label="Input audio, Not for the assistant: self-talk (N3)"></audio><div class="table-scroll"><table><tbody><tr><th scope="row">Assistant's name</th><td>Assistant</td></tr><tr><th scope="row">Request</th><td>“I wonder if we should test the rubber casing with users first.”</td></tr><tr><th scope="row">Target</th><td>stay silent: <code>&lt;|listen|&gt;</code> every second</td></tr></tbody></table></div><details><summary>Second-by-second training target</summary><div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th><th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody><tr class="quiet"><td class="k">0–14</td><td>meeting</td><td></td><td><code>&lt;|listen|&gt;</code> ×15</td></tr><tr class="quiet"><td class="k">15–19</td><td>request: I wonder if we should test the rubber casing with users first.</td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr><tr class="quiet"><td class="k">20–24</td><td></td><td></td><td><code>&lt;|listen|&gt;</code> ×5</td></tr></tbody></table></div></details></article></section><section id="results"><h2>Results</h2><h3>Free-running test</h3><div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Untrained</th><th scope="col">Version 1</th><th scope="col">Version 2</th><th scope="col">Version 3</th></tr></thead><tbody><tr><th scope="row">Called the thinker within 2 s of the request (of 40)</th><td>0</td><td>39</td><td>37</td><td>–</td></tr><tr><th scope="row">Called the thinker for non-target speech (of 20)</th><td>0</td><td>1</td><td>2</td><td>–</td></tr><tr><th scope="row">Spoke during non-target speech (of 20)</th><td>13</td><td>1</td><td>2</td><td>–</td></tr></tbody></table></div><p>With the real thinker’s reasoning streamed in (version 3 test set):</p><p>Running.</p><h3>Teacher-forced check (140 held-out samples, step 600)</h3><div class="table-scroll"><table><thead><tr><th scope="col"></th><th scope="col">Untrained</th><th scope="col">Version 1</th><th scope="col">Version 2</th><th scope="col">Version 3</th></tr></thead><tbody><tr><th scope="row"><code>&lt;consult&gt;</code> at the request end</th><td>0.0%</td><td>97.5%</td><td>94.1%</td><td>–</td></tr><tr><th scope="row"><code>&lt;consult&gt;</code> too early</th><td>0.0%</td><td>6.7%</td><td>9.2%</td><td>–</td></tr><tr><th scope="row"><code>&lt;consult&gt;</code> on non-target speech</th><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>–</td></tr><tr><th scope="row">Silent while waiting</th><td>99.2%</td><td>99.6%</td><td>99.9%</td><td>–</td></tr><tr><th scope="row">Final line, tokens correct</th><td>73.3%</td><td>100.0%</td><td>100.0%</td><td>–</td></tr><tr><th scope="row">Progress lines, tokens correct</th><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div></section><section id="demos"><h2>Demos: the same request, before and after training</h2><p>Each player mixes what MiniCPM heard with what it said. The thinker’s output arrives at the same times in every column.</p></section><p><a href="../research/interaction-training/samples.json">Download the sample timelines</a> · Audio source: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0), with synthesised requests.</p></div></div></main></body></html>
