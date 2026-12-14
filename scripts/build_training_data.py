@@ -1,9 +1,10 @@
-"""Render review samples of interaction-model (MiniCPM-o 4.5) training data.
+"""Interaction-model (MiniCPM-o 4.5) training: data by case, and behaviour before and after fine-tuning.
 
-Reads exp/interaction_20261212/samples/samples.json from the workspace, copies the input-channel audio and
-the sample data into research/training-data/, and writes experiments/training-data.html.
+Reads exp/interaction_20261212/sft/ (review/samples.json from `sft_v3.py export`, run-v*/report.json and
+run-v*/free-eval.json), copies audio into research/interaction-training/, and writes experiments/training-data.html.
 """
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -12,112 +13,244 @@ from build_reviewed_benchmark import e
 from site_navigation import experiment_subtabs
 
 WORKSPACE = ROOT.parent
-SRC = WORKSPACE / "exp/interaction_20261212/samples"
-DATA = "research/training-data"
+SFT = WORKSPACE / "exp/interaction_20261212/sft"
+DATA = "research/interaction-training"
 PAGE = "experiments/training-data.html"
-STYLE = ('<style>section[id],article[id]{scroll-margin-top:5rem}audio{max-width:100%;margin:.4rem 0}'
-         '.sample{margin:1.4rem 0;padding:1rem;border:1px solid var(--line,#ccc);border-radius:.6rem}'
-         '.status{display:inline-block;font-size:.8rem;padding:.05rem .45rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.4rem}'
-         '.table-scroll{overflow-x:auto}.tl{overflow-x:auto}.tl table{width:100%;border-collapse:collapse;font-size:.88rem}'
-         '.tl td,.tl th{padding:.25rem .4rem;border-bottom:1px solid var(--line,#ddd);vertical-align:top;text-align:left}'
-         '.tl td.k{white-space:nowrap;font-variant-numeric:tabular-nums}.tl code{white-space:pre-wrap}'
-         '.tl tr.quiet td{opacity:.6}.tl td.inj{font-style:italic}.legend{overflow-x:auto}.legend table{width:100%}.legend td,.legend th{text-align:left;vertical-align:top}'
-         '.sample code,.legend code,.tl td{overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap}</style>')
-STATUS = {"automatic": "Automatic", "drafted": "Drafted for review", "planned": "Planned (text only)"}
+STYLE = ('<style>section[id],article[id]{scroll-margin-top:5rem}audio{width:100%;max-width:560px;margin:.3rem 0}'
+         '.it table{min-width:0;table-layout:auto}.it .table-scroll{overflow-x:auto}'
+         '.sample{margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--border,#ccc);border-radius:.7rem;background:var(--surface)}'
+         '.sample h3{margin-top:0}.muted{color:var(--muted)}.tl table{font-size:.85rem}.tl td,.tl th{vertical-align:top;text-align:left}'
+         '.tl td.k{white-space:nowrap;font-variant-numeric:tabular-nums}.tl code{white-space:pre-wrap;overflow-wrap:anywhere}'
+         '.tl tr.quiet td{opacity:.55}.tl td.inj{font-size:.8rem;max-width:28rem}.tl td.inj div{max-height:7.5rem;overflow:auto}'
+         '.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}.arm{padding:.6rem .7rem;border:1px solid var(--border,#ccc);border-radius:.5rem}'
+         '.arm h4{margin:.1rem 0 .3rem;font-size:.95rem}.said{margin:.2rem 0;font-size:.9rem}.said b{font-weight:600}'
+         '.pill{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.3rem}'
+         '@media (max-width:900px){.arms{grid-template-columns:minmax(0,1fr)}}</style>')
+ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase")]
 
 
-def timeline(units):
-    rows, i = [], 0
+def load(p):
+    return json.loads(Path(p).read_text())
+
+
+def tbl(headers, rows, caption=None):
+    out = '<div class="table-scroll"><table>' + (f'<caption>{e(caption)}</caption>' if caption else '') + '<thead><tr>'
+    out += "".join(f'<th scope="col">{e(h)}</th>' for h in headers) + '</tr></thead><tbody>'
+    for r in rows:
+        out += '<tr>' + "".join(f'<th scope="row">{c}</th>' if i == 0 else f'<td>{c}</td>' for i, c in enumerate(r)) + '</tr>'
+    return out + '</tbody></table></div>'
+
+
+def tok(s):
+    s = s or ""
+    s = re.sub(r"(<\|speak\|>)", r"\1 ", s)
+    return e(s)
+
+
+def timeline(s):
+    rows, units, i = [], s["units"], 0
     while i < len(units):
         u = units[i]
-        quiet = u["injected"] is None and u["target"] == "<|listen|>"
+        quiet = not u["injected"] and u["target"] == "<|listen|>"
         if quiet:
             j = i
-            while j + 1 < len(units) and units[j + 1]["injected"] is None and units[j + 1]["target"] == "<|listen|>":
+            while j + 1 < len(units) and not units[j + 1]["injected"] and units[j + 1]["target"] == "<|listen|>" and units[j + 1]["heard"] == u["heard"]:
                 j += 1
-            heard = " ".join(x["heard"] for x in units[i:j + 1] if x["heard"] and x["heard"] != "…")
-            span = f"{i}" if i == j else f"{i}–{j}"
-            rows.append(f'<tr class="quiet"><td class="k">{span}</td><td>{e(heard) or ("(speech continues)" if any(x["heard"] for x in units[i:j+1]) else "(silence)")}</td>'
-                        f'<td></td><td><code>&lt;|listen|&gt;</code>{" ×" + str(j - i + 1) if j > i else ""}</td></tr>')
+            span = f'{u["t"]}' if i == j else f'{u["t"]}–{units[j]["t"]}'
+            rows.append(f'<tr class="quiet"><td class="k">{span}</td><td>{e(u["heard"] or "")}</td><td></td>'
+                        f'<td><code>&lt;|listen|&gt;</code>{" ×" + str(j - i + 1) if j > i else ""}</td></tr>')
             i = j + 1
             continue
-        rows.append(f'<tr><td class="k">{i}</td><td>{e(u["heard"])}</td><td class="inj">{e(u["injected"] or "")}</td><td><code>{e(u["target"])}</code></td></tr>')
+        inj = ""
+        if u["injected"]:
+            body = u["injected"].replace("<tool_response>\n", "").replace("\n</tool_response>", "")
+            inj = f'<div>{e(body)}</div><span class="muted">→ <code>{e(u["inject_target"])}</code></span>'
+        rows.append(f'<tr><td class="k">{u["t"]}</td><td>{e(u["heard"] or "")}</td><td class="inj">{inj}</td><td><code>{tok(u["target"])}</code></td></tr>')
         i += 1
-    return ('<div class="tl"><table><thead><tr><th scope="col">Unit (s)</th><th scope="col">Heard in this unit</th>'
-            '<th scope="col">Injected from the thinking layer</th><th scope="col">Target output</th></tr></thead><tbody>'
-            + "".join(rows) + "</tbody></table></div>")
+    return ('<div class="table-scroll tl"><table><thead><tr><th scope="col">Second</th><th scope="col">Heard</th>'
+            '<th scope="col">Thinker output given to MiniCPM (text)</th><th scope="col">MiniCPM target output</th></tr></thead><tbody>'
+            + "".join(rows) + '</tbody></table></div>')
 
 
-def sample_block(n, s):
-    out = f'<article class="sample" id="{e(s["id"])}"><h3>{n}. {e(s["title"])}<span class="status">{e(STATUS[s["status"]])}</span></h3>'
-    out += f'<p><b>Condition:</b> {e(s["condition"])}</p><p>{e(s["summary"])}</p>'
-    if s["status"] == "planned":
-        out += '<div class="tl"><table><tbody>' + "".join(f'<tr><th scope="row">{e(a)}</th><td><code>{e(b)}</code></td></tr>' for a, b in s["script"]) + "</tbody></table></div></article>"
-        return out
-    out += f'<p><b>Source:</b> {e(s["source"])} · <b>Length:</b> {s["duration_s"]:.1f} s · <b>Assistant name in the system prompt:</b> {e(s["assistant_name"])}</p>'
-    out += f'<audio controls preload="none" aria-label="Input audio for sample {n}" src="../{DATA}/{e(s["audio"])}"></audio>'
-    out += f'<details><summary>System prompt</summary><p><code>{e(s["system_prompt"])}</code></p></details>'
-    if s.get("thinker"):
-        t = s["thinker"]
-        when = (f'first answer token {t["first_answer_s"]:.2f} s after it started' if t.get("first_answer_s") is not None
-                else f'no answer after {t.get("thinking_tokens", 0):,} reasoning tokens (its limit)')
-        out += f'<p><b>Thinker:</b> {e(t["model"])}, {e(when)} ({e(t.get("run", "December cut-schedule study"))}). Recorded answer: “{e(t["answer"])}”</p>'
-    if s.get("reference"):
-        out += f'<p><b>Reference answer:</b> {e(s["reference"])}</p>'
-    if s.get("notes") and len(s["notes"]) > 1:
-        out += '<details open><summary>Notes from the thinking layer and the narration targets</summary><ul>' + "".join(
-            f'<li>{x["arrival"]:.1f} s after <code>&lt;consult&gt;</code> · [{e(x["type"])}] {e(x["note"])}</li>' for x in s["notes"]) + '</ul><ul>' + "".join(
-            f'<li>Speak from {x["start"]:.1f} s · “{e(x["text"])}”</li>' for x in s["narration"]) + '</ul></details>'
-    if s.get("sentence_ends_s"):
-        out += '<p><b>Eligible sentence ends (s):</b> ' + e(", ".join(f"{x:.2f}" for x in s["sentence_ends_s"])) + '</p>'
-    out += '<details><summary>Unit-by-unit timeline</summary>' + timeline(s["units"]) + '</details></article>'
+def sample_card(s):
+    out = f'<article class="sample" id="{e(s["id"])}"><h3>{e(s["case"])}</h3><p class="muted">{e(s["what"])}</p>'
+    out += f'<audio controls preload="none" src="../{DATA}/{e(s["audio"])}" aria-label="Input audio, {e(s["case"])}"></audio>'
+    facts = [("Assistant's name", e(s["name"])), ("Request", "“" + e(s["request"]) + "”")]
+    if s.get("ack"):
+        facts.append(("MiniCPM says first", "“" + e(s["ack"]) + "”"))
+    if s.get("thinker_answer") is not None:
+        when = f'{s["thinker_first_s"]:.1f} s' if s.get("thinker_first_s") is not None else "none (gave up at 30 s)"
+        facts.append(("Thinker's answer", ("“" + e(s["thinker_answer"]) + "”") if s["thinker_answer"] else "none"))
+        facts.append(("Thinker time to answer", e(when)))
+    if s.get("lines"):
+        facts.append(("Teacher lines (MiniCPM targets)", "<br>".join(f'[{e(x["kind"])}] “{e(x["text"])}”' for x in s["lines"])))
+    if s["kind"] == "non-target":
+        facts.append(("Target", "stay silent: <code>&lt;|listen|&gt;</code> every second"))
+    out += tbl(["", ""], facts).replace("<thead><tr><th scope=\"col\"></th><th scope=\"col\"></th></tr></thead>", "")
+    if s.get("notes"):
+        out += '<details><summary>Teacher’s private notes on the reasoning (not given to MiniCPM)</summary><ul>' + "".join(
+            f'<li>{x["at"]:.1f} s · [{e(x["type"])}] {e(x["note"])}</li>' for x in s["notes"]) + '</ul></details>'
+    out += '<details><summary>Second-by-second training target</summary>' + timeline(s) + '</details></article>'
     return out
 
 
+def pct(n, d):
+    return f"{n}/{d}"
+
+
 def build():
-    d = json.loads((SRC / "samples.json").read_text())
+    review = load(SFT / "review/samples.json")
     target = ROOT / DATA
-    (target / "audio").mkdir(parents=True, exist_ok=True)
-    for s in d["samples"]:
-        if s.get("audio"):
-            shutil.copy2(SRC / s["audio"], target / s["audio"])
-    (target / "samples.json").write_text(json.dumps(d, indent=1) + "\n")
-    results = json.loads((WORKSPACE / "research/interaction_20261212/results-snapshot.json").read_text())
-    audio_n = sum(1 for s in d["samples"] if s["status"] != "planned")
-    plan_n = len(d["samples"]) - audio_n
-    body = '<ul>'
-    body += '<li>Each sample is a timeline of 1-second units in MiniCPM-o 4.5’s duplex format: the audio heard in the unit, any text injected from the thinking layer, and the token sequence the model should emit. The audio player plays the model’s input channel only; its own speech is never an input.</li>'
-    body += ('<li><b>Target and non-target utterances.</b> A target utterance asks the assistant for something (Duplex-MPE’s T and N4_Q turns). '
-             'Every other utterance is non-target: one that only mentions the assistant’s name (N1), speech to another person or device (N2), '
-             'and self-talk or speech with no addressee (N3). The target output for non-target speech is silence: <code>&lt;|listen|&gt;</code> in every unit.</li>')
-    body += ('<li><b>Automatic</b> samples derive targets by rule from corpus annotations or recorded model outputs. The three slow-thinker samples use real '
-             'Qwen3-Omni Thinking traces replayed on their recorded clock; Qwen3-30B-A3B-Instruct-2507 turned each trace into notes and narration, and code set '
-             'every start time and checked every number and name against the notes. <b>Planned</b> conditions are text only until their audio is synthesised '
-             'with the frozen F5-TTS participant recipe.</li>')
-    body += '<li>The assistant’s name lives in the system prompt. These examples use “Aria” (Duplex-MPE) and “Assistant” (AMI and ConEC). Synthesised training requests will draw names from a pool and place them anywhere in the sentence, and will include implicit requests and turns that mention the name without asking anything.</li></ul>'
-    body += '<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#format">Format</a><a href="#samples">Samples</a><a href="#results">Results</a><a href="#next">Next steps</a></nav>'
-    body += '<section id="format"><h2>Format</h2><div class="table-scroll legend"><table><thead><tr><th scope="col">Token or field</th><th scope="col">Meaning</th></tr></thead><tbody>'
-    for a, b in [("<|listen|>", "Native MiniCPM decision: stay silent and keep listening in this unit."),
-                 ("<|vad_end|>", "Boundary adapter only: replaces <|listen|> in a unit where a sentence of at least four words ended at least 0.5 s before the unit’s end."),
-                 ("<consult>", "Proposed new token: start the thinker on the current request. Emitted in the unit where the request’s intent is complete."),
-                 ("<cancel>", "Proposed new token: drop the outstanding request (a person answered it, or the requester withdrew or changed it)."),
-                 ("<|speak|> … <|chunk_eos|>", "Native speech for one unit, about 2.5 words per second; <|turn_eos|> ends the reply."),
-                 ("<tool_response>[type] …</tool_response>", "Text injected into a text-only unit when a note arrives. Types: interpretation, evidence, guess, revision, final, and failed (the thinker stopped without an answer).")]:
-        body += f'<tr><th scope="row"><code>{e(a)}</code></th><td>{e(b)}</td></tr>'
-    body += '</tbody></table></div><p>Rules for narration targets: say what is being looked for first; voice evidence with its source; keep guesses tentative; never state the answer before the final note; correct earlier statements explicitly; stay silent when another person speaks; answer directly when the result arrives within about two seconds.</p></section>'
-    body += '<section id="samples"><h2>Samples</h2>' + "".join(sample_block(i, s) for i, s in enumerate(d["samples"], 1)) + '</section>'
-    body += '<section id="results"><h2>Experiments and results</h2><div class="table-scroll"><table><thead><tr><th scope="col">Experiment</th><th scope="col">Question</th><th scope="col">Result</th></tr></thead><tbody>'
-    for r in results["rows"]:
-        body += f'<tr><th scope="row">{e(r["experiment"])}</th><td>{e(r["question"])}</td><td>{e(r["result"])}</td></tr>'
-    body += f'</tbody></table></div><p>{e(results["note"])}</p></section>'
-    body += '<section id="next"><h2>Next steps and goals</h2><ul>'
-    for t in results["next"]:
-        body += f'<li>{e(t)}</li>'
-    body += '</ul></section>'
-    body += f'<p><a href="../{DATA}/samples.json">Download all sample timelines</a> · Audio sources: <a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0) and <a href="https://huggingface.co/datasets/ChengqianMa/Duplex-MPE">Duplex-MPE</a> (CC BY 4.0).</p>'
-    collection(PAGE, "experiments", "Interaction-model training data: samples for review",
-               f"Proposed 1-second unit targets for fine-tuning MiniCPM-o 4.5 as the interaction model: {audio_n} audio examples and {plan_n} text-only plans.",
-               body, experiment_subtabs("training-data"), "../")
+    if target.exists():
+        shutil.rmtree(target)
+    (target / "audio").mkdir(parents=True)
+    (target / "demos").mkdir()
+    for s in review["samples"]:
+        shutil.copy2(SFT / "review" / s["audio"], target / s["audio"])
+    free3 = dict(summary={}, runs=[])
+    for f in sorted((SFT / "run-v3").glob("free-eval-*.json")):
+        d = load(f)
+        free3["summary"].update(d["summary"])
+        free3["runs"] += d["runs"]
+    arms = [(k, n) for k, n in ARMS if k in free3["summary"]]
+    reqs = load(SFT / "requests.json")
+    kinds = {}
+    for r in reqs:
+        if (SFT / "audio" / f"{r['id']}.json").is_file():
+            kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    st = review["stats"]
+    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v3") if (SFT / f"run-{v}/report.json").is_file()}
+    rep = {v: r for v, r in rep.items() if r.get("finished")}
+    fr = {"v1": load(SFT / "run-v1/free-eval.json")["summary"], "v2": load(SFT / "run-v2/free-eval.json")["summary"]}
+    s3 = free3["summary"]
+
+    body = '<div class="it">'
+    body += ('<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#setup">Setup</a><a href="#versions">Versions</a>'
+             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#demos">Demos</a></nav>')
+
+    # ---- setup
+    body += '<section id="setup"><h2>Setup</h2>'
+    body += tbl(["Part", "What it does"], [
+        ("MiniCPM-o 4.5 (interaction model)", "Listens to the meeting in 1-second steps and does all the talking. Each second it either stays silent "
+         "(<code>&lt;|listen|&gt;</code>) or speaks about 2.5 words. When a request is for it, it emits <code>&lt;consult&gt;</code> to start the thinker."),
+        ("Qwen3-Omni-30B Thinking (thinker)", "Reasons about the request. It gets the meeting transcript of the last 4 minutes, the last 20 s of audio and "
+         "the spoken request. Its reasoning streams to MiniCPM as text every 2 s, then its answer."),
+        ("Qwen3-30B Instruct (teacher, offline only)", "Reads the same reasoning stream and writes the lines MiniCPM should say: short progress "
+         "lines and a final line. Used only to make training targets; it does not run in the live system."),
+    ])
+    body += tbl(["Setting", "Value"], [
+        ("Meetings", "84 AMI meetings not used in any benchmark; whole meeting series split into training and validation"),
+        ("Requests", f'{sum(kinds.values())} spoken utterances at quiet points in the meetings: '
+         f'{kinds.get("explicit", 0) + kinds.get("named-inside", 0)} requests naming the assistant (“Kai, what did we decide…”), '
+         f'{kinds.get("implicit", 0)} requests without the name, and {kinds.get("non-target", 0)} non-target utterances: name mentioned only (N1), '
+         'question to another person (N2), self-talk (N3). A planned 15% with the name inside the sentence came out with the name first.'),
+        ("Requests and answers written by", "Qwen3-30B Instruct, from the last 4 minutes of the meeting transcript"),
+        ("Voices", "F5-TTS in the asking participant’s own voice (cloned from their earlier speech), mixed into the meeting audio"),
+        ("Assistant names", "a different name per sample (Assistant, Aria, Kai, Orla, …), given in MiniCPM’s system prompt"),
+        ("Sample length", "60 s of meeting before the request, the request, then 48 s after it"),
+        ("Training", "LoRA rank 16 on MiniCPM’s language model, 600 steps × 8 samples, 1 GPU, about 45 min"),
+        ("Teacher-forced check", "140 held-out samples; MiniCPM is fed the correct history and scored on its next decision"),
+        ("Free-running test", "40 held-out requests and 20 non-target utterances; MiniCPM runs on its own and the thinker output arrives at real times after its own <code>&lt;consult&gt;</code>"),
+    ])
+    body += '</section>'
+
+    # ---- versions
+    body += '<section id="versions"><h2>Versions</h2>'
+    body += tbl(["Version", "MiniCPM is given", "MiniCPM must say", "Note"], [
+        ("1", "a ready-made answer", "the answer word for word", "lost the last 1–3 words of every answer (turn-ending format)"),
+        ("2", "a ready-made answer", "the answer word for word", "turn ending fixed"),
+        ("3", "the thinker’s reasoning every 2 s, then its answer", "the teacher’s progress lines and final line (paraphrased)", "current"),
+    ])
+    body += '</section>'
+
+    # ---- data
+    pl = st["progress_lines"]
+    body += '<section id="data"><h2>Training data (version 3)</h2>'
+    body += (f'<p>{st["samples"]} training samples ({sum(v for k, v in st["by_kind"].items() if k != "non-target")} requests, '
+             f'{st["by_kind"].get("non-target", 0)} non-target). Of {len(st["final_source"])} final lines, '
+             f'{sum(1 for x in st["final_source"] if x == "model")} are reworded by the teacher; the other '
+             f'{sum(1 for x in st["final_source"] if x != "model")} keep the thinker’s answer as is (fast answers with nothing said before)'
+             + f'. Progress lines per request: {sum(pl) / max(1, len(pl)):.1f} on average, {sum(1 for x in pl if x == 0)} with none. '
+             'Audio plays what MiniCPM hears, starting 15 s before the request; MiniCPM’s own speech is not in it.</p>')
+    body += "".join(sample_card(s) for s in review["samples"] if s["kind"] != "named-inside")
+    body += '</section>'
+
+    # ---- results
+    body += '<section id="results"><h2>Results</h2><h3>Free-running test</h3>'
+    a = lambda d, k: d.get(k, "–")
+    rows = [
+        ("Called the thinker within 2 s of the request (of 40)", a(fr["v1"]["base"], "consult_within_2s"), a(fr["v1"]["adapter"], "consult_within_2s"),
+         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v3 (paraphrase)", {}), "consult_within_2s")),
+        ("Called the thinker for non-target speech (of 20)", a(fr["v1"]["base"], "false_consult_non_target"), a(fr["v1"]["adapter"], "false_consult_non_target"),
+         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v3 (paraphrase)", {}), "false_consult")),
+        ("Spoke during non-target speech (of 20)", a(fr["v1"]["base"], "spoke_on_non_target"), a(fr["v1"]["adapter"], "spoke_on_non_target"),
+         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v3 (paraphrase)", {}), "spoke_on_non_target")),
+    ]
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 3"], rows)
+    body += '<p>With the real thinker’s reasoning streamed in (version 3 test set):</p>'
+    rows = []
+    for key, label in [("progress_lines_mean", "Progress lines per request (mean)"),
+                       ("copied_reasoning_6plus", "Said 6+ words in a row copied from the reasoning (of 40)"),
+                       ("meta_words", "Said reasoning-style words such as “the user” or “let me think” (of 40)"),
+                       ("final_said", "Said a final line after the answer arrived"),
+                       ("answer_content_said_mean", "Content words of the thinker’s answer in the final line (mean)"),
+                       ("final_is_verbatim", "Final line is the answer read word for word")]:
+        rows.append([label] + [e(s3[arm].get(key, "–")) + (f' of {s3[arm]["answered"]}' if key in ("final_said", "final_is_verbatim") else "") for arm, _ in arms])
+    body += tbl([""] + [n for _, n in arms], rows) if arms else '<p>Running.</p>'
+    body += '<h3>Teacher-forced check (140 held-out samples, step 600)</h3>'
+    hist = {v: rep[v]["history"][-1] for v in rep}
+    base = rep["v2"]["history"][0]
+    rows = []
+    for key, label in [("consult_hit", "<code>&lt;consult&gt;</code> at the request end"), ("early_consult", "<code>&lt;consult&gt;</code> too early"),
+                       ("false_consult", "<code>&lt;consult&gt;</code> on non-target speech"), ("wait_listen", "Silent while waiting"),
+                       ("answer_token_acc", "Final line, tokens correct"), ("progress_token_acc", "Progress lines, tokens correct")]:
+        f = lambda d: f'{100 * d[key]:.1f}%' if d and key in d else "–"
+        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v3"))))
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 3"], rows)
+    body += '</section>'
+
+    # ---- demos
+    body += '<section id="demos"><h2>Demos: the same request, before and after training</h2>'
+    body += '<p>Each player mixes what MiniCPM heard with what it said. The thinker’s output arrives at the same times in every column.</p>'
+    runs = free3["runs"]
+    by = {}
+    for x in runs:
+        by.setdefault(x["id"], {})[x["arm"]] = x
+    for rid, arms_ in by.items():
+        have = [(k, n) for k, n in ARMS if arms_.get(k, {}).get("demo_audio")]
+        if len(have) < 2:
+            continue
+        x0 = arms_[have[0][0]]
+        out = f'<article class="sample" id="demo-{e(rid)}"><h3>“{e(x0["request"])}”<span class="pill">{e(x0["kind"])}</span></h3>'
+        if x0.get("thinker_answer") is not None:
+            out += f'<p class="muted">Thinker’s answer: “{e(x0["thinker_answer"] or "none by 30 s")}”</p>'
+            teach = [x for x in x0.get("teacher_lines", []) if x["kind"] != "opening"]
+            if teach:
+                out += '<p class="muted">Teacher lines: ' + " · ".join(f'“{e(x["text"])}”' for x in teach) + '</p>'
+        out += '<div class="arms">'
+        for k, name in have:
+            x = arms_[k]
+            shutil.copy2(SFT / "run-v3/demos" / x["demo_audio"], target / "demos" / x["demo_audio"])
+            out += f'<div class="arm"><h4>{e(name)}</h4><audio controls preload="none" src="../{DATA}/demos/{e(x["demo_audio"])}" aria-label="{e(name)} demo"></audio>'
+            if x["kind"] == "non-target":
+                said = " ".join(x.get("spoke") or [])
+                out += f'<p class="said">{("Said: “" + e(said) + "”") if said else "Stayed silent."}</p>'
+            else:
+                if x["consult_unit"] is None:
+                    out += '<p class="said">Did not call the thinker.</p>'
+                for t in x.get("before_answer", []):
+                    out += f'<p class="said"><b>Before answer:</b> “{e(t)}”</p>'
+                for t in x.get("after_answer", []):
+                    out += f'<p class="said"><b>After answer:</b> “{e(t)}”</p>'
+            out += '</div>'
+        body += out + '</div></article>'
+    body += '</section>'
+    body += (f'<p><a href="../{DATA}/samples.json">Download the sample timelines</a> · Audio source: '
+             '<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> (CC BY 4.0), with synthesised requests.</p></div>')
+    (target / "samples.json").write_text(json.dumps(review, indent=1) + "\n")
+    collection(PAGE, "experiments", "Interaction-model training",
+               "Training MiniCPM-o 4.5 to call the thinker, wait, and paraphrase what the thinker finds: training data by case, "
+               "and behaviour before and after fine-tuning.", body, experiment_subtabs("training-data"), "../")
     p = ROOT / PAGE
     p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))
 
