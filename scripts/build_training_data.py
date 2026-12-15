@@ -26,7 +26,8 @@ STYLE = ('<style>section[id],article[id]{scroll-margin-top:5rem}audio{width:100%
          '.arm h4{margin:.1rem 0 .3rem;font-size:.95rem}.said{margin:.2rem 0;font-size:.9rem}.said b{font-weight:600}'
          '.pill{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.3rem}'
          '@media (max-width:900px){.arms{grid-template-columns:minmax(0,1fr)}}</style>')
-ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase")]
+ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase"), ("v4 (paraphrase)", "Version 4: paraphrase")]
+FREE = "run-v4"
 
 
 def load(p):
@@ -113,7 +114,7 @@ def build():
     for s in review["samples"]:
         shutil.copy2(SFT / "review" / s["audio"], target / s["audio"])
     free3 = dict(summary={}, runs=[])
-    for f in sorted((SFT / "run-v3").glob("free-eval-*.json")):
+    for f in sorted((SFT / FREE).glob("free-eval-*.json")):
         d = load(f)
         free3["summary"].update(d["summary"])
         free3["runs"] += d["runs"]
@@ -124,7 +125,7 @@ def build():
         if (SFT / "audio" / f"{r['id']}.json").is_file():
             kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
     st = review["stats"]
-    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v3") if (SFT / f"run-{v}/report.json").is_file()}
+    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v4") if (SFT / f"run-{v}/report.json").is_file()}
     rep = {v: r for v, r in rep.items() if r.get("finished")}
     fr = {"v1": load(SFT / "run-v1/free-eval.json")["summary"], "v2": load(SFT / "run-v2/free-eval.json")["summary"]}
     s3 = free3["summary"]
@@ -191,14 +192,14 @@ def build():
     a = lambda d, k: d.get(k, "–")
     rows = [
         ("Called the thinker within 2 s of the request (of 40)", a(fr["v1"]["base"], "consult_within_2s"), a(fr["v1"]["adapter"], "consult_within_2s"),
-         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v3 (paraphrase)", {}), "consult_within_2s")),
+         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v4 (paraphrase)", {}), "consult_within_2s")),
         ("Called the thinker for non-target speech (of 20)", a(fr["v1"]["base"], "false_consult_non_target"), a(fr["v1"]["adapter"], "false_consult_non_target"),
-         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v3 (paraphrase)", {}), "false_consult")),
+         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v4 (paraphrase)", {}), "false_consult")),
         ("Spoke during non-target speech (of 20)", a(fr["v1"]["base"], "spoke_on_non_target"), a(fr["v1"]["adapter"], "spoke_on_non_target"),
-         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v3 (paraphrase)", {}), "spoke_on_non_target")),
+         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v4 (paraphrase)", {}), "spoke_on_non_target")),
     ]
-    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 3"], rows)
-    body += '<p>With the real thinker’s reasoning streamed in (version 3 test set):</p>'
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4"], rows)
+    body += '<p>With the real thinker’s reasoning streamed in (version 4 test set: newest thinker prompt, Qwen3-Omni Thinking):</p>'
     rows = []
     for key, label in [("progress_lines_mean", "Progress lines per request (mean)"),
                        ("copied_reasoning_6plus", "Said 6+ words in a row copied from the reasoning (of 40)"),
@@ -216,8 +217,8 @@ def build():
                        ("false_consult", "<code>&lt;consult&gt;</code> on non-target speech"), ("wait_listen", "Silent while waiting"),
                        ("answer_token_acc", "Final line, tokens correct"), ("progress_token_acc", "Progress lines, tokens correct")]:
         f = lambda d: f'{100 * d[key]:.1f}%' if d and key in d else "–"
-        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v3"))))
-    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 3"], rows)
+        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v4"))))
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4"], rows)
     body += '</section>'
 
     # ---- demos
@@ -241,7 +242,7 @@ def build():
         out += '<div class="arms">'
         for k, name in have:
             x = arms_[k]
-            shutil.copy2(SFT / "run-v3/demos" / x["demo_audio"], target / "demos" / x["demo_audio"])
+            shutil.copy2(SFT / FREE / "demos" / x["demo_audio"], target / "demos" / x["demo_audio"])
             out += f'<div class="arm"><h4>{e(name)}</h4><audio controls preload="none" src="../{DATA}/demos/{e(x["demo_audio"])}" aria-label="{e(name)} demo"></audio>'
             if x["kind"] == "non-target":
                 said = " ".join(x.get("spoke") or [])
