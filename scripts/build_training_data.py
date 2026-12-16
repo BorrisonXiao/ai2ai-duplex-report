@@ -26,8 +26,8 @@ STYLE = ('<style>section[id],article[id]{scroll-margin-top:5rem}audio{width:100%
          '.arm h4{margin:.1rem 0 .3rem;font-size:.95rem}.said{margin:.2rem 0;font-size:.9rem}.said b{font-weight:600}'
          '.pill{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.3rem}'
          '@media (max-width:900px){.arms{grid-template-columns:minmax(0,1fr)}}</style>')
-ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase"), ("v4 (paraphrase)", "Version 4: paraphrase")]
-FREE = "run-v4"
+ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase"), ("v4 (paraphrase)", "Version 4: paraphrase"), ("v5 (paraphrase)", "Version 5: paraphrase")]
+FREE = "run-v5"
 
 
 def load(p):
@@ -125,7 +125,7 @@ def build():
         if (SFT / "audio" / f"{r['id']}.json").is_file():
             kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
     st = review["stats"]
-    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v4") if (SFT / f"run-{v}/report.json").is_file()}
+    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v4", "v5") if (SFT / f"run-{v}/report.json").is_file()}
     rep = {v: r for v, r in rep.items() if r.get("finished")}
     fr = {"v1": load(SFT / "run-v1/free-eval.json")["summary"], "v2": load(SFT / "run-v2/free-eval.json")["summary"]}
     s3 = free3["summary"]
@@ -166,7 +166,8 @@ def build():
         ("1", "a ready-made answer", "the answer word for word", "lost the last 1–3 words of every answer (turn-ending format)"),
         ("2", "a ready-made answer", "the answer word for word", "turn ending fixed"),
         ("3", "the thinker’s reasoning every 2 s, then its answer", "the teacher’s progress lines and final line (paraphrased)", "superseded by version 4 before training"),
-        ("4", "as version 3, from two thinkers (Thinking and Instruct) at varied speeds", "denser progress lines and a reworded final line", "data shown below; training tonight"),
+        ("4", "as version 3, from two thinkers (Thinking and Instruct) at varied speeds", "denser progress lines and a reworded final line", "copied far fewer answers, but some numbers were changed"),
+        ("5", "as version 4; thinker output only between MiniCPM’s lines", "progress lines of at most 12 words; a final line that keeps every number and name", "plus 273 harder non-target utterances"),
     ])
     body += '</section>'
 
@@ -192,14 +193,14 @@ def build():
     a = lambda d, k: d.get(k, "–")
     rows = [
         ("Called the thinker within 2 s of the request (of 40)", a(fr["v1"]["base"], "consult_within_2s"), a(fr["v1"]["adapter"], "consult_within_2s"),
-         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v4 (paraphrase)", {}), "consult_within_2s")),
+         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v4 (paraphrase)", {}), "consult_within_2s"), a(s3.get("v5 (paraphrase)", {}), "consult_within_2s")),
         ("Called the thinker for non-target speech (of 20)", a(fr["v1"]["base"], "false_consult_non_target"), a(fr["v1"]["adapter"], "false_consult_non_target"),
-         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v4 (paraphrase)", {}), "false_consult")),
+         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v4 (paraphrase)", {}), "false_consult"), a(s3.get("v5 (paraphrase)", {}), "false_consult")),
         ("Spoke during non-target speech (of 20)", a(fr["v1"]["base"], "spoke_on_non_target"), a(fr["v1"]["adapter"], "spoke_on_non_target"),
-         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v4 (paraphrase)", {}), "spoke_on_non_target")),
+         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v4 (paraphrase)", {}), "spoke_on_non_target"), a(s3.get("v5 (paraphrase)", {}), "spoke_on_non_target")),
     ]
-    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4"], rows)
-    body += '<p>With the real thinker’s reasoning streamed in (version 4 test set: newest thinker prompt, Qwen3-Omni Thinking):</p>'
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5"], rows)
+    body += '<p>With the real thinker’s reasoning streamed in (version 5 test set: newest thinker prompt, Thinking and Instruct thinkers; thinker output is handed to MiniCPM only between its lines):</p>'
     rows = []
     for key, label in [("progress_lines_mean", "Progress lines per request (mean)"),
                        ("copied_reasoning_6plus", "Said 6+ words in a row copied from the reasoning (of 40)"),
@@ -209,6 +210,11 @@ def build():
                        ("final_is_verbatim", "Final line is the answer read word for word")]:
         rows.append([label] + [e(s3[arm].get(key, "–")) + (f' of {s3[arm]["answered"]}' if key in ("final_said", "final_is_verbatim") else "") for arm, _ in arms])
     body += tbl([""] + [n for _, n in arms], rows) if arms else '<p>Running.</p>'
+    body += ('<p>Version 5 kept every number and name of the thinker’s answer in all 37 final lines (version 4 changed or dropped them in 2, '
+             'e.g. “twelve point twelve fifty” → “twelve point five zero”), and called the thinker or spoke for none of the 20 non-target '
+             'utterances (version 4: 2 each). No progress line was cut mid-sentence. It reads more answers word for word (13 vs. 8), and 10 '
+             'of 40 replies name a speaker or quote the transcript (“as confirmed by speakers C and D”), up from none: about 1 in 10 version 5 training answers do this, '
+             'so the next teacher round will check for it. All arms in this table ran with thinker output held until the current line ends.</p>')
     body += '<h3>Teacher-forced check (140 held-out samples, step 600)</h3>'
     hist = {v: rep[v]["history"][-1] for v in rep}
     base = rep["v2"]["history"][0]
@@ -217,8 +223,8 @@ def build():
                        ("false_consult", "<code>&lt;consult&gt;</code> on non-target speech"), ("wait_listen", "Silent while waiting"),
                        ("answer_token_acc", "Final line, tokens correct"), ("progress_token_acc", "Progress lines, tokens correct")]:
         f = lambda d: f'{100 * d[key]:.1f}%' if d and key in d else "–"
-        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v4"))))
-    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4"], rows)
+        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v4")), f(hist.get("v5"))))
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5"], rows)
     body += '</section>'
 
     # ---- demos
