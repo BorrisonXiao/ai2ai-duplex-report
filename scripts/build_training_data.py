@@ -26,8 +26,8 @@ STYLE = ('<style>section[id],article[id]{scroll-margin-top:5rem}audio{width:100%
          '.arm h4{margin:.1rem 0 .3rem;font-size:.95rem}.said{margin:.2rem 0;font-size:.9rem}.said b{font-weight:600}'
          '.pill{display:inline-block;font-size:.75rem;padding:0 .4rem;border-radius:.3rem;border:1px solid currentColor;margin-left:.3rem}'
          '@media (max-width:900px){.arms{grid-template-columns:minmax(0,1fr)}}</style>')
-ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase"), ("v4 (paraphrase)", "Version 4: paraphrase"), ("v5 (paraphrase)", "Version 5: paraphrase")]
-FREE = "run-v5"
+ARMS = [("untrained", "Untrained"), ("v2 (relay)", "Version 2: relay"), ("v3 (paraphrase)", "Version 3: paraphrase"), ("v4 (paraphrase)", "Version 4: paraphrase"), ("v5 (paraphrase)", "Version 5: paraphrase"), ("v6 (paraphrase)", "Version 6: speaker notes")]
+FREE = "run-v6"
 
 
 def load(p):
@@ -125,7 +125,7 @@ def build():
         if (SFT / "audio" / f"{r['id']}.json").is_file():
             kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
     st = review["stats"]
-    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v4", "v5") if (SFT / f"run-{v}/report.json").is_file()}
+    rep = {v: load(SFT / f"run-{v}/report.json") for v in ("v1", "v2", "v4", "v5", "v6") if (SFT / f"run-{v}/report.json").is_file()}
     rep = {v: r for v, r in rep.items() if r.get("finished")}
     fr = {"v1": load(SFT / "run-v1/free-eval.json")["summary"], "v2": load(SFT / "run-v2/free-eval.json")["summary"]}
     s3 = free3["summary"]
@@ -168,6 +168,8 @@ def build():
         ("3", "the thinker’s reasoning every 2 s, then its answer", "the teacher’s progress lines and final line (paraphrased)", "superseded by version 4 before training"),
         ("4", "as version 3, from two thinkers (Thinking and Instruct) at varied speeds", "denser progress lines and a reworded final line", "copied far fewer answers, but some numbers were changed"),
         ("5", "as version 4; thinker output only between MiniCPM’s lines", "progress lines of at most 12 words; a final line that keeps every number and name", "plus 273 harder non-target utterances"),
+        ("6", "as version 5, plus short speaker notes with the answer (<code>[speakers] B is Krista, the industrial designer</code>)",
+         "a final line with no speaker letters or quotes; names only from the notes", "notes saved only when the talk says who someone is"),
     ])
     body += '</section>'
 
@@ -193,13 +195,13 @@ def build():
     a = lambda d, k: d.get(k, "–")
     rows = [
         ("Called the thinker within 2 s of the request (of 40)", a(fr["v1"]["base"], "consult_within_2s"), a(fr["v1"]["adapter"], "consult_within_2s"),
-         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v4 (paraphrase)", {}), "consult_within_2s"), a(s3.get("v5 (paraphrase)", {}), "consult_within_2s")),
+         a(fr["v2"]["adapter"], "consult_within_2s"), a(s3.get("v4 (paraphrase)", {}), "consult_within_2s"), a(s3.get("v5 (paraphrase)", {}), "consult_within_2s"), a(s3.get("v6 (paraphrase)", {}), "consult_within_2s")),
         ("Called the thinker for non-target speech (of 20)", a(fr["v1"]["base"], "false_consult_non_target"), a(fr["v1"]["adapter"], "false_consult_non_target"),
-         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v4 (paraphrase)", {}), "false_consult"), a(s3.get("v5 (paraphrase)", {}), "false_consult")),
+         a(fr["v2"]["adapter"], "false_consult_non_target"), a(s3.get("v4 (paraphrase)", {}), "false_consult"), a(s3.get("v5 (paraphrase)", {}), "false_consult"), a(s3.get("v6 (paraphrase)", {}), "false_consult")),
         ("Spoke during non-target speech (of 20)", a(fr["v1"]["base"], "spoke_on_non_target"), a(fr["v1"]["adapter"], "spoke_on_non_target"),
-         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v4 (paraphrase)", {}), "spoke_on_non_target"), a(s3.get("v5 (paraphrase)", {}), "spoke_on_non_target")),
+         a(fr["v2"]["adapter"], "spoke_on_non_target"), a(s3.get("v4 (paraphrase)", {}), "spoke_on_non_target"), a(s3.get("v5 (paraphrase)", {}), "spoke_on_non_target"), a(s3.get("v6 (paraphrase)", {}), "spoke_on_non_target")),
     ]
-    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5"], rows)
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5", "Version 6"], rows)
     body += '<p>With the real thinker’s reasoning streamed in (version 5 test set: newest thinker prompt, Thinking and Instruct thinkers; thinker output is handed to MiniCPM only between its lines):</p>'
     rows = []
     for key, label in [("progress_lines_mean", "Progress lines per request (mean)"),
@@ -209,12 +211,30 @@ def build():
                        ("answer_content_said_mean", "Content words of the thinker’s answer in the final line (mean)"),
                        ("final_is_verbatim", "Final line is the answer read word for word")]:
         rows.append([label] + [e(s3[arm].get(key, "–")) + (f' of {s3[arm]["answered"]}' if key in ("final_said", "final_is_verbatim") else "") for arm, _ in arms])
+    letter = re.compile(r'"|“|\b(as|by|when) (speakers? )?[A-D]\b|\bspeakers? [A-D]\b|\b[A-D] (says|said|states|stated|mentions|mentioned|confirms|confirmed)\b'
+                        r'|(?:^|[.!?,]\s+|\band\s)[B-D](?![_\w])(?=\s+[a-z])|\b[A-D]:\s')
+    named = {}
+    for x in free3["runs"]:
+        if x["kind"] != "non-target" and x.get("answered"):
+            named[x["arm"]] = named.get(x["arm"], 0) + bool(letter.search(" ".join(x.get("after_answer") or [])))
+    rows.append(["Final line names a speaker letter or quotes the transcript"] + [f'{named.get(arm, 0)} of {s3[arm]["answered"]}' for arm, _ in arms])
     body += tbl([""] + [n for _, n in arms], rows) if arms else '<p>Running.</p>'
-    body += ('<p>Version 5 kept every number and name of the thinker’s answer in all 37 final lines (version 4 changed or dropped them in 2, '
-             'e.g. “twelve point twelve fifty” → “twelve point five zero”), and called the thinker or spoke for none of the 20 non-target '
-             'utterances (version 4: 2 each). No progress line was cut mid-sentence. It reads more answers word for word (13 vs. 8), and 10 '
-             'of 40 replies name a speaker or quote the transcript (“as confirmed by speakers C and D”), up from none: about 1 in 10 version 5 training answers do this, '
-             'so the next teacher round will check for it. All arms in this table ran with thinker output held until the current line ends.</p>')
+    body += ('<p>Version 5 (its own test, before this one) kept every number and name of the thinker’s answer in all 37 final lines, '
+             'and called the thinker or spoke for none of the 20 non-target utterances, but 10 of 40 replies named a speaker letter or '
+             'quoted the transcript (“as confirmed by speakers C and D”).</p>'
+             '<p><b>Version 6</b> adds sparse speaker notes. Qwen3-30B Instruct reads each training meeting in 30 s steps, in order, and may '
+             'call one function, <code>save_speaker_facts</code>, only when the talk itself says who a speaker is: a name, role or gender, '
+             'with a quote. A rule checks every fact against the transcript (a self-introduction, “I’m the …”, a pronoun used by someone else). '
+             'Facts were saved in 32 of 5,152 steps, mostly names from self-introductions; 12 of 14 roles that can be scored match AMI’s '
+             'labels. The teacher then rewrote the 265 final lines that named letters or quoted (“Poppy is the industrial designer”); 78 more '
+             'fell back to the thinker’s answer with letters replaced (“one participant”), and 14 that could not be cleaned were dropped. '
+             'The notes reach MiniCPM with the answer, so any name it says is in its input.</p>'
+             '<p>In this test, version 6 named no speaker letters (version 5: 10 of 36) and still kept every number and name and stayed quiet '
+             'for all 20 non-target utterances. It is vaguer about sources instead: 13 of 36 answers say “as confirmed by multiple speakers” '
+             'or “someone mentioned” (version 5: 9), and once it credited “Mira”, the assistant’s own name in the question. Only 1 of the 40 '
+             'test requests comes with a speaker note, so how well MiniCPM uses names still needs its own test. In the teacher-forced check '
+             'version 6 is slightly lower than version 5 (silent while waiting 86.0% vs. 90.5%). All arms in this table ran with thinker output '
+             'held until the current line ends.</p>')
     body += '<h3>Teacher-forced check (140 held-out samples, step 600)</h3>'
     hist = {v: rep[v]["history"][-1] for v in rep}
     base = rep["v2"]["history"][0]
@@ -223,8 +243,8 @@ def build():
                        ("false_consult", "<code>&lt;consult&gt;</code> on non-target speech"), ("wait_listen", "Silent while waiting"),
                        ("answer_token_acc", "Final line, tokens correct"), ("progress_token_acc", "Progress lines, tokens correct")]:
         f = lambda d: f'{100 * d[key]:.1f}%' if d and key in d else "–"
-        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v4")), f(hist.get("v5"))))
-    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5"], rows)
+        rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v4")), f(hist.get("v5")), f(hist.get("v6"))))
+    body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5", "Version 6"], rows)
     body += '</section>'
 
     # ---- demos
