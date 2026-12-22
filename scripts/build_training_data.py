@@ -104,6 +104,106 @@ def pct(n, d):
     return f"{n}/{d}"
 
 
+V7 = {"untrained-default": "Untrained", "v6": "Version 6", "v7": "Version 7"}
+V7_DEMOS = [("AUTH-bread", "Earlier control: a simple question"), ("AUTH-pet", "Earlier control: a suggestion"),
+            ("AUTH-math", "Earlier control: the math request"), ("S7v-q01223", "Two quick questions in a row"),
+            ("S7v-r01293", "A quick question, then a calculation"), ("S7v-o01341", "A question, then talk to the dog"),
+            ("LONG-IN1008", "A 5-minute AMI meeting with two requests"), ("LONG-ES2011a", "Another 5-minute meeting with two requests")]
+
+
+def one_to_one(target):
+    """Version 7: one-to-one sessions; quick replies kept (run-v7/eval7-*.json)."""
+    p = SFT / "run-v7/eval7-scored.json"
+    if not p.is_file():
+        return ""
+    import numpy as np
+    d = load(p)
+    sm, runs = d["summary"], d["runs"]
+    meet = {}
+    for a in ("v6", "v7"):
+        f = SFT / f"run-v7/free-eval-{a}.json"
+        if f.is_file():
+            meet.update(load(f)["summary"])
+    (target / "demos7").mkdir(exist_ok=True)
+    out = ('<section id="one-to-one"><h2>One-to-one use (version 7)</h2>'
+           '<p>Versions 1–6 trained only on meetings, where every request goes to the thinker, and lost MiniCPM’s own quick replies: '
+           'version 6 answers 1 of 139 FD-Bench turns. Version 7 adds 924 one-to-one sessions (1–3 turns; LibriSpeech voices cloned '
+           'with F5-TTS) and one prompt for both settings. Quick replies in these sessions are untrained MiniCPM’s own, recorded live '
+           'and kept token for token after a judge drops the 11% that are wrong or cut off; reasoning requests go to the thinker '
+           '(hard ones mostly to Thinking, easy ones mostly to Instruct); speech meant for someone else is trained as silence.</p>')
+    arms = [a for a in V7 if a in sm]
+    c = lambda a, k, f: f(sm[a][k]) if sm[a].get(k) else "–"
+    fdb = {}
+    for a in arms:
+        ts = [x["turns"][0] for x in runs if x["arm"] == a and x["set"] == "fdbench"]
+        fs = [t["first_speech_s"] for t in ts if t["first_speech_s"] is not None]
+        fdb[a] = (len(fs), float(np.median(fs)) if fs else None, sum(bool(t.get("good")) for t in ts))
+    med = lambda x: f'{x["first_speech_median_s"]:.2f} s' if x["first_speech_median_s"] is not None else "–"
+    g = lambda a, k: "0" if a == "untrained-default" else str(meet.get(f"{a} (paraphrase)", {}).get(k, "–"))
+    rows = [
+        ["One-to-one quick questions answered (of 88)"] + [c(a, "solo quick turns", lambda x: x["replied"]) for a in arms],
+        ["… median time to the first word"] + [c(a, "solo quick turns", med) for a in arms],
+        ["… sent to the thinker"] + [c(a, "solo quick turns", lambda x: x["consulted"]) for a in arms],
+        ["… good (judge)"] + [c(a, "solo quick turns", lambda x: x["good"]) for a in arms],
+        ["One-to-one reasoning: thinker within 2 s (of 30)"] + [c(a, "solo reasoning (last turn)", lambda x: x["consult_within_2s"]) for a in arms],
+        ["One-to-one reasoning: good answers (judge)"] + [c(a, "solo reasoning (last turn)", lambda x: x["good"]) for a in arms],
+        ["Speech for someone else: spoke (of 14)"] + [c(a, "solo other (last turn)", lambda x: x["replied"]) for a in arms],
+        ["FD-Bench first question answered (of 30)"] + [str(fdb[a][0]) for a in arms],
+        ["… median time to the first word"] + [f"{fdb[a][1]:.2f} s" if fdb[a][1] is not None else "–" for a in arms],
+        ["… good (judge)"] + [str(fdb[a][2]) for a in arms],
+        ["All FD-Bench user segments answered (of 139)"] + [c(a, "FD-Bench turns", lambda x: x["replied"]) for a in arms],
+        ["Earlier controls answered (bread, pet, math)"] + [c(a, "authored", lambda x: f'{x["replied"]} of 3') for a in arms],
+        ["5-minute meetings: thinker within 2 s (of 8 requests)"] + [c(a, "long meetings", lambda x: x["consult_within_2s"]) for a in arms],
+        ["Meeting test: thinker within 2 s (of 40)"] + [g(a, "consult_within_2s") for a in arms],
+        ["Meeting test: answered (of 40)"] + [g(a, "answered") for a in arms],
+        ["Meeting test: thinker called for non-target speech (of 20)"] + [g(a, "false_consult") for a in arms],
+    ]
+    out += '<p>Held-out sessions, voices and meetings. FD-Bench (single-round, CosyVoice2) is used for testing only; its audio is not reproduced. Its user segments after the first question are mostly interruptions, so the first question is scored separately.</p>'
+    out += tbl([""] + [V7[a] for a in arms], rows)
+    out += ('<p>Version 7 answers one-to-one questions itself about as fast as the untrained model and sends none to the thinker, '
+            'calls the thinker for 26 of 30 reasoning requests (the untrained model answers those itself, with 15 of 30 judged good), '
+            'and stays silent for 13 of 14 utterances meant for someone else. Its meeting results match version 6. Problems: it does '
+            'not stop talking when the user starts again, so 4 reasoning requests made over its previous reply were never sent to the '
+            'thinker; 3 of 36 meeting answers repeat the thinker’s speaker letters; in 2 of the 4 long meetings the second request was missed.</p>')
+    by = {}
+    for x in runs:
+        if x.get("demo_audio") and x["arm"] in V7:
+            by.setdefault(x["id"], {})[x["arm"]] = x
+    out += '<h3>Demos</h3><p>Each player mixes what MiniCPM heard with what it said.</p>'
+    for sid, title in V7_DEMOS:
+        if sid not in by:
+            continue
+        arms_ = by[sid]
+        x0 = next(iter(arms_.values()))
+        body = f'<article class="sample" id="demo7-{e(sid)}"><h3>{e(title)}</h3><ul>' + "".join(f'<li>“{e(t["text"] or "")}”</li>' for t in x0["turns"]) + '</ul><div class="arms">'
+        for arm in V7:
+            if arm not in arms_:
+                continue
+            x = arms_[arm]
+            shutil.copy2(SFT / "run-v7/demos7" / x["demo_audio"], target / "demos7" / x["demo_audio"])
+            body += f'<div class="arm"><h4>{e(V7[arm])}</h4><audio controls preload="none" src="../{DATA}/demos7/{e(x["demo_audio"])}" aria-label="{e(V7[arm])} demo"></audio>'
+            for i, t in enumerate(x["turns"]):
+                what = ("Called the thinker. " if t["consult_unit"] is not None else "") + (f'“{e(t["reply"][:300])}”' if t["reply"] else "Stayed silent.")
+                body += f'<p class="said"><b>Turn {i + 1}:</b> {what}</p>'
+            body += '</div>'
+        out += body + '</div></article>'
+    p = SFT / "run-v7/eval7-configs.json"
+    if p.is_file():
+        label = {"thinking": "Thinking, real speed", "thinking-slow": "Thinking, three times slower", "instruct": "Instruct (no reasoning)"}
+        cr = load(p)["runs"]
+        out += ('<h3>Same request, different thinkers</h3><p>Version 7 with three thinker settings. A slow thinker’s unfinished '
+                'reasoning streams in every 2 s and MiniCPM says what is being worked on; a fast one goes straight to the answer.</p>')
+        for rid in dict.fromkeys(x["id"] for x in cr):
+            cs = [x for x in cr if x["id"] == rid]
+            body = f'<article class="sample"><h3>“{e(cs[0]["request"])}”</h3><p class="muted">Thinker’s answer: “{e(cs[0]["thinker_answer"])}”</p><div class="arms">'
+            for x in cs:
+                shutil.copy2(SFT / "run-v7/demos7" / x["demo_audio"], target / "demos7" / x["demo_audio"])
+                body += (f'<div class="arm"><h4>{e(label[x["tag"]])}</h4><audio controls preload="none" src="../{DATA}/demos7/{e(x["demo_audio"])}" aria-label="{e(label[x["tag"]])}"></audio>'
+                         f'<p class="muted">Thinker done after {x["thinker_seconds"]:.1f} s.</p><p class="said">“{e(x["turn"]["reply"][:400])}”</p></div>')
+            out += body + '</div></article>'
+    return out + '</section>'
+
+
 def build():
     review = load(SFT / "review/samples.json")
     target = ROOT / DATA
@@ -132,7 +232,7 @@ def build():
 
     body = '<div class="it">'
     body += ('<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#setup">Setup</a><a href="#versions">Versions</a>'
-             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#demos">Demos</a></nav>')
+             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#one-to-one">One-to-one (v7)</a><a href="#demos">Demos</a></nav>')
 
     # ---- setup
     body += '<section id="setup"><h2>Setup</h2>'
@@ -170,6 +270,9 @@ def build():
         ("5", "as version 4; thinker output only between MiniCPM’s lines", "progress lines of at most 12 words; a final line that keeps every number and name", "plus 273 harder non-target utterances"),
         ("6", "as version 5, plus short speaker notes with the answer (<code>[speakers] B is Krista, the industrial designer</code>)",
          "a final line with no speaker letters or quotes; names only from the notes", "notes saved only when the talk says who someone is"),
+        ("7", "as version 6, one prompt for meetings and one-to-one use; plus 924 one-to-one sessions",
+         "simple one-to-one requests answered itself (its own recorded replies); reasoning requests through the thinker",
+         "keeps MiniCPM’s quick replies"),
     ])
     body += '</section>'
 
@@ -246,6 +349,8 @@ def build():
         rows.append((label, f(base), f(hist.get("v1")), f(hist.get("v2")), f(hist.get("v4")), f(hist.get("v5")), f(hist.get("v6"))))
     body += tbl(["", "Untrained", "Version 1", "Version 2", "Version 4", "Version 5", "Version 6"], rows)
     body += '</section>'
+
+    body += one_to_one(target)
 
     # ---- demos
     body += '<section id="demos"><h2>Demos: the same request, before and after training</h2>'
