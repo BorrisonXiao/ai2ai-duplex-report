@@ -85,6 +85,7 @@ def experiment_subtabs(current):
         ('ami', 'AMI questions', 'question-overview.html'),
         ('ami-library', 'AMI question audio', 'question-audio.html'),
         ('training-data', 'Training data', 'training-data.html'),
+        ('training-data-latest', 'Training data (latest)', 'training-data-latest.html'),
         ('progress', 'Experiment progress', '../study-progress.html'),
     ], 'duplex' if duplex else parent, 'Experiment sub-tabs')
     if overview:

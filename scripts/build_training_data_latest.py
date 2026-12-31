@@ -1,0 +1,135 @@
+"""Review page for the latest interaction-model training data (version 9): statistics by source, the sources, and one
+training sample per case with its audio and second-by-second targets. Reads exp/interaction_20261212/sft/review9/
+(written by research/interaction_20261212/sft/export9.py)."""
+import shutil
+
+from build_navigation import ROOT, collection, refresh_page
+from build_reviewed_benchmark import e
+from site_navigation import experiment_subtabs
+from build_training_data import STYLE, load, tbl, timeline
+
+SRC = ROOT.parent / "exp/interaction_20261212/sft/review9"
+DATA = "research/interaction-training-latest"
+PAGE = "experiments/training-data-latest.html"
+
+
+def card(s):
+    out = f'<article class="sample" id="{e(s["id"])}"><h3>{e(s["case"])}</h3><p class="muted">{e(s["what"])}</p>'
+    out += f'<audio controls preload="none" src="../{DATA}/{e(s["audio"])}" aria-label="Input audio, {e(s["case"])}"></audio>'
+    facts = [("Source", e(s["source"])), ("Assistant's name", e(s["name"]))]
+    if s.get("turns"):
+        facts.append(("User turns", "<br>".join(f"{i + 1}. “{e(t)}”" for i, t in enumerate(s["turns"]))))
+    else:
+        facts.append(("Request" if s["kind"] != "non-target" else "Utterance", "“" + e(s["request"]) + "”"))
+    if s.get("barge"):
+        facts.append(("Barge-in", f'turn {s["barge"]["turn"] + 1} starts at {s["barge"]["onset"]:.1f} s while MiniCPM is talking; it ends its turn at second {s["barge"]["stop_unit"]}'))
+    if s.get("ack"):
+        facts.append(("MiniCPM says first", "“" + e(s["ack"]) + "”"))
+    if s.get("thinker"):
+        mode = {"block": "finished reasoning in one block, answer a few seconds later", "stream": "reasoning streamed every 2 s"}.get(s.get("mode"), "answer only")
+        pace = f' · pace ×{1 / s["time_scale"]:.2f}' if s.get("time_scale") and abs(s["time_scale"] - 1) > 1e-6 else ""
+        facts.append(("Thinker", e(s["thinker"]) + " · " + e(mode) + e(pace)))
+    if s.get("thinker_answer"):
+        facts.append(("Thinker's answer (as handed over)", "“" + e(s["thinker_answer"]) + "”"))
+    if s.get("finished_line"):
+        facts.append(("Line from the finished reasoning", "“" + e(s["finished_line"]) + "”"))
+    if s.get("lines"):
+        facts.append(("Teacher lines", "<br>".join(f'[{e(x["kind"])}] “{e(x["text"])}”' for x in s["lines"])))
+    if s["kind"] == "non-target":
+        facts.append(("Target", "stay silent: <code>&lt;|listen|&gt;</code> every second"))
+    if s["kind"] == "solo-quick":
+        facts.append(("Target", "MiniCPM's own recorded replies, token for token"))
+    out += tbl(["", ""], facts).replace('<thead><tr><th scope="col"></th><th scope="col"></th></tr></thead>', "")
+    out += '<details><summary>Second-by-second training target</summary>' + timeline(s) + '</details></article>'
+    return out
+
+
+def build():
+    d = load(SRC / "samples.json")
+    st = d["stats"]
+    target = ROOT / DATA
+    if target.exists():
+        shutil.rmtree(target)
+    (target / "audio").mkdir(parents=True)
+    for s in d["samples"]:
+        shutil.copy2(SRC / s["audio"], target / s["audio"])
+    src = list(st)
+    tot = lambda k: sum(st[x].get(k, 0) for x in src)
+    num = lambda v: f"{v:,}"
+    body = '<div class="it">'
+    body += ('<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#glance">At a glance</a><a href="#sources">Sources</a>'
+             '<a href="#format">What MiniCPM receives</a><a href="#samples">Samples</a></nav>')
+    body += '<section id="glance"><h2>At a glance</h2>'
+    body += (f'<p>{num(d["captured"])} training sequences, {sum(st[x]["hours"] for x in src):.1f} hours of audio, used to train '
+             'version 9 (LoRA on MiniCPM-o 4.5, 600 steps). Validation samples come from held-out meeting series and held-out voices.</p>')
+    g = lambda k, f=num: [f(st[x].get(k, 0)) for x in src] + [f(tot(k))]
+    rows = [
+        ["Samples (training / validation)"] + [f'{st[x]["train"]:,} / {st[x]["validation"]:,}' for x in src] + [f'{tot("train"):,} / {tot("validation"):,}'],
+        ["Audio (hours)"] + [f'{st[x]["hours"]:.1f}' for x in src] + [f'{sum(st[x]["hours"] for x in src):.1f}'],
+        ["Requests sent to the thinker (<code>&lt;consult&gt;</code>)"] + g("consults"),
+        ["… Thinking thinker / Instruct thinker"] + [f'{st[x]["thinker"].get("Thinking", 0)} / {st[x]["thinker"].get("Instruct", 0)}' for x in src]
+        + [f'{sum(st[x]["thinker"].get("Thinking", 0) for x in src)} / {sum(st[x]["thinker"].get("Instruct", 0) for x in src)}'],
+        ["… Thinking: reasoning streamed / finished block"] + [f'{st[x]["mode"].get("stream", 0)} / {st[x]["mode"].get("block", 0)}' for x in src]
+        + [f'{sum(st[x]["mode"].get("stream", 0) for x in src)} / {sum(st[x]["mode"].get("block", 0) for x in src)}'],
+        ["Progress lines from unfinished reasoning"] + g("progress"),
+        ["Lines from finished reasoning (block mode)"] + g("finished"),
+        ["Final lines reworded / thinker's answer kept"] + [f'{st[x]["final_reworded"]} / {st[x]["final_verbatim"]}' for x in src]
+        + [f'{tot("final_reworded")} / {tot("final_verbatim")}'],
+        ["Answers with speaker letters replaced from the notes"] + g("answer_cleaned"),
+        ["Speaker notes handed over with the answer"] + g("speakers_note"),
+        ["Speech not for the assistant (silence targets)"] + [num(st[x]["kinds"].get("non-target", 0)) for x in src] + [num(sum(st[x]["kinds"].get("non-target", 0) for x in src))],
+        ["Seconds of MiniCPM's own recorded quick replies"] + g("quick_units"),
+        ["Barge-in sessions"] + g("barge"),
+        ["Meetings"] + [num(st[x]["meetings"]) if st[x]["meetings"] else "–" for x in src] + ["81 (84 downloaded)"],
+    ]
+    body += tbl([""] + src + ["all"], rows)
+    j7, j8, ov = d["judge"]["one_to_one"], d["judge"]["barge_in"], d["overlay"]
+    body += ('<p>Kinds of meeting samples: ' + ", ".join(f'{v} {e(k)}' for k, v in st["meetings"]["kinds"].items())
+             + f'. One-to-one sessions: {st["one-to-one"]["kinds"].get("solo-quick", 0)} end with a quick question, '
+             f'{st["one-to-one"]["kinds"].get("solo-reason", 0)} with a reasoning request, {st["one-to-one"]["kinds"].get("non-target", 0)} with speech for someone else; '
+             f'voices from {d["voices"]} LibriSpeech speakers.</p>')
+    body += '</section>'
+    body += '<section id="sources"><h2>Sources and checks</h2>'
+    body += tbl(["Part", "Source", "Checks"], [
+        ("Meeting audio", "AMI Meeting Corpus, 84 meetings outside every benchmark series (Mix-Headset, CC BY 4.0); 70 training and 14 validation meetings, split by series",
+         "No benchmark conversation (Duplex-MPE, AMI/ConEC test questions) is used"),
+        ("Meeting requests and non-target speech", "Written by Qwen3-30B-A3B-Instruct from the last 4 minutes of the transcript; spoken by F5-TTS in the requester's own voice, mixed into the meeting",
+         "Speaking-rate check with re-rendering"),
+        ("One-to-one sessions", f'Written by Qwen3-30B-A3B-Instruct (quick questions on 24 topics, calculations on 22, speech for someone else); voices cloned with F5-TTS from {d["voices"]} LibriSpeech speakers (CC BY 4.0), training and validation voices disjoint',
+         f'{j7["rejected_live"].get("turn audio missing", 0)} sessions dropped for unrendered audio; phone-call utterances dropped ({j7.get("dropped_phone", 0)})'),
+        ("Quick replies", "Untrained MiniCPM-o 4.5 answering each session live with its own prompt; kept token for token",
+         f'Judge (Qwen3-30B): {j7["good_replies"]} of {j7["replies"]} replies good; sessions with a bad, overlong or missing reply dropped; kept {j7["kept"]} sessions'),
+        ("Barge-in", "The same sessions replayed with the next turn starting 2–4 s into MiniCPM's reply; it ends its turn one second after the user starts",
+         f'Judge: {j8["good_replies"]} of {j8["replies"]} replies good; kept {j8["kept"]}'),
+        ("Two requests in one meeting", "Two requests from the same training meeting, 90–240 s apart, with the meeting in between", "Same name or no name for the second request"),
+        ("Thinker output", "Qwen3-Omni-30B Thinking and Instruct on the request audio, the last 20 s of audio and the transcript; replayed at ×0.5–×2.5 speed. One-to-one: hard requests mostly to Thinking, easy ones mostly to Instruct",
+         "Real traces with their recorded timing"),
+        ("Progress and final lines", "Teacher: Qwen3-30B-A3B-Instruct reading the same reasoning stream", "Final lines keep every number and name of the answer; no speaker letters, times or invented sources"),
+        ("Lines from finished reasoning", "Teacher, for block-mode samples", f'{ov["kept"]} of {ov["block"]} kept ({ov["kept_after_retry"]} after a redraft); dropped mostly for giving the final answer'),
+        ("Speaker notes", "Qwen3-30B function calls in 30 s steps, only when the talk says who someone is (name, role, gender)", "Each fact verified against the transcript; 12 of 14 scorable roles match AMI's labels"),
+    ])
+    body += '</section>'
+    body += ('<section id="format"><h2>What MiniCPM receives</h2><p>MiniCPM hears the audio in 1-second steps. When the thinker has '
+             'something, the front end hands it over as text between MiniCPM’s lines, never mid-line:</p><ul>'
+             '<li><code>[thinking] …</code> new reasoning, every 2 s while the thinker works (speaker letters replaced from the notes)</li>'
+             '<li><code>[reasoning finished]</code> the rest of the reasoning when it ends; in block mode the whole finished reasoning arrives this way</li>'
+             '<li><code>[speakers] B is Krista, the industrial designer</code> notes for the people the answer mentions</li>'
+             '<li><code>[answer] …</code> the thinker’s answer, letters replaced; or <code>[no answer]</code> after 30 s</li></ul>'
+             '<p>Targets per second: <code>&lt;|listen|&gt;</code> to stay silent, <code>&lt;consult&gt;</code> to call the thinker, '
+             'or <code>&lt;|speak|&gt;</code> and about 2.5 words. Each line ends its turn in a step of its own.</p></section>')
+    body += '<section id="samples"><h2>Training samples</h2><p>One training sample per case. The audio plays what MiniCPM hears (meetings from 15 s before the request); MiniCPM’s own speech is not in it. Open the table to see each second’s target.</p>'
+    body += "".join(card(s) for s in d["samples"])
+    body += '</section>'
+    shutil.copy2(SRC / "samples.json", target / "samples.json")
+    body += (f'<p><a href="../{DATA}/samples.json">Download these samples and statistics</a> · Audio: '
+             '<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> and <a href="https://www.openslr.org/12">LibriSpeech</a> '
+             '(both CC BY 4.0), with synthesised requests.</p></div>')
+    collection(PAGE, "experiments", "Interaction-model training data (latest)",
+               "What version 9 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
+               "and one example of every case.", body, experiment_subtabs("training-data-latest"), "../")
+    p = ROOT / PAGE
+    p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))
+
+
+if __name__ == "__main__":
+    build()

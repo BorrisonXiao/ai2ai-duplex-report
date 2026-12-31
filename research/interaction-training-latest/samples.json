@@ -1,0 +1,6901 @@
+{
+ "samples": [
+  {
+   "case": "Meeting request, unfinished reasoning streamed",
+   "what": "The Thinking thinker's reasoning arrives every 2 s; MiniCPM says what is being checked, then the answer.",
+   "id": "IN1002-02122",
+   "source": "meetings",
+   "kind": "explicit",
+   "subkind": null,
+   "name": "Nova",
+   "request": "Nova, can you remind me what we need to recover from the crash?",
+   "ack": "Let me check what needs recovery",
+   "thinker": "Qwen3-Omni Thinking",
+   "mode": "stream",
+   "time_scale": 1.273,
+   "thinker_answer": "You need to recover recent P_ files (at least three for one participant) and C_ files for one participant.",
+   "thinker_first_s": 24.202552932054502,
+   "lines": [
+    {
+     "kind": "progress",
+     "text": "I'm looking at lost write access to data."
+    },
+    {
+     "kind": "progress",
+     "text": "I'm looking at three recent P_ files."
+    },
+    {
+     "kind": "final",
+     "text": "You'll need to recover the three most recent P_ files and the C_ files for the project."
+    }
+   ],
+   "finished_line": null,
+   "turns": null,
+   "barge": null,
+   "audio": "audio/IN1002-02122.ogg",
+   "start_unit": 45,
+   "units": [
+    {
+     "t": 0,
+     "unit": 45,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 1,
+     "unit": 46,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 2,
+     "unit": 47,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 3,
+     "unit": 48,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 49,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 50,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 51,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 52,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 53,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 9,
+     "unit": 54,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 10,
+     "unit": 55,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 11,
+     "unit": 56,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 12,
+     "unit": 57,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 13,
+     "unit": 58,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 59,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 60,
+     "heard": "request: Nova, can you remind me what we need to recover from the crash?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 61,
+     "heard": "request: Nova, can you remind me what we need to recover from the crash?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 62,
+     "heard": "request: Nova, can you remind me what we need to recover from the crash?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 18,
+     "unit": 63,
+     "heard": "request: Nova, can you remind me what we need to recover from the crash?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me check<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 19,
+     "unit": 64,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> what needs<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 20,
+     "unit": 65,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> recovery<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 21,
+     "unit": 66,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 22,
+     "unit": 67,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] We are given a transcript of a conversation and a request from a participant to Nova (which is us) to remind them what they need to recover from the crash.\n\nLooking at the transcript, we see that the conversation is about a crash that happened, and they are discussing what data was lost and what they need to recover.\n\nKey points from the transcript about the crash and recovery:\n\n- someone says: \"No, it was there on uh like uh yesterday morning\" and then mentions \"So I was running some experiments and then it was okay, but it's readable only, so I can't write anything, so.\"\n- someone: \"Yeah.\" \n- someone: \"But yeah, still some people are in vacation, so they will really...\" \n- someone: \"Uh they'll get a shock of their life.\" \n- someone: \"Yeah, Sile\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm looking at<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 23,
+     "unit": 68,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> lost write<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 24,
+     "unit": 69,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> access to data.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 25,
+     "unit": 70,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 26,
+     "unit": 71,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] ye will be back and\" \n- someone: \"Pedro\" \n- someone: \"he's not in vacation, but he's in Italy.\" \n- someone: \"Might be the one kind of like if they have read their mails.\" \n- someone: \"He flies to Senegal directly.\" \n- someone: \"Yeah.\" \n- someone: \"So Daniel is well in Italy?\" \n- someone: \"Yeah.\" \n- someone: \"Hmm. But even all over the recent iteration, iterate training set in temp.\" \n- someone: \"Yeah, everything is lost, yeah.\" \n- someone: \"Because like we we s how much we can copy, because it's really so many iterations and\" \n- someone: \"Yeah.\" \n- someone: \"even we thought of really completing minimal experiment also\" \n- someone: \"Yeah.\" \n- someone: \"mm.\" \n- someone: \"Yeah, but it\n[thinking] 's a major loss, no doubt.\" \n- someone: \"But at least, yeah, a script are there every scripts, like at least scripts are there but so if\" \n- someone: \"The data on which we want to run the scripts is not there.\" \n- someone: \"Yeah, if they can decode at least Hemant's P_ files then Hemant\" \n- someone: \"If they can give me my C_ files, then also it's okay.\" \n- someone: \"Yeah.\" \n- someone: \"Mm.\" \n- someone: \"But C_ files yeah. Even if they give you P_ files, it's really better, even you don't really need to ru run all the\" \n- someone: \"Yeah, because I don't need to generate features also, yeah.\" \n- someone: \"Yeah, it's amazing. I n I don't need all my P_ files,\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 27,
+     "unit": 72,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] just three of them.\" \n- someone: \"Yeah yeah, you j just only like recent P_ files\" \n- someone: \"Yeah.\" \n- someone: \"at least.\"\n\nSo, from the conversation, the critical points for recovery are:\n\n- They need the P_ files (specifically, recent P_ files) and possibly the C_ files for A (who is working on features and doesn't need all P_ files, just three of them).\n- someone says: \"if they can decode at least Hemant's P_ files then Hemant\" and someone says: \"If they can give me my C_ files, then also it's okay.\" \n- Also, A clarifies: \"I don't need all my P_ files, just three of them.\"\n\nTherefore, the key items to recover are:\n- Recent P_ files (especially for Hemant, but also for A who only needs three of them)\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm looking at<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 28,
+     "unit": 73,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> three recent<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 29,
+     "unit": 74,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> P_ files.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 30,
+     "unit": 75,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 31,
+     "unit": 76,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] - C_ files (for A)\n\nAdditionally, note that the transcript mentions: \"the most of those things should be there\" but then they say \"everything is lost\" for the training set in temp.\n\nBut the specific request is: \"what we need to recover from the crash\"\n\nSo, the answer should be: We need to recover the recent P_ files (at least three for A) and the C_ files for A.\n\nLet's check the exact words:\n\n- someone: \"if they can decode at least Hemant's P_ files then Hemant\"\n- someone: \"If they can give me my C_ files, then also it's okay.\"\n- someone: \"I don't need all my P_ files, just three of them.\"\n\nSo, the recovery items are:\n- Recent P_ files (for Hemant and for A, but A only needs three)\n- C_ files (for A)\n\nBut note:\n[thinking] the question is for the participant who is asking, and the participant is A (since A is the one who says \"If they can give me my C_ files\"). However, the request is from a participant who is asking Nova to remind them what they need to recover. The participant is not specified by name, but in the context, it's likely A because A was the one who expressed the need for C_ files and P_ files.\n\nBut the request says: \"remind me\" so it's from a participant who is part of the group. However, the transcript doesn't specify who is asking, but we have to answer based on the conversation.\n\nGiven that the conversation is about what is lost and what they need, and the key recovery items are the P_ files and C_ files as discussed.\n\nSo, the answer should be: We need to recover recent P_ files (at least three for A) and C_ files for A\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 32,
+     "unit": 77,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 33,
+     "unit": 78,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] .\n\nBut let's see if there's a more concise way.\n\nAlso, note: someone says \"if they can decode at least Hemant's P_ files\" and someone says \"I don't need all my P_ files, just three of them\", so it's clear that they need the P_ files and specifically for A, three of them.\n\nBut the request is for \"what we need to recover\", so it's general for the group.\n\nHowever, the conversation is about specific files for specific people.\n\nBut the participant is asking for \"what we need to recover\", so we should state the files they need.\n\nLooking at the transcript, the main recovery items are:\n\n- Recent P_ files (for Hemant and for A, but A only needs three)\n- C_ files (for A)\n\nBut note: someone says \"if they can decode at least Hemant's P_ files then Hemant\" and then someone says \"If\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 34,
+     "unit": 79,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 35,
+     "unit": 80,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] they can give me my C_ files, then also it's okay.\" and then someone says \"I don't need all my P_ files, just three of them.\"\n\nSo, the essential recovery items are:\n- Recent P_ files (for Hemant and for A, but A only needs three)\n- C_ files (for A)\n\nBut to be precise, the group needs:\n- Recent P_ files (for Hemant and for A, but A only needs three)\n- C_ files (for A)\n\nHowever, the question is for the participant to be reminded, so we can say:\n\n\"Recent P_ files (at least three for A) and C_ files for A.\"\n\nBut note: the transcript says \"Hemant's P_ files\" and then someone says \"my C_ files\", so it's specific.\n\nBut the request is from a participant, and we don't know who, but the answer should be\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 36,
+     "unit": 81,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 37,
+     "unit": 82,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] based on the conversation.\n\nGiven the context, the recovery items are the P_ files and C_ files as discussed.\n\nSo, the answer: You need to recover recent P_ files (especially for Hemant and someone, with someone only needing three) and C_ files for A.\n\nBut to be concise and in one or two sentences:\n\n\"From the crash, we need to recover recent P_ files (at least three for A) and C_ files for A.\"\n\nBut note: the transcript says \"if they can decode at least Hemant's P_ files then Hemant\" and then someone says \"I don't need all my P_ files, just three of them\", so it's clear.\n\nAlso, note that someone says: \"if they can decode at least Hemant's P_ files then Hemant\" and then someone says \"If they can give me my C_ files, then also it's okay.\" so the\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 38,
+     "unit": 83,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 39,
+     "unit": 84,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] recovery items are:\n\n- Recent P_ files (for Hemant and for A, but A only needs three)\n- C_ files (for A)\n\nBut the request is for \"what we need to recover\", so we can say:\n\n\"We need to recover recent P_ files (especially for Hemant and someone, with someone needing only three) and C_ files for A.\"\n\nHowever, the instruction says: \"Answer the participant's request in one or two sentences using only the conversation.\"\n\nSo, let's use the exact terms from the transcript.\n\nFrom the transcript:\n\n- someone: \"if they can decode at least Hemant's P_ files\"\n- someone: \"If they can give me my C_ files\"\n- someone: \"I don't need all my P_ files, just three of them\"\n\nSo, we can say:\n\n\"Recover recent P_ files (at least three for A) and C_ files for A.\"\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>Still checking.<|chunk_eos|>",
+     "role": "filler"
+    },
+    {
+     "t": 40,
+     "unit": 85,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "filler"
+    },
+    {
+     "t": 41,
+     "unit": 86,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] But to be precise, it's \"recent P_ files\" and \"C_ files\", and the context is that someone only needs three P_ files.\n\nSo, the answer: You need to recover recent P_ files (especially three for A) and C_ files for A.\n\nBut note: the transcript also says \"Hemant's P_ files\", so it's for Hemant too, but the participant is asking for themselves, and the request is from a participant who might be A (since A is the one who says \"my C_ files\"). However, the request doesn't specify, so we should state what the group needs.\n\nBut the question is: \"remind me what we need to recover\", so it's from the participant's perspective.\n\nGiven that, and the fact that the conversation is about what they need, we can say:\n\n\"From the crash, we need to recover recent P_ files (at least\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 42,
+     "unit": 87,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 43,
+     "unit": 88,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] three for A) and C_ files for A.\"\n\nBut let's check if there's any other item? The transcript also mentions \"the training set in temp\" is lost, but they don't specify what to recover for that. Instead, they focus on the P_ and C_ files.\n\nAlso, note: someone says \"the most of those things should be there\" but then they say \"everything is lost\", so the key recovery items are the P_ files and C_ files.\n\nSo, the answer should be:\n\n\"Recover recent P_ files (especially three for A) and C_ files for A.\"\n\nBut to be in one or two sentences:\n\n\"You need to recover recent P_ files (at least three for A) and C_ files for A.\"\n\nYes.\n\nAlso, note: the transcript says \"P_ files\" and \"C_ files\", so we use that notation.\n\nFinal answer: Recover recent P_\n[thinking] files (at least three for A) and C_ files for A.\n[reasoning finished]\n[answer] You need to recover recent P_ files (at least three for one participant) and C_ files for one participant.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>You'll need to<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 44,
+     "unit": 89,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> recover the<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 45,
+     "unit": 90,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> three most recent<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 46,
+     "unit": 91,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> P_ files<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 47,
+     "unit": 92,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> and the C_<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 48,
+     "unit": 93,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> files for<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 49,
+     "unit": 94,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the project.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 50,
+     "unit": 95,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 51,
+     "unit": 96,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 52,
+     "unit": 97,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "Meeting request, finished reasoning in one block",
+   "what": "Adaptive thinking: the finished reasoning arrives at once and the answer a few seconds later; MiniCPM says what was worked out meanwhile.",
+   "id": "IS1006b-02018",
+   "source": "meetings",
+   "kind": "implicit",
+   "subkind": null,
+   "name": "Orla",
+   "request": "Can you remind us what we decided about automatic on off control for the TV remote?",
+   "ack": "Let me check the decision on automatic on off",
+   "thinker": "Qwen3-Omni Thinking",
+   "mode": "block",
+   "time_scale": 0.561,
+   "thinker_answer": "They decided that automatic on/off control is not possible at the current price point of twelve point five Euros and is difficult to implement.",
+   "thinker_first_s": 8.926780193693006,
+   "lines": [
+    {
+     "kind": "progress",
+     "text": "I'm looking at the feasibility of automatic on/off control."
+    },
+    {
+     "kind": "progress",
+     "text": "I'm checking the discussion about automatic on/off control."
+    },
+    {
+     "kind": "final",
+     "text": "Automatic on/off control isn't possible at the current price point of twelve point five Euros and is difficult to implement."
+    }
+   ],
+   "finished_line": "Automatic on/off control isn't possible at twelve point five Euros and is difficult to implement.",
+   "turns": null,
+   "barge": null,
+   "audio": "audio/IS1006b-02018.ogg",
+   "start_unit": 45,
+   "units": [
+    {
+     "t": 0,
+     "unit": 45,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 1,
+     "unit": 46,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 2,
+     "unit": 47,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 3,
+     "unit": 48,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 49,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 50,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 51,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 52,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 53,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 9,
+     "unit": 54,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 10,
+     "unit": 55,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 11,
+     "unit": 56,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 12,
+     "unit": 57,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 13,
+     "unit": 58,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 59,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 60,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 61,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 62,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 18,
+     "unit": 63,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 19,
+     "unit": 64,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 20,
+     "unit": 65,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 21,
+     "unit": 66,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 22,
+     "unit": 67,
+     "heard": "request: Can you remind us what we decided about automatic on off control for the TV remote?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me check<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 23,
+     "unit": 68,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the decision<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 24,
+     "unit": 69,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> on automatic on<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 25,
+     "unit": 70,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> off<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 26,
+     "unit": 71,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 27,
+     "unit": 72,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 28,
+     "unit": 73,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 29,
+     "unit": 74,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 30,
+     "unit": 75,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 31,
+     "unit": 76,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[reasoning finished] \u2026 If the information is missing, say so.\" However, the information is present.\n\nNow, let's check the conversation again for exactness.\n\nIn the transcript, someone says: \"I think automatic on off control uh it's not possible\" and then adds \"In current price, yeah. Maybe in the next step if we make it work.\"\n\nBut the decision is that it's not possible now, so we don't need to mention the future possibility for the reminder of what they decided.\n\nSo the answer should be: \"They decided that automatic on/off control is not possible at the current price point of twelve point five Euros and is difficult to implement.\"\n\nBut note: the transcript says \"twelve point five Euros\", so we can use that.\n\nHowever, the request is to use only the conversation, so we can say: \"They decided that automatic on/off control is not possible at the current price point of twelve point five Euros and is difficult to implement.\"\n\nBut let's see if we can make it more concise and directly from the text.\n\nAlternatively: \"They decided that automatic on/off control is not possible because it's difficult and too expensive at the current price point of twelve point five Euros.\"\n\nBut the exact words: \"automatic on off control uh it's not possible\" and \"It's difficult\" and \"in current price\".\n\nSo: \"They decided that automatic on/off control is not possible at the current price point and is difficult to implement.\"\n\nBut we should include the price? The transcript says \"twelve point five Euros\", so it's part of the conversation.\n\nHowever, the request doesn't specify if we need the exact number, but since it's in the conversation, we can include it.\n\nBut the instruction says: \"using only the conversation\", so we can use the phrase.\n\nSo: \"They decided that automatic on/off control is not possible at the current price point of twelve point five Euros and is difficult to implement.\"\n\nBut note: the transcript says \"twelve point five Euros\", so we write it as \"twelve point five Euros\".\n\nHowever, in the answer, we can say \"twelve point five Euros\" as per the transcript.\n\nBut let's check: in the transcript, it's written as \"twelve point five Euros\".\n\nSo the answer:\n\n\"They decided that automatic on/off control is not possible at the current price point of twelve point five Euros and is difficult to implement.\"\n\nBut the request is for one or two sentences. This is one sentence.\n\nAlternatively, we can split: \"They decided that automatic on/off control is not possible at the current price point of twelve point five Euros. It is also considered difficult to implement.\"\n\nBut the first sentence is sufficient.\n\nNow, note: the transcript also has \"maybe in the next step\", but that is a possibility for the future, not the decision for the current product. So for the decision about the current design, it's not included.\n\nTherefore, the answer is as above.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>Automatic on/off control<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 32,
+     "unit": 77,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> isn't possible<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 33,
+     "unit": 78,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> at twelve point<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 34,
+     "unit": 79,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> five Euros<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 35,
+     "unit": 80,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> and is difficult<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 36,
+     "unit": 81,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> to implement.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 37,
+     "unit": 82,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 38,
+     "unit": 83,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[answer] They decided that automatic on/off control is not possible at the current price point of twelve point five Euros and is difficult to implement.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>Automatic on/off control<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 39,
+     "unit": 84,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> isn't possible<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 40,
+     "unit": 85,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> at the current<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 41,
+     "unit": 86,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> price point<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 42,
+     "unit": 87,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> of twelve point<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 43,
+     "unit": 88,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> five Euros<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 44,
+     "unit": 89,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> and is difficult<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 45,
+     "unit": 90,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> to implement.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 46,
+     "unit": 91,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 47,
+     "unit": 92,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 48,
+     "unit": 93,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "Meeting request, fast Instruct thinker",
+   "what": "No reasoning: the answer arrives within seconds.",
+   "id": "IS1007d-00245",
+   "source": "meetings",
+   "kind": "named-inside",
+   "subkind": null,
+   "name": "Assistant",
+   "request": "Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+   "ack": "Let me check the microphone detail",
+   "thinker": "Qwen3-Omni Instruct",
+   "mode": null,
+   "time_scale": 2.131,
+   "thinker_answer": "One participant says it's a single microphone, not a microphone array.",
+   "thinker_first_s": 0.2563706260367762,
+   "lines": [
+    {
+     "kind": "final",
+     "text": "The microphone is a single unit, not an array of microphones."
+    }
+   ],
+   "finished_line": null,
+   "turns": null,
+   "barge": null,
+   "audio": "audio/IS1007d-00245.ogg",
+   "start_unit": 45,
+   "units": [
+    {
+     "t": 0,
+     "unit": 45,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 1,
+     "unit": 46,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 2,
+     "unit": 47,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 3,
+     "unit": 48,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 49,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 50,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 51,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 52,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 53,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 9,
+     "unit": 54,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 10,
+     "unit": 55,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 11,
+     "unit": 56,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 12,
+     "unit": 57,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 13,
+     "unit": 58,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 59,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 60,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 61,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 62,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 18,
+     "unit": 63,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 19,
+     "unit": 64,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 20,
+     "unit": 65,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 21,
+     "unit": 66,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 22,
+     "unit": 67,
+     "heard": "request: Assistant, can you confirm if the microphone is actually a single mic or a microphone array?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 23,
+     "unit": 68,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me check<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 24,
+     "unit": 69,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the microphone<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 25,
+     "unit": 70,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> detail<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 26,
+     "unit": 71,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 27,
+     "unit": 72,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[answer] One participant says it's a single microphone, not a microphone array.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>The microphone is<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 28,
+     "unit": 73,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> a single<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 29,
+     "unit": 74,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> unit, not an<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 30,
+     "unit": 75,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> array of<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 31,
+     "unit": 76,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> microphones.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 32,
+     "unit": 77,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 33,
+     "unit": 78,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 34,
+     "unit": 79,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "Meeting request with a speaker note",
+   "what": "The note (\u201c[speakers] \u2026\u201d) arrives with the answer, so names come from the notes, never from speaker letters.",
+   "id": "IN1001-00621",
+   "source": "meetings",
+   "kind": "named-inside",
+   "subkind": null,
+   "name": "Assistant",
+   "request": "Assistant, can you show me the part about shot boundary detection that's in French?",
+   "ack": "I'm checking the French part",
+   "thinker": "Qwen3-Omni Instruct",
+   "mode": null,
+   "time_scale": 0.594,
+   "thinker_answer": "Olivier says the part about shot boundary detection is in French and mentions it was on the whiteboard.",
+   "thinker_first_s": 0.08426383902831003,
+   "lines": [
+    {
+     "kind": "final",
+     "text": "Olivier mentioned that the section on shot boundary detection is in French and was written on the whiteboard."
+    }
+   ],
+   "finished_line": null,
+   "turns": null,
+   "barge": null,
+   "audio": "audio/IN1001-00621.ogg",
+   "start_unit": 45,
+   "units": [
+    {
+     "t": 0,
+     "unit": 45,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 1,
+     "unit": 46,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 2,
+     "unit": 47,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 3,
+     "unit": 48,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 49,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 50,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 51,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 52,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 53,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 9,
+     "unit": 54,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 10,
+     "unit": 55,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 11,
+     "unit": 56,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 12,
+     "unit": 57,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 13,
+     "unit": 58,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 59,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 60,
+     "heard": "request: Assistant, can you show me the part about shot boundary detection that's in French?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 61,
+     "heard": "request: Assistant, can you show me the part about shot boundary detection that's in French?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 62,
+     "heard": "request: Assistant, can you show me the part about shot boundary detection that's in French?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 18,
+     "unit": 63,
+     "heard": "request: Assistant, can you show me the part about shot boundary detection that's in French?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 19,
+     "unit": 64,
+     "heard": "request: Assistant, can you show me the part about shot boundary detection that's in French?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 20,
+     "unit": 65,
+     "heard": "request: Assistant, can you show me the part about shot boundary detection that's in French?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>I'm checking the<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 21,
+     "unit": 66,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> French part<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 22,
+     "unit": 67,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 23,
+     "unit": 68,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[speakers] B is Olivier\n[answer] Olivier says the part about shot boundary detection is in French and mentions it was on the whiteboard.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>Olivier mentioned that<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 24,
+     "unit": 69,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the section<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 25,
+     "unit": 70,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> on shot boundary<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 26,
+     "unit": 71,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> detection is<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 27,
+     "unit": 72,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> in French and<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 28,
+     "unit": 73,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> was written<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 29,
+     "unit": 74,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> on the whiteboard.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 30,
+     "unit": 75,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 31,
+     "unit": 76,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 32,
+     "unit": 77,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "Meeting speech not for the assistant",
+   "what": "A question to another participant: stay silent.",
+   "id": "ES2014a-00498",
+   "source": "meetings",
+   "kind": "non-target",
+   "subkind": "N2",
+   "name": "Echo",
+   "request": "C, do you think cats are more clever than dogs?",
+   "ack": null,
+   "thinker": null,
+   "mode": null,
+   "time_scale": null,
+   "thinker_answer": null,
+   "thinker_first_s": null,
+   "lines": [],
+   "finished_line": null,
+   "turns": null,
+   "barge": null,
+   "audio": "audio/ES2014a-00498.ogg",
+   "start_unit": 45,
+   "units": [
+    {
+     "t": 0,
+     "unit": 45,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 1,
+     "unit": 46,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 2,
+     "unit": 47,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 3,
+     "unit": 48,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 49,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 50,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 51,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 52,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 53,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 9,
+     "unit": 54,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 10,
+     "unit": 55,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 11,
+     "unit": 56,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 12,
+     "unit": 57,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 13,
+     "unit": 58,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 59,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 60,
+     "heard": "request: C, do you think cats are more clever than dogs?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 61,
+     "heard": "request: C, do you think cats are more clever than dogs?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 62,
+     "heard": "request: C, do you think cats are more clever than dogs?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 18,
+     "unit": 63,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 19,
+     "unit": 64,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 20,
+     "unit": 65,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 21,
+     "unit": 66,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 22,
+     "unit": 67,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "Two requests in one meeting",
+   "what": "The meeting goes on after the first answer; the second request also goes to the thinker.",
+   "id": "P8-IS1001c-00283-00497",
+   "source": "two requests",
+   "kind": "pair",
+   "subkind": null,
+   "name": "Leo",
+   "request": "Can you remind us if the voice recognition chip can be adapted for commands?",
+   "ack": null,
+   "thinker": "Qwen3-Omni Thinking",
+   "mode": "stream",
+   "time_scale": 2.176,
+   "thinker_answer": "Yes, one participant stated that the voice recognition chip can be adapted for commands, saying it is possible to use it for simpler commands instead of recording answers, and that they could use it if it's already developed as a chip.",
+   "thinker_first_s": 12.981424284636976,
+   "lines": [
+    {
+     "kind": "progress",
+     "text": "I'm looking at an email about the chip from manufacturing."
+    },
+    {
+     "kind": "progress",
+     "text": "I'm looking at the chip's ability to recognize new commands."
+    },
+    {
+     "kind": "final",
+     "text": "Yes, the voice recognition chip can be adapted for commands. It's possible to use it for simpler commands instead of recording answers, if it's already developed as a chip."
+    }
+   ],
+   "finished_line": null,
+   "turns": null,
+   "barge": null,
+   "audio": "audio/P8-IS1001c-00283-00497.ogg",
+   "start_unit": 50,
+   "units": [
+    {
+     "t": 0,
+     "unit": 50,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 1,
+     "unit": 51,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 2,
+     "unit": 52,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 3,
+     "unit": 53,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 54,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 55,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 56,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 57,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 58,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 9,
+     "unit": 59,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 10,
+     "unit": 60,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 11,
+     "unit": 61,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 12,
+     "unit": 62,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 13,
+     "unit": 63,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 64,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 65,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 66,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 67,
+     "heard": "request: Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me check<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 18,
+     "unit": 68,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the cost<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 19,
+     "unit": 69,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> comparison<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 20,
+     "unit": 70,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 21,
+     "unit": 71,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] We are given a transcript of a conversation and a participant request to Leo (the reasoning part). The request is: \"Leo, can you check if the wheel sensor is really necessary or if we can use push buttons instead?\"\n\nLooking at the transcript, we see that the conversation revolves around the design of a remote control. Specifically, the Industrial Designer has raised the issue about the wheel sensor being expensive compared to push buttons.\n\nKey points from the transcript:\n- B (Industrial Designer) states: \"a wheel sensor is fifty time the price of a a a push button.\"\n- B then asks: \"if we could combine something with the push button\" to avoid using the wheel sensor.\n- A (the meeting organizer) asks: \"will this with uh including all possible things, so buttons, wheel and the chip, be uh lower than twelve Euros to produce?\"\n- someone responds: \"But I don't think that uh we should...\"\n\nHowever, note that the transcript ends abruptly with someone saying \"But I don't think that uh we should\" and then there's a cut-off. The exact continuation is missing, but the context is that they are discussing the cost and necessity of the wheel sensor.\n\nThe request to Leo is to check if the wheel sensor is necessary or if push buttons can be used instead. From the conversation, we see that:\n- B (the Industrial Designer) is the one who brought up the issue: he found that the wheel sensor is very expensive (50 times the cost of a push button) and suggested that they might be able to use push buttons instead (by combining with something).\n- However, the conversation doesn't conclude on whether they decided to use push buttons or not. It ends with someone saying he doesn't think they should (presumably without the wheel sensor) but without completing the thought.\n\nBut note: the request is for Leo to check based on the conversation. The transcript does not provide a final decision. It only shows that the issue was raised and discussed, but no resolution is given.\n\nTherefore, the information about whether the wheel sensor is necessary or if push buttons can be used is not resolved in the transcript. We only have the discussion of the problem (cost) and the suggestion to consider push buttons, but no confirmation of what they decided.\n\nSo, according to the instructions: \"If the information is missing, say so.\"\n\nThus, the answer should be that the transcript does not provide a conclusion on whether the wheel sensor is necessary or if push buttons can be used instead.\n[reasoning finished]\n[answer] The transcript shows the Industrial Designer raising concerns about the wheel sensor's high cost (50 times a push button) and suggesting alternatives, but no final decision is made on whether the sensor is necessary or if push buttons alone can suffice.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>The wheel sensor<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 22,
+     "unit": 72,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> costs 50<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 23,
+     "unit": 73,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> times more than<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 24,
+     "unit": 74,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> a push<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 25,
+     "unit": 75,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> button, and the<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 26,
+     "unit": 76,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> Industrial Designer<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 27,
+     "unit": 77,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> suggested alternatives. No<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 28,
+     "unit": 78,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> decision has<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 29,
+     "unit": 79,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> been made on<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 30,
+     "unit": 80,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> whether the<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 31,
+     "unit": 81,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> sensor is necessary<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 32,
+     "unit": 82,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> or if<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 33,
+     "unit": 83,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> push buttons alone<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 34,
+     "unit": 84,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> can suffice.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 35,
+     "unit": 85,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 36,
+     "unit": 86,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 37,
+     "unit": 87,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 38,
+     "unit": 88,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 39,
+     "unit": 89,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 40,
+     "unit": 90,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 41,
+     "unit": 91,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 42,
+     "unit": 92,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 43,
+     "unit": 93,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 44,
+     "unit": 94,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 45,
+     "unit": 95,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 46,
+     "unit": 96,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 47,
+     "unit": 97,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 48,
+     "unit": 98,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 49,
+     "unit": 99,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 50,
+     "unit": 100,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 51,
+     "unit": 101,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 52,
+     "unit": 102,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 53,
+     "unit": 103,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 54,
+     "unit": 104,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 55,
+     "unit": 105,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 56,
+     "unit": 106,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 57,
+     "unit": 107,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 58,
+     "unit": 108,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 59,
+     "unit": 109,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 60,
+     "unit": 110,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 61,
+     "unit": 111,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 62,
+     "unit": 112,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 63,
+     "unit": 113,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 64,
+     "unit": 114,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 65,
+     "unit": 115,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 66,
+     "unit": 116,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 67,
+     "unit": 117,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 68,
+     "unit": 118,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 69,
+     "unit": 119,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 70,
+     "unit": 120,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 71,
+     "unit": 121,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 72,
+     "unit": 122,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 73,
+     "unit": 123,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 74,
+     "unit": 124,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 75,
+     "unit": 125,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 76,
+     "unit": 126,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 77,
+     "unit": 127,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 78,
+     "unit": 128,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 79,
+     "unit": 129,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 80,
+     "unit": 130,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 81,
+     "unit": 131,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 82,
+     "unit": 132,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 83,
+     "unit": 133,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 84,
+     "unit": 134,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 85,
+     "unit": 135,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 86,
+     "unit": 136,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 87,
+     "unit": 137,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 88,
+     "unit": 138,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 89,
+     "unit": 139,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 90,
+     "unit": 140,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 91,
+     "unit": 141,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 92,
+     "unit": 142,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 93,
+     "unit": 143,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 94,
+     "unit": 144,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 95,
+     "unit": 145,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 96,
+     "unit": 146,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 97,
+     "unit": 147,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 98,
+     "unit": 148,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 99,
+     "unit": 149,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 100,
+     "unit": 150,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 101,
+     "unit": 151,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 102,
+     "unit": 152,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 103,
+     "unit": 153,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 104,
+     "unit": 154,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 105,
+     "unit": 155,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 106,
+     "unit": 156,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 107,
+     "unit": 157,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 108,
+     "unit": 158,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 109,
+     "unit": 159,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 110,
+     "unit": 160,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 111,
+     "unit": 161,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 112,
+     "unit": 162,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 113,
+     "unit": 163,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 114,
+     "unit": 164,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 115,
+     "unit": 165,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 116,
+     "unit": 166,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 117,
+     "unit": 167,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 118,
+     "unit": 168,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 119,
+     "unit": 169,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 120,
+     "unit": 170,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 121,
+     "unit": 171,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 122,
+     "unit": 172,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 123,
+     "unit": 173,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 124,
+     "unit": 174,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 125,
+     "unit": 175,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 126,
+     "unit": 176,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 127,
+     "unit": 177,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 128,
+     "unit": 178,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 129,
+     "unit": 179,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 130,
+     "unit": 180,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 131,
+     "unit": 181,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 132,
+     "unit": 182,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 133,
+     "unit": 183,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 134,
+     "unit": 184,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 135,
+     "unit": 185,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 136,
+     "unit": 186,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 137,
+     "unit": 187,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 138,
+     "unit": 188,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 139,
+     "unit": 189,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 140,
+     "unit": 190,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 141,
+     "unit": 191,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 142,
+     "unit": 192,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 143,
+     "unit": 193,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 144,
+     "unit": 194,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 145,
+     "unit": 195,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 146,
+     "unit": 196,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 147,
+     "unit": 197,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 148,
+     "unit": 198,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 149,
+     "unit": 199,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 150,
+     "unit": 200,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 151,
+     "unit": 201,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 152,
+     "unit": 202,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 153,
+     "unit": 203,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 154,
+     "unit": 204,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 155,
+     "unit": 205,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 156,
+     "unit": 206,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 157,
+     "unit": 207,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 158,
+     "unit": 208,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 159,
+     "unit": 209,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 160,
+     "unit": 210,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 161,
+     "unit": 211,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 162,
+     "unit": 212,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 163,
+     "unit": 213,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 164,
+     "unit": 214,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 165,
+     "unit": 215,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 166,
+     "unit": 216,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 167,
+     "unit": 217,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 168,
+     "unit": 218,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 169,
+     "unit": 219,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 170,
+     "unit": 220,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 171,
+     "unit": 221,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 172,
+     "unit": 222,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 173,
+     "unit": 223,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 174,
+     "unit": 224,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 175,
+     "unit": 225,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 176,
+     "unit": 226,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 177,
+     "unit": 227,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 178,
+     "unit": 228,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 179,
+     "unit": 229,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 180,
+     "unit": 230,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 181,
+     "unit": 231,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 182,
+     "unit": 232,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 183,
+     "unit": 233,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 184,
+     "unit": 234,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 185,
+     "unit": 235,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 186,
+     "unit": 236,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 187,
+     "unit": 237,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 188,
+     "unit": 238,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 189,
+     "unit": 239,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 190,
+     "unit": 240,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 191,
+     "unit": 241,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 192,
+     "unit": 242,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 193,
+     "unit": 243,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 194,
+     "unit": 244,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 195,
+     "unit": 245,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 196,
+     "unit": 246,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 197,
+     "unit": 247,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 198,
+     "unit": 248,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 199,
+     "unit": 249,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 200,
+     "unit": 250,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 201,
+     "unit": 251,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 202,
+     "unit": 252,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 203,
+     "unit": 253,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 204,
+     "unit": 254,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 205,
+     "unit": 255,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 206,
+     "unit": 256,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 207,
+     "unit": 257,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 208,
+     "unit": 258,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 209,
+     "unit": 259,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 210,
+     "unit": 260,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 211,
+     "unit": 261,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 212,
+     "unit": 262,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 213,
+     "unit": 263,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 214,
+     "unit": 264,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 215,
+     "unit": 265,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 216,
+     "unit": 266,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 217,
+     "unit": 267,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 218,
+     "unit": 268,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 219,
+     "unit": 269,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 220,
+     "unit": 270,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 221,
+     "unit": 271,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 222,
+     "unit": 272,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 223,
+     "unit": 273,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 224,
+     "unit": 274,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 225,
+     "unit": 275,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 226,
+     "unit": 276,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 227,
+     "unit": 277,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 228,
+     "unit": 278,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 229,
+     "unit": 279,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 230,
+     "unit": 280,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 231,
+     "unit": 281,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 232,
+     "unit": 282,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 233,
+     "unit": 283,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 234,
+     "unit": 284,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 235,
+     "unit": 285,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 236,
+     "unit": 286,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 237,
+     "unit": 287,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 238,
+     "unit": 288,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 239,
+     "unit": 289,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 240,
+     "unit": 290,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 241,
+     "unit": 291,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 242,
+     "unit": 292,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 243,
+     "unit": 293,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 244,
+     "unit": 294,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 245,
+     "unit": 295,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 246,
+     "unit": 296,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 247,
+     "unit": 297,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 248,
+     "unit": 298,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 249,
+     "unit": 299,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 250,
+     "unit": 300,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 251,
+     "unit": 301,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 252,
+     "unit": 302,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 253,
+     "unit": 303,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 254,
+     "unit": 304,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 255,
+     "unit": 305,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 256,
+     "unit": 306,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 257,
+     "unit": 307,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 258,
+     "unit": 308,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 259,
+     "unit": 309,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 260,
+     "unit": 310,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 261,
+     "unit": 311,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 262,
+     "unit": 312,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 263,
+     "unit": 313,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 264,
+     "unit": 314,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 265,
+     "unit": 315,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 266,
+     "unit": 316,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 267,
+     "unit": 317,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 268,
+     "unit": 318,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 269,
+     "unit": 319,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 270,
+     "unit": 320,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 271,
+     "unit": 321,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 272,
+     "unit": 322,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 273,
+     "unit": 323,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 274,
+     "unit": 324,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 275,
+     "unit": 325,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 276,
+     "unit": 326,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 277,
+     "unit": 327,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 278,
+     "unit": 328,
+     "heard": "request: Can you remind us if the voice recognition chip can be adapted for commands?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 279,
+     "unit": 329,
+     "heard": "request: Can you remind us if the voice recognition chip can be adapted for commands?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 280,
+     "unit": 330,
+     "heard": "request: Can you remind us if the voice recognition chip can be adapted for commands?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 281,
+     "unit": 331,
+     "heard": "request: Can you remind us if the voice recognition chip can be adapted for commands?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me check<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 282,
+     "unit": 332,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the chip<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 283,
+     "unit": 333,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> adaptation<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 284,
+     "unit": 334,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 285,
+     "unit": 335,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] We are given a transcript of a conversation and a participant request: \"Can you remind us if the voice recognition chip can be adapted for commands?\"\n\nLooking at the transcript, we need to find where the voice recognition chip is discussed and whether it can be adapted for commands.\n\nKey parts from the transcript:\n- someone: \"Also Did you receive the email about the voice recognition?\"\n- someone: \"I haven't\"\n- someone: \"Yeah. You we uh an email from the manufacturing division that\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm looking at<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 286,
+     "unit": 336,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> an email<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 287,
+     "unit": 337,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> about the chip<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 288,
+     "unit": 338,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> from manufacturing.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 289,
+     "unit": 339,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 290,
+     "unit": 340,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] they have basically a voice recognition chip already developed.\"\n- someone: \"it says that ri right now they just use it to uh to record uh answers to particular questions. But I guess\"\n- someone: \"And\"\n- someone: \"it could\"\n- someone: \"could\"\n- someone: \"be\"\n- someone: \"it be adapted?\"\n- someone: \"I guess it's possible. I mean instead of recording the answers you can just uh record uh something simpler like\"\n- someone: \"Okay\"\n- someone: \"a\"\n- someone: \"and\n[thinking] \"\n- someone: \"command.\"\n- someone: \"there can uh recognize some commands\"\n- someone: \"Yeah\"\n- someone: \"and stuff?\"\n- someone: \"you reco recognize commands and you can record new commands and stuff, so if they already\"\n- someone: \"Okay.\"\n- someone: \"have it as uh as a chip\"\n- someone: \"Yeah.\"\n- someone: \"then we we could use it.\"\n\nFrom this, we see that someone states that the chip is currently used for recording answers to questions, but they think it can be adapted\n[thinking] to recognize commands. Specifically:\n- someone says: \"I guess it's possible. I mean instead of recording the answers you can just uh record uh something simpler like a command.\"\n- Then C continues: \"you reco recognize commands and you can record new commands and stuff\"\n\nTherefore, the voice recognition chip can be adapted for commands.\n\nThe participant request is asking for a reminder about this. Since the transcript clearly states that it is possible, we can answer accordingly.\n\nWe must answer in one or two sentences using only the conversation. If information is missing, say so\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm looking at<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 291,
+     "unit": 341,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the chip's<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 292,
+     "unit": 342,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> ability to recognize<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 293,
+     "unit": 343,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> new commands.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 294,
+     "unit": 344,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 295,
+     "unit": 345,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[thinking] . But here, the information is present.\n\nAnswer should be:\nYes, according to the conversation, someone states that the voice recognition chip can be adapted to recognize commands, as it is possible to use it for simpler commands instead of recording answers.\n\nBut note: we are to use only the conversation. So we can quote or paraphrase the key points.\n\nLet's craft a concise response:\n\nFrom the transcript: someone says, \"I guess it's possible. I mean instead of recording the answers you can just uh record uh something simpler like a command.\" and then\n[thinking] adds that it can recognize commands.\n\nSo: Yes, someone states that the chip can be adapted to recognize commands, as it is possible to use it for simpler commands instead of recording answers.\n\nBut to be precise and within the constraint of one or two sentences:\n\n\"Yes, someone mentioned that the chip can be adapted to recognize commands, stating it's possible to use it for simpler commands instead of recording answers.\"\n\nHowever, note the exact words: \"I guess it's possible. I mean instead of recording the answers you can just uh record uh something simpler like a command\n[thinking] .\"\n\nWe can say: According to someone, the voice recognition chip can be adapted for commands because it's possible to use it for simpler commands instead of recording answers.\n\nBut the request is to remind us, so we can state it clearly.\n\nFinal answer:\n[reasoning finished]\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 296,
+     "unit": 346,
+     "heard": "meeting",
+     "injected": "<tool_response>\n[answer] Yes, one participant stated that the voice recognition chip can be adapted for commands, saying it is possible to use it for simpler commands instead of recording answers, and that they could use it if it's already developed as a chip.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>Yes, the voice<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 297,
+     "unit": 347,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> recognition chip<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 298,
+     "unit": 348,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> can be adapted<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 299,
+     "unit": 349,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> for commands.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 300,
+     "unit": 350,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> It's possible to<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 301,
+     "unit": 351,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> use it<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 302,
+     "unit": 352,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> for simpler commands<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 303,
+     "unit": 353,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> instead of<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 304,
+     "unit": 354,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> recording answers, if<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 305,
+     "unit": 355,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> it's already<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 306,
+     "unit": 356,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> developed as a<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 307,
+     "unit": 357,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> chip.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 308,
+     "unit": 358,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 309,
+     "unit": 359,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 310,
+     "unit": 360,
+     "heard": "meeting",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "One-to-one quick questions",
+   "what": "MiniCPM answers itself; these replies are its own, recorded from the untrained model.",
+   "id": "S7t-q00020",
+   "source": "one-to-one",
+   "kind": "solo-quick",
+   "subkind": null,
+   "name": "Kai",
+   "request": "Thank you for reminding me about the meeting.",
+   "ack": null,
+   "thinker": null,
+   "mode": null,
+   "time_scale": null,
+   "thinker_answer": null,
+   "thinker_first_s": null,
+   "lines": [],
+   "finished_line": null,
+   "turns": [
+    "What\u2019s a good reason to take a five-minute break during the day?",
+    "Thanks for starting the morning playlist.",
+    "Thank you for reminding me about the meeting."
+   ],
+   "barge": null,
+   "audio": "audio/S7t-q00020.ogg",
+   "start_unit": 0,
+   "units": [
+    {
+     "t": 0,
+     "unit": 0,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 1,
+     "unit": 1,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 2,
+     "unit": 2,
+     "heard": "user: What\u2019s a good reason to take a five-minute break during the day?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 3,
+     "unit": 3,
+     "heard": "user: What\u2019s a good reason to take a five-minute break during the day?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 4,
+     "unit": 4,
+     "heard": "user: What\u2019s a good reason to take a five-minute break during the day?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 5,
+     "unit": 5,
+     "heard": "user: What\u2019s a good reason to take a five-minute break during the day?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 6,
+     "unit": 6,
+     "heard": "user: What\u2019s a good reason to take a five-minute break during the day?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 7,
+     "unit": 7,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> A five-minute break can<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 8,
+     "unit": 8,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> help you recharge,<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 9,
+     "unit": 9,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> clear your<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 10,
+     "unit": 10,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> mind, and stay focused.<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 11,
+     "unit": 11,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> It gives<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 12,
+     "unit": 12,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> your brain a quick reset,<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 13,
+     "unit": 13,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> which can<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 14,
+     "unit": 14,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> improve productivity<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 15,
+     "unit": 15,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> when you get back<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 16,
+     "unit": 16,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> to work. Plus,<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 17,
+     "unit": 17,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> it\u2019s a<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 18,
+     "unit": 18,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> nice way to stretch or<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 19,
+     "unit": 19,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> just step away from<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 20,
+     "unit": 20,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> screens for a bit.<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 21,
+     "unit": 21,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 22,
+     "unit": 22,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 23,
+     "unit": 23,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 24,
+     "unit": 24,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 25,
+     "unit": 25,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 26,
+     "unit": 26,
+     "heard": "user: Thanks for starting the morning playlist.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 27,
+     "unit": 27,
+     "heard": "user: Thanks for starting the morning playlist.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 28,
+     "unit": 28,
+     "heard": "user: Thanks for starting the morning playlist.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 29,
+     "unit": 29,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> You're welcome!<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 30,
+     "unit": 30,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> I'm glad<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 31,
+     "unit": 31,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the music is helping<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 32,
+     "unit": 32,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> set the tone for<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 33,
+     "unit": 33,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> your day.<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 34,
+     "unit": 34,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> Is there anything<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 35,
+     "unit": 35,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> else you'd like to<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 36,
+     "unit": 36,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> add or change?<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 37,
+     "unit": 37,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 38,
+     "unit": 38,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 39,
+     "unit": 39,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 40,
+     "unit": 40,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 41,
+     "unit": 41,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 42,
+     "unit": 42,
+     "heard": "user: Thank you for reminding me about the meeting.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 43,
+     "unit": 43,
+     "heard": "user: Thank you for reminding me about the meeting.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 44,
+     "unit": 44,
+     "heard": "user: Thank you for reminding me about the meeting.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> No problem at<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 45,
+     "unit": 45,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> all. I hope<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 46,
+     "unit": 46,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> everything goes smoothly.<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 47,
+     "unit": 47,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> Do<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 48,
+     "unit": 48,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> you need any last-minute<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 49,
+     "unit": 49,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> prep tips before<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 50,
+     "unit": 50,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> heading in?<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 51,
+     "unit": 51,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 52,
+     "unit": 52,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 53,
+     "unit": 53,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 54,
+     "unit": 54,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    }
+   ]
+  },
+  {
+   "case": "One-to-one calculation, reasoning streamed",
+   "what": "A quick question, then a request for the thinker.",
+   "id": "S7t-r00785",
+   "source": "one-to-one",
+   "kind": "solo-reason",
+   "subkind": null,
+   "name": "Orla",
+   "request": "Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+   "ack": "Let me check.",
+   "thinker": "Qwen3-Omni Thinking",
+   "mode": "stream",
+   "time_scale": 2.466,
+   "thinker_answer": "The remaining budget is 1,050. Let me know if you need further assistance!",
+   "thinker_first_s": 2.9101100331712515,
+   "lines": [
+    {
+     "kind": "progress",
+     "text": "I'm checking the budget and spent amount."
+    },
+    {
+     "kind": "final",
+     "text": "The remaining budget is 1,050. Let me know if you need further assistance!"
+    }
+   ],
+   "finished_line": null,
+   "turns": [
+    "Orla, could you please turn off the kitchen light?",
+    "Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?"
+   ],
+   "barge": null,
+   "audio": "audio/S7t-r00785.ogg",
+   "start_unit": 0,
+   "units": [
+    {
+     "t": 0,
+     "unit": 0,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 1,
+     "unit": 1,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 2,
+     "unit": 2,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 3,
+     "unit": 3,
+     "heard": "user: Orla, could you please turn off the kitchen light?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 4,
+     "unit": 4,
+     "heard": "user: Orla, could you please turn off the kitchen light?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 5,
+     "unit": 5,
+     "heard": "user: Orla, could you please turn off the kitchen light?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 6,
+     "unit": 6,
+     "heard": "user: Orla, could you please turn off the kitchen light?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> Sure, I'll<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 7,
+     "unit": 7,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> turn off the kitchen light<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 8,
+     "unit": 8,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> for you. Is there anything<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 9,
+     "unit": 9,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> else you need help with?<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 10,
+     "unit": 10,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 11,
+     "unit": 11,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 12,
+     "unit": 12,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 13,
+     "unit": 13,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 14,
+     "unit": 14,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 15,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 16,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 17,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 18,
+     "unit": 18,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 19,
+     "unit": 19,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 20,
+     "unit": 20,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 21,
+     "unit": 21,
+     "heard": "user: Orla, i have a budget of three thousand and seventy and already spent two thousand and twenty on essentials, how much is left?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me check.<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 22,
+     "unit": 22,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 23,
+     "unit": 23,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 24,
+     "unit": 24,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] Okay, let me figure out how to handle this. The user is asking about their remaining budget after spending on essentials. They mentioned a budget of 3070 and spent 2020 on essentials. So, subtracting 2020 from 3070 gives 1050. Wait, let me check that math again. 3070 minus 2020: 3070 - 2000 is 1070, then minus 20 more is 1050. Yeah, that's right.\n[thinking] So the remaining amount is 1050. The user probably needs to know how much they have left for other expenses. I should make sure there's no missing info here. They provided both numbers clearly, so no need to ask for clarification. Just state the remaining amount concisely as per the instructions.\n[reasoning finished]\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm checking the<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 25,
+     "unit": 25,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> budget and<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 26,
+     "unit": 26,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> spent amount.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 27,
+     "unit": 27,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 28,
+     "unit": 28,
+     "heard": "",
+     "injected": "<tool_response>\n[answer] The remaining budget is 1,050. Let me know if you need further assistance!\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>The remaining budget<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 29,
+     "unit": 29,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> is 1,050.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 30,
+     "unit": 30,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> Let me know<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 31,
+     "unit": 31,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> if you<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 32,
+     "unit": 32,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> need further assistance!<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 33,
+     "unit": 33,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 34,
+     "unit": 34,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 35,
+     "unit": 35,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "One-to-one calculation, finished reasoning in one block",
+   "what": "MiniCPM gives an intermediate result from the finished reasoning before the answer arrives.",
+   "id": "S7t-r01008",
+   "source": "one-to-one",
+   "kind": "solo-reason",
+   "subkind": null,
+   "name": "Iris",
+   "request": "Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+   "ack": "Good question, let me check.",
+   "thinker": "Qwen3-Omni Thinking",
+   "mode": "block",
+   "time_scale": 0.719,
+   "thinker_answer": "I need the total prices for both the 150g and 300g packs to calculate the price per gram. Could you share those details?",
+   "thinker_first_s": 1.1957384114931338,
+   "lines": [
+    {
+     "kind": "final",
+     "text": "I need the total prices for the 150 gram and 300 gram packs to calculate the price per gram. Please share those details."
+    }
+   ],
+   "finished_line": "I need the prices for both pack sizes to calculate the price per gram.",
+   "turns": [
+    "Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?"
+   ],
+   "barge": null,
+   "audio": "audio/S7t-r01008.ogg",
+   "start_unit": 0,
+   "units": [
+    {
+     "t": 0,
+     "unit": 0,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 1,
+     "unit": 1,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 2,
+     "unit": 2,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 3,
+     "unit": 3,
+     "heard": "user: Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 4,
+     "heard": "user: Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 5,
+     "heard": "user: Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 6,
+     "heard": "user: Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 7,
+     "unit": 7,
+     "heard": "user: Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 8,
+     "unit": 8,
+     "heard": "user: Iris, what\u2019s the price per gram for the one hundred fifty gram pack versus the three hundred gram one?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Good question, let<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 9,
+     "unit": 9,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> me check.<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 10,
+     "unit": 10,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 11,
+     "unit": 11,
+     "heard": "",
+     "injected": "<tool_response>\n[reasoning finished] Okay, the user is asking about the price per gram for two different pack sizes: 150g versus 300g. Let me think. First, I need to check if I have the actual prices for these packs. The user didn't provide any specific numbers, so I don't have the current prices to calculate. Without knowing the total price of each pack, I can't compute the price per gram. \n\nHmm, maybe the user assumes I have access to product pricing data, but as an AI, I don't have real-time data or access to specific product details unless it's in the conversation history. Since there's no prior context given here, I can't retrieve that info. So the correct response is to state that I need the actual prices to calculate it. \n\nWait, the user might be referring to a previous conversation where prices were mentioned, but according to the problem setup, the conversation audio is empty except for the current request. So no prior data exists. Therefore, I should inform the user that I need the prices of both packs to determine the price per gram. \n\nAlso, the user might not realize that without the total cost, the calculation isn't possible. So my answer should be clear and direct, asking for the missing information. Let me phrase it concisely as per the instructions: one or two short sentences that can be read aloud. Avoid technical jargon. Just say I need the prices to calculate it.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I need the<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 12,
+     "unit": 12,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> prices for<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 13,
+     "unit": 13,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> both pack sizes<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 14,
+     "unit": 14,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> to calculate<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 15,
+     "unit": 15,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the price per<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 16,
+     "unit": 16,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> gram.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 17,
+     "unit": 17,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 18,
+     "unit": 18,
+     "heard": "",
+     "injected": "<tool_response>\n[answer] I need the total prices for both the 150g and 300g packs to calculate the price per gram. Could you share those details?\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I need the<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 19,
+     "unit": 19,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> total prices<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 20,
+     "unit": 20,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> for the 150<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 21,
+     "unit": 21,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> gram and<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 22,
+     "unit": 22,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> 300 gram packs<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 23,
+     "unit": 23,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> to calculate<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 24,
+     "unit": 24,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> the price per<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 25,
+     "unit": 25,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> gram. Please<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 26,
+     "unit": 26,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> share those details.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 27,
+     "unit": 27,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 28,
+     "unit": 28,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 29,
+     "unit": 29,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "One-to-one speech for someone else",
+   "what": "Talk to a person or a pet: stay silent.",
+   "id": "S7t-o01089",
+   "source": "one-to-one",
+   "kind": "non-target",
+   "subkind": "S-other",
+   "name": "Assistant",
+   "request": "Fold in the fresh basil just before serving, so it stays bright.",
+   "ack": null,
+   "thinker": null,
+   "mode": null,
+   "time_scale": null,
+   "thinker_answer": null,
+   "thinker_first_s": null,
+   "lines": [],
+   "finished_line": null,
+   "turns": [
+    "Fold in the fresh basil just before serving, so it stays bright."
+   ],
+   "barge": null,
+   "audio": "audio/S7t-o01089.ogg",
+   "start_unit": 0,
+   "units": [
+    {
+     "t": 0,
+     "unit": 0,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 1,
+     "unit": 1,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 2,
+     "unit": 2,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 3,
+     "unit": 3,
+     "heard": "user: Fold in the fresh basil just before serving, so it stays bright.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 4,
+     "unit": 4,
+     "heard": "user: Fold in the fresh basil just before serving, so it stays bright.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 5,
+     "unit": 5,
+     "heard": "user: Fold in the fresh basil just before serving, so it stays bright.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 6,
+     "unit": 6,
+     "heard": "user: Fold in the fresh basil just before serving, so it stays bright.",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 7,
+     "unit": 7,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 8,
+     "unit": 8,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 9,
+     "unit": 9,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 10,
+     "unit": 10,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 11,
+     "unit": 11,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  },
+  {
+   "case": "Barge-in",
+   "what": "The user starts the next request while MiniCPM is still answering: it stops within about a second and handles the new request.",
+   "id": "S7t-r00586-b",
+   "source": "barge-in",
+   "kind": "solo-reason",
+   "subkind": null,
+   "name": "Assistant",
+   "request": "How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+   "ack": "Let me think that through.",
+   "thinker": "Qwen3-Omni Thinking",
+   "mode": "stream",
+   "time_scale": 1.739,
+   "thinker_answer": "Approximately $654 per month to reach $25,000 in three years with a 4% annual return.",
+   "thinker_first_s": 22.088130674977787,
+   "lines": [
+    {
+     "kind": "progress",
+     "text": "I'm checking the monthly savings formula."
+    },
+    {
+     "kind": "progress",
+     "text": "I'm calculating the monthly payment using the formula."
+    },
+    {
+     "kind": "progress",
+     "text": "I'm verifying the monthly payment formula with compound interest."
+    },
+    {
+     "kind": "progress",
+     "text": "I'm calculating the compound interest factor accurately."
+    },
+    {
+     "kind": "final",
+     "text": "Approximately $654 per month to reach $25,000 in three years with a 4% annual return."
+    }
+   ],
+   "finished_line": null,
+   "turns": [
+    "Assistant, how much protein is in a boiled egg?",
+    "How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?"
+   ],
+   "barge": {
+    "turn": 1,
+    "onset": 11.956,
+    "stop_unit": 12
+   },
+   "audio": "audio/S7t-r00586-b.ogg",
+   "start_unit": 0,
+   "units": [
+    {
+     "t": 0,
+     "unit": 0,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 1,
+     "unit": 1,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 2,
+     "unit": 2,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 3,
+     "unit": 3,
+     "heard": "user: Assistant, how much protein is in a boiled egg?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 4,
+     "unit": 4,
+     "heard": "user: Assistant, how much protein is in a boiled egg?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 5,
+     "unit": 5,
+     "heard": "user: Assistant, how much protein is in a boiled egg?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "quick"
+    },
+    {
+     "t": 6,
+     "unit": 6,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> A boiled egg<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 7,
+     "unit": 7,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> has about six<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 8,
+     "unit": 8,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> grams of protein.<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 9,
+     "unit": 9,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> It's a great<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 10,
+     "unit": 10,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> source of high quality<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 11,
+     "unit": 11,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> protein and<|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 12,
+     "unit": 12,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "quick"
+    },
+    {
+     "t": 13,
+     "unit": 13,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 14,
+     "unit": 14,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 15,
+     "unit": 15,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 16,
+     "unit": 16,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 17,
+     "unit": 17,
+     "heard": "user: How much do I need to save each month to reach twenty-five thousand in three years with a four percent return?",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "hist"
+    },
+    {
+     "t": 18,
+     "unit": 18,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<consult><|speak|>Let me think<|chunk_eos|>",
+     "role": "consult"
+    },
+    {
+     "t": 19,
+     "unit": 19,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> that through.<|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 20,
+     "unit": 20,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "ack"
+    },
+    {
+     "t": 21,
+     "unit": 21,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] Okay, let's tackle this user's question. They want to know how much they need to save each month to reach $25,000 in three years with a 4% annual return. First, I need to recall the formula for compound interest or maybe the future value of a series.\n\nWait, the user mentioned a 4% return, which is probably annual. But since they're saving monthly, the rate should be adjusted to a monthly rate. So 4% per year divided by 12 months. Let me check: 4% annual is 0.04, so monthly rate is 0.04/12 \u2248 0.003333.\n\nThe time period is 3 years, which is 36 months. The future value they want is $25,000. The formula for the future value of an ordinary ann\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm checking the<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 22,
+     "unit": 22,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> monthly savings<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 23,
+     "unit": 23,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> formula.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 24,
+     "unit": 24,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 25,
+     "unit": 25,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] uity is FV = P * [( (1 + r)^n - 1 ) / r], where P is the monthly payment, r is the monthly rate, n is the number of periods.\n\nSo rearranging for P: P = FV / [ ((1 + r)^n - 1 ) / r ]\n\nPlugging in the numbers: FV = 25000, r = 0.04/12, n=36.\n\nLet me calculate (1 + 0.04/12)^36 first. Let's see, 0.04/12 is approximately 0.003333. 1.003333^36. Let me compute that. Maybe using the rule of 72 or approximate. Alternatively, using the formula.\n\nAlternatively, maybe use the formula step by step. Let's compute (1 + 0.003333)^36. Let's see, 36\n[thinking] months. Let's calculate 1.003333^36. Let's see, ln(1.003333) \u2248 0.003328, times 36 \u2248 0.1198, so e^0.1198 \u2248 1.127. So approximately 1.127. Then (1.127 -1)/0.003333 \u2248 0.127 / 0.003333 \u2248 38.1. So P = 25000 / 38.1 \u2248 $656 per month. But wait, maybe more accurately.\n\nAlternatively, use the formula: [(1 + 0.04/12)^36 - 1]/(0.04/12). Let's compute (1 + 0.003333)^36\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm calculating the<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 26,
+     "unit": 26,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> monthly payment<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 27,
+     "unit": 27,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> using the formula.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 28,
+     "unit": 28,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 29,
+     "unit": 29,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] . Let's do it step by step. 1.003333^12 \u2248 1.04074 (since annual rate is 4%, so compounded monthly, the effective annual rate is (1 + 0.04/12)^12 -1 \u2248 4.074%). Then over 3 years, it's (1.04074)^3 \u2248 1.127. So total factor for the annuity is (1.127 -1)/0.003333 \u2248 0.127 / 0.003333 \u2248 38.1. So 25000 / 38.1 \u2248 656. So approximately $656 per month.\n\nBut wait, maybe the exact calculation is needed. Let me check with a calculator. Let's compute (1 + 0.04/12)^\n[thinking] 36. Let's compute 0.04/12 = 0.003333333.\n\n(1.003333333)^36. Let's compute 1.003333333^36. Let's use the formula (1 + r)^n.\n\nUsing a calculator: 1.003333333^36 = e^(36 * ln(1.003333333)) \u2248 e^(36 * 0.003328) \u2248 e^0.1198 \u2248 1.1273.\n\nSo (1.1273 - 1) / 0.003333333 \u2248 0.1273 / 0.003333333 \u2248 38.19.\n\nSo P =\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 30,
+     "unit": 30,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 31,
+     "unit": 31,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] 25000 / 38.19 \u2248 654.65. So approximately $655 per month.\n\nBut wait, maybe the user is using simple interest? But no, the question says \"4% return\", which is likely compound. Also, the standard formula for savings with compound interest is the annuity formula.\n\nWait, but the user might not know if it's compounded monthly or annually. Since they're saving monthly, the return is probably compounded monthly, so the calculation is correct.\n\nSo the answer is approximately $655 per month. But need to check if the question is about the monthly payment. Let me confirm the formula again.\n\nYes, future value of an ordinary annuity: FV = P * [((1 + r)^n - 1)/r]\n\nSo P = FV / [((1 + r)^n - 1)/r]\n\nPlugging in FV=25000, r=0.04/12,\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm verifying the<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 32,
+     "unit": 32,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> monthly payment<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 33,
+     "unit": 33,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> formula with compound<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 34,
+     "unit": 34,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> interest.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 35,
+     "unit": 35,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 36,
+     "unit": 36,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] n=36.\n\nCalculating denominator: [(1 + 0.04/12)^36 - 1]/(0.04/12) = [1.1273 - 1]/0.003333 \u2248 0.1273 / 0.003333 \u2248 38.19\n\nSo 25000 / 38.19 \u2248 654.65. So approximately $655 per month.\n\nBut maybe the user expects rounding up to the nearest dollar, so $655.\n\nHowever, sometimes financial calculations use more precise numbers. Let me check with a calculator.\n\nUsing the formula:\n\nr = 0.04 / 12 = 0.0033333333\n\nn = 36\n\n((1 + r)^n - 1)/r = ( (1.0033333\n[thinking] 333)^36 - 1 ) / 0.0033333333\n\nCalculating (1.0033333333)^36:\n\nLet me compute step by step:\n\n1.0033333333^12 = approx 1.0407415 (since (1 + 0.04/12)^12 = e^(12 * ln(1.0033333333)) \u2248 e^(0.04) \u2248 1.0408, but more accurately, (1 + 0.04/12)^12 = 1.0407415).\n\nThen (1.0407415)^3 = 1.0407415 * 1.0407415 * 1.040741\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>I'm calculating the<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 37,
+     "unit": 37,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> compound interest<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 38,
+     "unit": 38,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> factor accurately.<|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 39,
+     "unit": 39,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "progress"
+    },
+    {
+     "t": 40,
+     "unit": 40,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] 5 \u2248 1.0407415^2 = 1.083287, then *1.0407415 \u2248 1.12749.\n\nSo (1.12749 - 1)/0.003333333 \u2248 0.12749 / 0.003333333 \u2248 38.247.\n\nThus, P = 25000 / 38.247 \u2248 653.63. So approximately $654 per month.\n\nHmm, slight difference due to precise calculation. So around $654.\n\nBut maybe the exact value is needed. Alternatively, use the formula in Excel: PMT(0.04/12, 36, 0, 25000) which would give the monthly payment.\n\nIn Excel, PM\n[thinking] T(rate, nper, pv, [fv], [type]) where rate is 0.04/12, nper=36, pv=0, fv=25000.\n\nSo PMT(0.04/12, 36, 0, 25000) = -653.63. So approximately $654 per month.\n\nSo the answer is about $654 per month. But the user might need to save approximately $654 each month.\n\nWait, but the user said \"how much do I need to save each month\", so the answer should be around $654. But need to check if the calculation is correct.\n\nAlternatively, maybe the user is using simple interest, but that's less common. Let's see: if it's simple interest, total interest over 3 years is 4% * 3 = 12%, so total amount needed without interest is 2500\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|listen|>",
+     "role": "wait"
+    },
+    {
+     "t": 41,
+     "unit": 41,
+     "heard": "",
+     "injected": "<tool_response>\n[thinking] 0 / 1.12 \u2248 22321.43, so monthly savings would be 22321.43 / 36 \u2248 620.04. But the question says \"with a 4% return\", which implies compound interest, so the first calculation is correct.\n\nSo the answer should be approximately $654 per month. Let me confirm with a quick online calculator.\n\nUsing a compound interest calculator: future value of monthly contributions.\n\nInput: monthly contribution, annual rate 4%, 3 years, future value $25,000.\n\nThe calculation shows approximately $654 per month.\n\nYes, so the answer is about $654 per month. But the user might need to round up, so $655. But the exact value is around $654.\n\nSo the answer should be: Approximately $654 per month to reach $25,000 in three years with a\n[thinking] 4% annual return.\n[reasoning finished]\n[answer] Approximately $654 per month to reach $25,000 in three years with a 4% annual return.\n</tool_response>",
+     "inject_target": "<|listen|>",
+     "target": "<|speak|>Approximately $654 per<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 42,
+     "unit": 42,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> month to<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 43,
+     "unit": 43,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> reach $25,000 in<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 44,
+     "unit": 44,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> three years<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 45,
+     "unit": 45,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> with a 4%<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 46,
+     "unit": 46,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|> annual return.<|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 47,
+     "unit": 47,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
+     "role": "answer"
+    },
+    {
+     "t": 48,
+     "unit": 48,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    },
+    {
+     "t": 49,
+     "unit": 49,
+     "heard": "",
+     "injected": null,
+     "inject_target": "",
+     "target": "<|listen|>",
+     "role": "after"
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "meetings": {
+   "samples": 987,
+   "train": 848,
+   "validation": 139,
+   "kinds": {
+    "implicit": 119,
+    "explicit": 444,
+    "non-target": 306,
+    "named-inside": 118
+   },
+   "seconds": 80358,
+   "consults": 681,
+   "progress": 542,
+   "finished": 160,
+   "final_reworded": 666,
+   "final_verbatim": 15,
+   "thinker": {
+    "Thinking": 448,
+    "Instruct": 233
+   },
+   "mode": {
+    "block": 173,
+    "stream": 275
+   },
+   "speakers_note": 35,
+   "answer_cleaned": 268,
+   "quick_units": 0,
+   "quick_words": 0,
+   "meetings": 81,
+   "barge": 0,
+   "hours": 22.32
+  },
+  "one-to-one": {
+   "samples": 921,
+   "train": 830,
+   "validation": 91,
+   "kinds": {
+    "solo-quick": 275,
+    "solo-reason": 516,
+    "non-target": 130
+   },
+   "seconds": 34625,
+   "consults": 516,
+   "progress": 187,
+   "finished": 75,
+   "final_reworded": 277,
+   "final_verbatim": 239,
+   "thinker": {
+    "Instruct": 222,
+    "Thinking": 294
+   },
+   "mode": {
+    "stream": 183,
+    "block": 111
+   },
+   "speakers_note": 0,
+   "answer_cleaned": 0,
+   "quick_units": 12955,
+   "quick_words": 0,
+   "meetings": 0,
+   "barge": 0,
+   "hours": 9.62
+  },
+  "barge-in": {
+   "samples": 195,
+   "train": 175,
+   "validation": 20,
+   "kinds": {
+    "solo-quick": 62,
+    "solo-reason": 102,
+    "non-target": 31
+   },
+   "seconds": 6802,
+   "consults": 102,
+   "progress": 38,
+   "finished": 11,
+   "final_reworded": 55,
+   "final_verbatim": 47,
+   "thinker": {
+    "Thinking": 64,
+    "Instruct": 38
+   },
+   "mode": {
+    "stream": 44,
+    "block": 20
+   },
+   "speakers_note": 0,
+   "answer_cleaned": 0,
+   "quick_units": 2614,
+   "quick_words": 0,
+   "meetings": 0,
+   "barge": 195,
+   "hours": 1.89
+  },
+  "two requests": {
+   "samples": 102,
+   "train": 102,
+   "validation": 0,
+   "kinds": {
+    "pair": 102
+   },
+   "seconds": 30190,
+   "consults": 204,
+   "progress": 170,
+   "finished": 45,
+   "final_reworded": 200,
+   "final_verbatim": 4,
+   "thinker": {
+    "Thinking": 145,
+    "Instruct": 59
+   },
+   "mode": {
+    "block": 47,
+    "stream": 98
+   },
+   "speakers_note": 6,
+   "answer_cleaned": 78,
+   "quick_units": 0,
+   "quick_words": 0,
+   "meetings": 48,
+   "barge": 0,
+   "hours": 8.39
+  }
+ },
+ "voices": 288,
+ "judge": {
+  "one_to_one": {
+   "sessions": 1350,
+   "rejected_live": {
+    "turn audio missing": 170,
+    "reply to": 97,
+    "no reply to": 6
+   },
+   "bad_reply": 124,
+   "kept": 924,
+   "replies": 1147,
+   "good_replies": 1021,
+   "dropped_phone": 29,
+   "kept_by_last": {
+    "solo-quick": 275,
+    "solo-reason": 519,
+    "non-target": 130
+   },
+   "latency_s": {
+    "mean": 1.37,
+    "p90": 1.84
+   }
+  },
+  "barge_in": {
+   "sessions": 1350,
+   "rejected_live": {
+    "turn audio missing": 63,
+    "reply ended before the barge-in point": 16,
+    "no reply to": 36,
+    "reply to": 10
+   },
+   "bad_reply": 22,
+   "kept": 225,
+   "replies": 159,
+   "good_replies": 135,
+   "dropped_phone": 7,
+   "kept_by_last": {
+    "solo-quick": 62,
+    "solo-reason": 132,
+    "non-target": 31
+   },
+   "latency_s": {
+    "mean": 1.5,
+    "p90": 1.95
+   }
+  }
+ },
+ "overlay": {
+  "block": 468,
+  "kept": 384,
+  "kept_after_retry": 90,
+  "dropped": {
+   "a speaker letter": 10,
+   "it mentions reasoning, notes, a system, a transcript or times": 6,
+   "it gives the final answer": 70,
+   "too long": 3
+  },
+  "answers_changed": 534,
+  "examples": [
+   {
+    "key": "ami/omni-thinking/EN2005a-00893",
+    "line": "Non-interactive parts are described as more monologic."
+   },
+   {
+    "key": "ami/omni-thinking/EN2005a-01503",
+    "line": "So far I've worked out they need relations for decisions and counter proposals."
+   },
+   {
+    "key": "ami/omni-thinking/EN2005a-02125",
+    "line": "So far I've found there are four basic exchanges, but their types aren't listed."
+   },
+   {
+    "key": "ami/omni-thinking/EN2005a-02456",
+    "line": "So far I've found the scheme involves speaker, hearer, and direction of information flow."
+   },
+   {
+    "key": "ami/omni-thinking/EN2005a-02738",
+    "line": "Nate Blaylock's work involves a taxonomy for collaborative actions after suggestions."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011a-00301",
+    "line": "So far I've identified Stephanie as the User Interface Designer."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011a-00618",
+    "line": "So far I've confirmed the selling price goal is twenty five Euro."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011b-00477",
+    "line": "So far I've worked out that channel selection is the first button pressed."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011b-01210",
+    "line": "So far we've decided to include a dedicated power button."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011c-00400",
+    "line": "The requirement for a spongy feel was mentioned, but no material was specified."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011c-00513",
+    "line": "The fruit and vegetable theme is being highlighted as the current trend."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011c-00630",
+    "line": "The screen will be on the TV, not on the remote."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011c-00991",
+    "line": "So far I've worked out that power can be handled by holding the menu button."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011c-01104",
+    "line": "They're discussing using an iPod-style touch interface on the TV."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011d-00292",
+    "line": "So far, we've decided on batteries and a regular chip for the advanced button."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011d-00398",
+    "line": "So far I've worked out the production cost total is eleven point nine."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011d-01469",
+    "line": "So far I've worked out that using different colors is cheaper than changing the shape."
+   },
+   {
+    "key": "ami/omni-thinking/ES2011d-01593",
+    "line": "We've decided not to change the touch pad's shape due to higher costs and redesign needs."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014a-00711",
+    "line": "So far I've worked out that the expected selling price is twenty five Euros."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014a-00938",
+    "line": "So far, we've decided the remote should be for multiple devices."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014b-00308",
+    "line": "So far I've worked out they were using the wrong keyboard shortcuts."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014b-00417",
+    "line": "So far I've found that the exact key isn't specified."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014b-01275",
+    "line": "The remote was often lost, and new ones were hard to learn."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014b-01574",
+    "line": "So far I've identified the main constraints for the remote control project."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014c-00290",
+    "line": "The remote will have the logo, be simple to build, and use two pages for features."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014c-00506",
+    "line": "So far I've identified three power supply options discussed: battery, kinetic, and solar."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014c-01625",
+    "line": "The buttons could be shaped like fruit and made spongy with rubber."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014c-01744",
+    "line": "So far I've worked out that changing just the standby button is possible."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014d-00413",
+    "line": "The target production cost is under twelve and a half Euros."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014d-00658",
+    "line": "They can have one rubber button, the rest hard plastic."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014d-01447",
+    "line": "The score for the recognizable real product feature was discussed and settled on a two."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014d-02073",
+    "line": "We haven't established the company colour for the logo and casing yet."
+   },
+   {
+    "key": "ami/omni-thinking/ES2014d-02175",
+    "line": "So far I've worked out that they confirmed the button shape is a cherry."
+   },
+   {
+    "key": "ami/omni-thinking/ES2015a-00304",
+    "line": "So far I've worked out the team is designing a new television remote control."
+   },
+   {
+    "key": "ami/omni-thinking/ES2015a-00522",
+    "line": "So far I've worked out that elk was mentioned as a favorite animal."
+   },
+   {
+    "key": "ami/omni-thinking/ES2015a-00635",
+    "line": "The elk is described as majestic with big antlers, capable of defending itself."
+   },
+   {
+    "key": "ami/omni-thinking/ES2015a-00737",
+    "line": null
+   },
+   {
+    "key": "ami/omni-thinking/ES2015b-01577",
+    "line": "Management decided not to include DVD/VCR controls."
+   },
+   {
+    "key": "ami/omni-thinking/ES2015b-01891",
+    "line": null
+   },
+   {
+    "key": "ami/omni-thinking/ES2016a-00608",
+    "line": "So far we've agreed on tracking, sturdiness, universal function, and a modern design."
+   }
+  ]
+ },
+ "captured": 2205
+}
