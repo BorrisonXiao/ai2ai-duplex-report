@@ -11,6 +11,7 @@ from pathlib import Path
 from build_navigation import ROOT, collection, refresh_page
 from build_reviewed_benchmark import e
 from site_navigation import experiment_subtabs
+from interaction_waiting import waiting_lines
 
 WORKSPACE = ROOT.parent
 SFT = WORKSPACE / "exp/interaction_20261212/sft"
@@ -232,7 +233,7 @@ def build():
 
     body = '<div class="it">'
     body += ('<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#setup">Setup</a><a href="#versions">Versions</a>'
-             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#one-to-one">One-to-one (v7)</a><a href="#demos">Demos</a></nav>')
+             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#one-to-one">One-to-one (v7)</a><a href="#waiting">Lines while waiting (v12)</a><a href="#demos">Demos</a></nav>')
 
     # ---- setup
     body += '<section id="setup"><h2>Setup</h2>'
@@ -351,6 +352,7 @@ def build():
     body += '</section>'
 
     body += one_to_one(target)
+    body += waiting_lines(SFT, target, DATA, tbl)
 
     # ---- demos
     body += '<section id="demos"><h2>Demos: the same request, before and after training</h2>'

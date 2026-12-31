@@ -1,5 +1,5 @@
-"""Review page for the latest interaction-model training data (version 11): statistics by source, the sources, and one
-training sample per case with its audio and second-by-second targets. Reads exp/interaction_20261212/sft/review11/
+"""Review page for the latest interaction-model training data (version 12): statistics by source, the sources, and one
+training sample per case with its audio and second-by-second targets. Reads exp/interaction_20261212/sft/review12/
 (written by research/interaction_20261212/sft/export9.py)."""
 import shutil
 
@@ -8,7 +8,7 @@ from build_reviewed_benchmark import e
 from site_navigation import experiment_subtabs
 from build_training_data import STYLE, load, tbl, timeline
 
-SRC = ROOT.parent / "exp/interaction_20261212/sft/review11"
+SRC = ROOT.parent / "exp/interaction_20261212/sft/review12"
 DATA = "research/interaction-training-latest"
 PAGE = "experiments/training-data-latest.html"
 
@@ -66,7 +66,7 @@ def build():
              '<a href="#format">What MiniCPM receives</a><a href="#samples">Samples</a></nav>')
     body += '<section id="glance"><h2>At a glance</h2>'
     body += (f'<p>{num(d["captured"])} training sequences, {sum(st[x]["hours"] for x in src):.1f} hours of audio, used to train '
-             'version 11 (LoRA on MiniCPM-o 4.5, 600 steps). Validation samples come from held-out meeting series and held-out voices.</p>')
+             'version 12 (LoRA on MiniCPM-o 4.5, 600 steps). Validation samples come from held-out meeting series and held-out voices.</p>')
     g = lambda k, f=num: [f(st[x].get(k, 0)) for x in src] + [f(tot(k))]
     rows = [
         ["Samples (training / validation)"] + [f'{st[x]["train"]:,} / {st[x]["validation"]:,}' for x in src] + [f'{tot("train"):,} / {tot("validation"):,}'],
@@ -110,7 +110,7 @@ def build():
         ("Thinker output", "Qwen3-Omni-30B Thinking and Instruct on the request audio, the last 20 s of audio and the transcript; replayed at ×0.5–×2.5 speed. One-to-one: hard requests mostly to Thinking, easy ones mostly to Instruct",
          "Real traces with their recorded timing"),
         ("Progress and final lines", "Teacher: Qwen4-35B-A3B (FP8), reading the reasoning that has arrived so far. Each line is one spoken sentence of 10–20 words that sums up where the thinking stands and gives a tentative conclusion, in a hedged, human style with fillers (\"um\", \"hmm\", \"okay, so\"). A new line is drafted as soon as the previous one has been spoken and new reasoning has arrived; when the answer is only seconds away a shorter line is asked for. Each line starts on the second new reasoning reaches MiniCPM, so it always has a cue to speak", f'Lines must be specific (numbers and names from the reasoning), with no speaker letters, quotes, times or talk about \"the reasoning\"; final lines keep every number and name of the answer ({ov["final_new"]:,} written, {ov["final_retry"]} after a redraft; {ov["final_kept_old"]} kept the earlier line)'),
-        ("Lines from finished reasoning", "Teacher, for block-mode samples: a hedged summary of the finished reasoning that holds back the final answer", f'{ov["finished"]} lines; {ov["progress"]} progress lines for streamed reasoning; {ov["dropped"]} drafts dropped by the checks'),
+        ("Lines from finished reasoning", "Teacher, for block-mode samples: a hedged summary of the finished reasoning that holds back the final answer. When the answer follows within 1–3 s, a short line of 5–9 words", f'{ov["finished"]} lines ({ov.get("finished_added", 0)} of them short); {ov["progress"]} progress lines for streamed reasoning; {ov["dropped"]} drafts dropped by the checks'),
         ("Speaker notes", "Qwen3-30B function calls in 30 s steps, only when the talk says who someone is (name, role, gender)", "Each fact verified against the transcript; 12 of 14 scorable roles match AMI's labels"),
     ])
     body += '</section>'
@@ -130,7 +130,7 @@ def build():
              '<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> and <a href="https://www.openslr.org/12">LibriSpeech</a> '
              '(both CC BY 4.0), with synthesised requests.</p></div>')
     collection(PAGE, "experiments", "Interaction-model training data (latest)",
-               "What version 11 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
+               "What version 12 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
                "and one example of every case.", body, experiment_subtabs("training-data-latest"), "../")
     p = ROOT / PAGE
     p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))
