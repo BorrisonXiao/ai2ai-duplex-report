@@ -15,7 +15,10 @@ PAGE = "experiments/training-data-latest.html"
 
 def card(s):
     out = f'<article class="sample" id="{e(s["id"])}"><h3>{e(s["case"])}</h3><p class="muted">{e(s["what"])}</p>'
-    out += f'<audio controls preload="none" src="../{DATA}/{e(s["audio"])}" aria-label="Input audio, {e(s["case"])}"></audio>'
+    out += (f'<p class="k"><b>What MiniCPM hears</b></p><audio controls preload="none" src="../{DATA}/{e(s["audio"])}" aria-label="Input audio, {e(s["case"])}"></audio>')
+    if s.get("voiced"):
+        out += (f'<p class="k"><b>Voiced: the same audio with MiniCPM saying its training targets</b> (its own voice, every word and '
+                f'pause forced to the target)</p><audio controls preload="none" src="../{DATA}/{e(s["voiced"])}" aria-label="Voiced training target, {e(s["case"])}"></audio>')
     facts = [("Source", e(s["source"])), ("Assistant's name", e(s["name"]))]
     if s.get("turns"):
         facts.append(("User turns", "<br>".join(f"{i + 1}. “{e(t)}”" for i, t in enumerate(s["turns"]))))
@@ -53,6 +56,8 @@ def build():
     (target / "audio").mkdir(parents=True)
     for s in d["samples"]:
         shutil.copy2(SRC / s["audio"], target / s["audio"])
+        if s.get("voiced"):
+            shutil.copy2(SRC / s["voiced"], target / s["voiced"])
     src = list(st)
     tot = lambda k: sum(st[x].get(k, 0) for x in src)
     num = lambda v: f"{v:,}"
