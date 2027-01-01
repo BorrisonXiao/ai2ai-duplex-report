@@ -66,7 +66,7 @@ def build():
              '<a href="#format">What MiniCPM receives</a><a href="#samples">Samples</a></nav>')
     body += '<section id="glance"><h2>At a glance</h2>'
     body += (f'<p>{num(d["captured"])} training sequences, {sum(st[x]["hours"] for x in src):.1f} hours of audio, used to train '
-             'version 13 (LoRA on MiniCPM-o 4.5, 600 steps). Validation samples come from held-out meeting series and held-out voices.</p>')
+             'version 13 and the candidate version 15 (LoRA on MiniCPM-o 4.5, 600 steps; version 15 weights the first token of each waiting line three times). Validation samples come from held-out meeting series and held-out voices.</p>')
     g = lambda k, f=num: [f(st[x].get(k, 0)) for x in src] + [f(tot(k))]
     rows = [
         ["Samples (training / validation)"] + [f'{st[x]["train"]:,} / {st[x]["validation"]:,}' for x in src] + [f'{tot("train"):,} / {tot("validation"):,}'],
@@ -131,7 +131,7 @@ def build():
              '<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> and <a href="https://www.openslr.org/12">LibriSpeech</a> '
              '(both CC BY 4.0), with synthesised requests.</p></div>')
     collection(PAGE, "experiments", "Interaction-model training data (latest)",
-               "What version 13 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
+               "What versions 13–15 of the interaction model are trained on: meetings and one-to-one sessions, where each part comes from, "
                "and one example of every case.", body, experiment_subtabs("training-data-latest"), "../")
     p = ROOT / PAGE
     p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))

@@ -1,6 +1,6 @@
-"""Version 13 section of the interaction-training page: lines while the thinker works, compared with version 9.
+"""Versions 13–15 section of the interaction-training page: lines while the thinker works, compared with version 9.
 
-Reads exp/interaction_20261212/sft/run-v9 and run-v13 (eval7-scored.json, free-eval-*.json, fillers-*.json,
+Reads exp/interaction_20261212/sft/run-v9 and run-v15 (eval7-scored.json, free-eval-*.json, fillers-*.json,
 eval7-configs.json, demos7/) and review13/samples.json.
 """
 import json
@@ -8,7 +8,7 @@ import shutil
 
 from build_reviewed_benchmark import e
 
-ARMS = {"v9": "Version 9", "v13": "Version 13"}
+ARMS = {"v9": "Version 9", "v13": "Version 13", "v14": "Version 14", "v15": "Version 15"}
 DEMOS = [("AUTH-bread", "Earlier control: a simple question"), ("AUTH-pet", "Earlier control: a suggestion"),
          ("AUTH-math", "Earlier control: needs the thinker"), ("S7v-q01223", "Two quick questions"),
          ("S7v-r01293", "A quick question, then a calculation"), ("S7v-o01341", "A question, then talk to the dog"),
@@ -20,7 +20,7 @@ def load(p):
     return json.loads(p.read_text())
 
 
-def filler_stats(sft, arms_all=("v9", "v11", "v12", "v13")):
+def filler_stats(sft, arms_all=("v9", "v13", "v14", "v15")):
     """Thinker-wait tests on a fixed set of waits. The front end holds the answer until a line ends, so a talkative model
     gets its answer later; each item's answer time is therefore the earliest across models (the thinker's own), and only
     items where the thinker needs 4 s or more after its first output count. Per model: a line started before that time,
@@ -68,7 +68,7 @@ def filler_stats(sft, arms_all=("v9", "v11", "v12", "v13")):
 
 
 def waiting_lines(sft, target, data, tbl):
-    p = sft / "run-v13/eval7-scored.json"
+    p = sft / "run-v15/eval7-scored.json"
     if not p.is_file():
         return ""
     d = load(p)
@@ -77,15 +77,15 @@ def waiting_lines(sft, target, data, tbl):
     fl = filler_stats(sft)
     rv = load(sft / "review13/samples.json")
     st, ov = rv["stats"], rv["overlay"]
-    (target / "demos13").mkdir(exist_ok=True)
-    out = ('<section id="waiting"><h2>Lines while the thinker works (versions 8–13)</h2>'
-           '<p>Versions 8–13 keep the one-to-one setup of version 7, add sessions where the user talks over the reply and meetings with '
+    (target / "demos15").mkdir(exist_ok=True)
+    out = ('<section id="waiting"><h2>Lines while the thinker works (versions 8–15)</h2>'
+           '<p>Versions 8–15 keep the one-to-one setup of version 7, add sessions where the user talks over the reply and meetings with '
            'two requests, and change what MiniCPM says while it waits. Version 9 lines were short and flat (“I’m looking at lost write '
            'access to data.”). From version 10 on, Qwen4-35B-A3B (FP8) reads the reasoning so far and writes one hedged line of 10–20 '
            'words with fillers (“hmm”, “okay, so”) that sums up where the thinking stands and keeps its numbers and names; lines that '
            'give away the final answer are dropped. Version 11 adds short lines (5–9 words) when the answer is only 1–3 s away '
            f'({ov["short_added"]}) and starts each line in the second new reasoning reaches MiniCPM. Version 12 adds short lines after '
-           f'finished reasoning that arrives in one block ({ov["finished_added"]}). Version 13 replays {ov["slow_wanted"]} one-to-one Thinking traces three to four times slower with fresh lines, and counts the 56 barge-in sessions with a quick question twice. Data: {sum(v["samples"] for v in st.values()):,} samples, '
+           f'finished reasoning that arrives in one block ({ov["finished_added"]}). Version 13 replays {ov["slow_wanted"]} one-to-one Thinking traces three to four times slower with fresh lines, and counts the 56 barge-in sessions with a quick question twice. Versions 14 and 15 train on the same data as version 13 but weight the first token of each waiting line, the decision to start talking when new reasoning arrives, five times (version 14) or three times (version 15) in the loss. Data: {sum(v["samples"] for v in st.values()):,} samples, '
            f'{sum(v["hours"] for v in st.values()):.0f} hours. See the <a href="training-data-latest.html">training data review</a> for samples and their voiced targets.</p>')
     a2 = list(ARMS)
     c = lambda a, s, k: str(sm[a][s][k])
@@ -110,11 +110,13 @@ def waiting_lines(sft, target, data, tbl):
             '49 reasoning requests with a thinker three times slower, and 49 where the finished reasoning arrives at once, 4 s before the '
             'answer. The front end holds the answer until a line ends, so a talkative model gets its answer later; the wait rows therefore use the same waits for every version (the thinker needs 4 s or more after its first output) and the earliest answer time across versions.</p>')
     out += tbl([""] + [ARMS[a] for a in a2], rows)
-    out += ('<p>Version 13 is the candidate training set. Its lines follow the reasoning and hedge (“it looks like about thirty-eight '
-            'months to hit your goal, but let me double-check before finalizing”). It has half as many waits with 4 s of silence as version 9 '
-            'with a slow thinker, and starts a line before every answer when finished reasoning arrives in one block. Quick replies are kept '
-            '(86 of 88 answered; untrained: 85), as are thinker calls. Weaker: with a slow thinker it stays quiet through 6 of 23 waits after '
-            'its acknowledgement; one meeting answer fewer keeps every number and name; it answered 1 of 14 remarks meant for someone else.</p>')
+    out += ('<p>Version 15 is the candidate: the version 13 data, trained with the first token of each waiting line weighted three times. '
+            'It starts a line in every slow-thinker wait and never leaves 4 s of silence there (version 13: 8 of 29 waits), and keeps '
+            'version 13’s thinker calls (30 of 30 reasoning requests; 39 of 40 in the meeting test, no false calls) and quick replies '
+            '(85 of 88 answered, 82 good; untrained: 85 and 83). Version 14 (weight ×5) closes the same gap but misses 2 thinker calls '
+            'and makes 1 false one. The lines follow the reasoning and hedge (“it looks like about thirty-eight months to hit twenty '
+            'thousand with those monthly contributions”). Still wrong in every version: two 5-minute-meeting requests get no thinker call '
+            '(version 15 says “still checking” there), thank-yous get no reply, and 3 meeting answers miss a number or name. Version 15 also replied to 2 of 14 remarks meant for someone else (version 13: 1), one of them “Ava can you help me with the dishes”.</p>')
     by = {}
     for x in runs:
         if x.get("demo_audio") and x["arm"] in ARMS:
@@ -124,13 +126,13 @@ def waiting_lines(sft, target, data, tbl):
         if sid not in by:
             continue
         x0 = next(iter(by[sid].values()))
-        body = f'<article class="sample" id="demo13-{e(sid)}"><h3>{e(title)}</h3><ul>' + "".join(f'<li>“{e(t["text"] or "")}”</li>' for t in x0["turns"]) + '</ul><div class="arms">'
+        body = f'<article class="sample" id="demo15-{e(sid)}"><h3>{e(title)}</h3><ul>' + "".join(f'<li>“{e(t["text"] or "")}”</li>' for t in x0["turns"]) + '</ul><div class="arms">'
         for arm in ARMS:
             if arm not in by[sid]:
                 continue
             x = by[sid][arm]
-            shutil.copy2(sft / f"run-{arm}/demos7" / x["demo_audio"], target / "demos13" / x["demo_audio"])
-            body += f'<div class="arm"><h4>{e(ARMS[arm])}</h4><audio controls preload="none" src="../{data}/demos13/{e(x["demo_audio"])}" aria-label="{e(ARMS[arm])} demo"></audio>'
+            shutil.copy2(sft / f"run-{arm}/demos7" / x["demo_audio"], target / "demos15" / x["demo_audio"])
+            body += f'<div class="arm"><h4>{e(ARMS[arm])}</h4><audio controls preload="none" src="../{data}/demos15/{e(x["demo_audio"])}" aria-label="{e(ARMS[arm])} demo"></audio>'
             for i, t in enumerate(x["turns"]):
                 what = ("Called the thinker. " if t["consult_unit"] is not None else "") + (f'“{e(t["reply"][:300])}”' if t["reply"] else "Stayed silent.")
                 body += f'<p class="said"><b>Turn {i + 1}:</b> {what}</p>'
@@ -138,14 +140,14 @@ def waiting_lines(sft, target, data, tbl):
         out += body + '</div></article>'
     label = {"thinking": "Thinking, real speed", "thinking-slow": "Thinking, three times slower",
              "block": "Thinking, finished reasoning in one block", "instruct": "Instruct (no reasoning)"}
-    cr = load(sft / "run-v13/eval7-configs.json")["runs"]
-    out += '<h3>Same request, different thinkers (version 13)</h3><p>The thinker’s answer differs between settings; MiniCPM says what it is given.</p>'
+    cr = load(sft / "run-v15/eval7-configs.json")["runs"]
+    out += '<h3>Same request, different thinkers (version 15)</h3><p>The thinker’s answer differs between settings; MiniCPM says what it is given.</p>'
     for rid in dict.fromkeys(x["id"] for x in cr):
         cs = [x for x in cr if x["id"] == rid]
         body = f'<article class="sample"><h3>“{e(cs[0]["request"])}”</h3><div class="arms">'
         for x in cs:
-            shutil.copy2(sft / "run-v13/demos7" / x["demo_audio"], target / "demos13" / x["demo_audio"])
-            body += (f'<div class="arm"><h4>{e(label[x["tag"]])}</h4><audio controls preload="none" src="../{data}/demos13/{e(x["demo_audio"])}" aria-label="{e(label[x["tag"]])}"></audio>'
+            shutil.copy2(sft / "run-v15/demos7" / x["demo_audio"], target / "demos15" / x["demo_audio"])
+            body += (f'<div class="arm"><h4>{e(label[x["tag"]])}</h4><audio controls preload="none" src="../{data}/demos15/{e(x["demo_audio"])}" aria-label="{e(label[x["tag"]])}"></audio>'
                      f'<p class="muted">Thinker done after {x["thinker_seconds"]:.1f} s.</p><p class="said">“{e(x["turn"]["reply"][:400])}”</p></div>')
         out += body + '</div></article>'
     return out + '</section>'

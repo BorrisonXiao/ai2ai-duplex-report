@@ -233,7 +233,7 @@ def build():
 
     body = '<div class="it">'
     body += ('<nav aria-label="Page sections" class="review-tabs secondary-tabs"><a href="#setup">Setup</a><a href="#versions">Versions</a>'
-             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#one-to-one">One-to-one (v7)</a><a href="#waiting">Lines while waiting (v13)</a><a href="#demos">Demos</a></nav>')
+             '<a href="#data">Training data</a><a href="#results">Results</a><a href="#one-to-one">One-to-one (v7)</a><a href="#waiting">Lines while waiting (v15)</a><a href="#demos">Demos</a></nav>')
 
     # ---- setup
     body += '<section id="setup"><h2>Setup</h2>'
