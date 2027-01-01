@@ -1,5 +1,5 @@
-"""Review page for the latest interaction-model training data (version 16): statistics by source, the sources, and one
-training sample per case with its audio and second-by-second targets. Reads exp/interaction_20261212/sft/review16/
+"""Review page for the latest interaction-model training data (version 17): statistics by source, the sources, and one
+training sample per case with its audio and second-by-second targets. Reads exp/interaction_20261212/sft/review17/
 (written by research/interaction_20261212/sft/export9.py)."""
 import shutil
 
@@ -8,7 +8,7 @@ from build_reviewed_benchmark import e
 from site_navigation import experiment_subtabs
 from build_training_data import STYLE, load, tbl, timeline
 
-SRC = ROOT.parent / "exp/interaction_20261212/sft/review16"
+SRC = ROOT.parent / "exp/interaction_20261212/sft/review17"
 DATA = "research/interaction-training-latest"
 PAGE = "experiments/training-data-latest.html"
 
@@ -66,7 +66,7 @@ def build():
              '<a href="#format">What MiniCPM receives</a><a href="#samples">Samples</a></nav>')
     body += '<section id="glance"><h2>At a glance</h2>'
     body += (f'<p>{num(d["captured"])} training sequences, {sum(st[x]["hours"] for x in src):.1f} hours of audio, used to train '
-             'the candidate version 16 (LoRA on MiniCPM-o 4.5, 600 steps; the first token of each waiting line weighted three times). Validation samples come from held-out meeting series and held-out voices.</p>')
+             'the candidate version 17 (LoRA on MiniCPM-o 4.5, 600 steps; the first token of each waiting line weighted three times). Validation samples come from held-out meeting series and held-out voices.</p>')
     g = lambda k, f=num: [f(st[x].get(k, 0)) for x in src] + [f(tot(k))]
     rows = [
         ["Samples (training / validation)"] + [f'{st[x]["train"]:,} / {st[x]["validation"]:,}' for x in src] + [f'{tot("train"):,} / {tot("validation"):,}'],
@@ -115,7 +115,7 @@ def build():
         ("Lines from finished reasoning", "Teacher, for block-mode samples: a hedged summary of the finished reasoning that holds back the final answer. When the answer follows within 1–3 s, a short line of 5–9 words", f'{ov["finished"]} lines ({ov.get("finished_added", 0)} of them short); {ov["progress"]} progress lines for streamed reasoning; {ov["dropped"]} drafts dropped by the checks'),
         ("Slow one-to-one thinkers", f'{ov.get("slow_wanted", 0)} one-to-one Thinking traces (training split) replayed three to four times slower, with their lines drafted afresh', "The 56 barge-in sessions ending in a quick question count twice in training"),
         ("Requests with a pause inside (version 16)", "A copy of 300 training meeting requests with a 0.8–1.5 s pause inserted at the quietest point 35–75% into the request, filled with the clip's own meeting background. MiniCPM keeps listening through the pause and calls the thinker when the request ends; these listening targets count fully in the loss", "12 copies dropped because their lines no longer fit the clip"),
-        ("Short stall lines (version 16)", "In block mode nothing arrives until the reasoning has finished. If nothing has come 3 s after the acknowledgement, MiniCPM says a short stall line (“Hmm, still working on it.”, “Give me a second.”, “Hmm, one moment.” or “Still checking.”); other modes keep the stall after 8 s", "Only where the stall fits before the thinker's next output"),
+        ("Short stall lines (versions 16–17)", "In block mode nothing arrives until the reasoning has finished. If nothing has come 2 s after the acknowledgement (3 s in version 16), MiniCPM says a short stall line (“Hmm, still working on it.”, “Give me a second.”, “Hmm, one moment.” or “Still checking.”); other modes keep the stall after 8 s", "Only where the stall fits before the thinker's next output"),
         ("Speaker notes", "Qwen3-30B function calls in 30 s steps, only when the talk says who someone is (name, role, gender)", "Each fact verified against the transcript; 12 of 14 scorable roles match AMI's labels"),
     ])
     body += '</section>'
@@ -135,7 +135,7 @@ def build():
              '<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> and <a href="https://www.openslr.org/12">LibriSpeech</a> '
              '(both CC BY 4.0), with synthesised requests.</p></div>')
     collection(PAGE, "experiments", "Interaction-model training data (latest)",
-               "What version 16 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
+               "What version 17 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
                "and one example of every case.", body, experiment_subtabs("training-data-latest"), "../")
     p = ROOT / PAGE
     p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))

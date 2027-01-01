@@ -2243,7 +2243,7 @@
   },
   {
    "case": "Finished reasoning in one block, with a short stall",
-   "what": "Nothing has arrived from the thinker 3 s after the acknowledgement, so MiniCPM says a short line such as \u201cGive me a second.\u201d before the finished reasoning arrives.",
+   "what": "Nothing has arrived from the thinker 2\u20133 s after the acknowledgement, so MiniCPM says a short line such as \u201cGive me a second.\u201d before the finished reasoning arrives.",
    "id": "TS3012d-00602",
    "source": "meetings",
    "kind": "explicit",
@@ -2490,8 +2490,8 @@
      "heard": "meeting",
      "injected": null,
      "inject_target": "",
-     "target": "<|listen|>",
-     "role": "wait"
+     "target": "<|speak|>Hmm, still working<|chunk_eos|>",
+     "role": "filler"
     },
     {
      "t": 25,
@@ -2499,7 +2499,7 @@
      "heard": "meeting",
      "injected": null,
      "inject_target": "",
-     "target": "<|speak|>Hmm, still working<|chunk_eos|>",
+     "target": "<|speak|> on it.<|chunk_eos|>",
      "role": "filler"
     },
     {
@@ -2508,7 +2508,7 @@
      "heard": "meeting",
      "injected": null,
      "inject_target": "",
-     "target": "<|speak|> on it.<|chunk_eos|>",
+     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
      "role": "filler"
     },
     {
@@ -2517,8 +2517,8 @@
      "heard": "meeting",
      "injected": null,
      "inject_target": "",
-     "target": "<|speak|><|turn_eos|><|chunk_eos|>",
-     "role": "filler"
+     "target": "<|listen|>",
+     "role": "wait"
     },
     {
      "t": 28,
@@ -7852,7 +7852,7 @@
    "meetings": 81,
    "barge": 0,
    "pauses": 288,
-   "stalls": 94,
+   "stalls": 107,
    "hours": 29.45
   },
   "one-to-one": {
@@ -7885,7 +7885,7 @@
    "meetings": 0,
    "barge": 0,
    "pauses": 0,
-   "stalls": 20,
+   "stalls": 23,
    "hours": 9.84
   },
   "barge-in": {
@@ -7918,7 +7918,7 @@
    "meetings": 0,
    "barge": 194,
    "pauses": 0,
-   "stalls": 2,
+   "stalls": 3,
    "hours": 1.93
   },
   "two requests": {
@@ -7949,7 +7949,7 @@
    "meetings": 47,
    "barge": 0,
    "pauses": 0,
-   "stalls": 13,
+   "stalls": 17,
    "hours": 8.14
   }
  },
