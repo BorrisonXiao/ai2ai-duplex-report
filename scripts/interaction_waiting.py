@@ -1,14 +1,14 @@
-"""Versions 13–15 section of the interaction-training page: lines while the thinker works, compared with version 9.
+"""Versions 13–16 section of the interaction-training page: lines while the thinker works, compared with version 9.
 
-Reads exp/interaction_20261212/sft/run-v9 and run-v15 (eval7-scored.json, free-eval-*.json, fillers-*.json,
-eval7-configs.json, demos7/) and review13/samples.json.
+Reads exp/interaction_20261212/sft/run-v9 and run-v16 (eval7-scored.json, free-eval-*.json, fillers-*.json,
+eval7-configs.json, demos7/) and review16/samples.json.
 """
 import json
 import shutil
 
 from build_reviewed_benchmark import e
 
-ARMS = {"v9": "Version 9", "v13": "Version 13", "v14": "Version 14", "v15": "Version 15"}
+ARMS = {"v9": "Version 9", "v13": "Version 13", "v15": "Version 15", "v16": "Version 16"}
 DEMOS = [("AUTH-bread", "Earlier control: a simple question"), ("AUTH-pet", "Earlier control: a suggestion"),
          ("AUTH-math", "Earlier control: needs the thinker"), ("S7v-q01223", "Two quick questions"),
          ("S7v-r01293", "A quick question, then a calculation"), ("S7v-o01341", "A question, then talk to the dog"),
@@ -20,7 +20,7 @@ def load(p):
     return json.loads(p.read_text())
 
 
-def filler_stats(sft, arms_all=("v9", "v13", "v14", "v15")):
+def filler_stats(sft, arms_all=("v9", "v13", "v15", "v16")):
     """Thinker-wait tests on a fixed set of waits. The front end holds the answer until a line ends, so a talkative model
     gets its answer later; each item's answer time is therefore the earliest across models (the thinker's own), and only
     items where the thinker needs 4 s or more after its first output count. Per model: a line started before that time,
@@ -68,24 +68,24 @@ def filler_stats(sft, arms_all=("v9", "v13", "v14", "v15")):
 
 
 def waiting_lines(sft, target, data, tbl):
-    p = sft / "run-v15/eval7-scored.json"
+    p = sft / "run-v16/eval7-scored.json"
     if not p.is_file():
         return ""
     d = load(p)
     sm, runs = d["summary"], d["runs"]
     meet = {a: next(iter(load(sft / f"run-{a}/free-eval-{a}.json")["summary"].values())) for a in ARMS}
     fl = filler_stats(sft)
-    rv = load(sft / "review13/samples.json")
+    rv = load(sft / "review16/samples.json")
     st, ov = rv["stats"], rv["overlay"]
-    (target / "demos15").mkdir(exist_ok=True)
-    out = ('<section id="waiting"><h2>Lines while the thinker works (versions 8–15)</h2>'
-           '<p>Versions 8–15 keep the one-to-one setup of version 7, add sessions where the user talks over the reply and meetings with '
+    (target / "demos16").mkdir(exist_ok=True)
+    out = ('<section id="waiting"><h2>Lines while the thinker works (versions 8–16)</h2>'
+           '<p>Versions 8–16 keep the one-to-one setup of version 7, add sessions where the user talks over the reply and meetings with '
            'two requests, and change what MiniCPM says while it waits. Version 9 lines were short and flat (“I’m looking at lost write '
            'access to data.”). From version 10 on, Qwen4-35B-A3B (FP8) reads the reasoning so far and writes one hedged line of 10–20 '
            'words with fillers (“hmm”, “okay, so”) that sums up where the thinking stands and keeps its numbers and names; lines that '
            'give away the final answer are dropped. Version 11 adds short lines (5–9 words) when the answer is only 1–3 s away '
            f'({ov["short_added"]}) and starts each line in the second new reasoning reaches MiniCPM. Version 12 adds short lines after '
-           f'finished reasoning that arrives in one block ({ov["finished_added"]}). Version 13 replays {ov["slow_wanted"]} one-to-one Thinking traces three to four times slower with fresh lines, and counts the 56 barge-in sessions with a quick question twice. Versions 14 and 15 train on the same data as version 13 but weight the first token of each waiting line, the decision to start talking when new reasoning arrives, five times (version 14) or three times (version 15) in the loss. Data: {sum(v["samples"] for v in st.values()):,} samples, '
+           f'finished reasoning that arrives in one block ({ov["finished_added"]}). Version 13 replays {ov["slow_wanted"]} one-to-one Thinking traces three to four times slower with fresh lines, and counts the 56 barge-in sessions with a quick question twice. Versions 14 and 15 train on the same data as version 13 but weight the first token of each waiting line, the decision to start talking when new reasoning arrives, five times (version 14) or three times (version 15) in the loss. Version 16 keeps the version 15 weighting and adds a copy of 300 meeting requests with a 0.8–1.5 s pause inside (MiniCPM keeps listening through it and calls the thinker at the end), and a short stall line (“Give me a second.”) 3 s after the acknowledgement in block mode, when nothing has arrived yet. Data: {sum(v["samples"] for v in st.values()):,} samples, '
            f'{sum(v["hours"] for v in st.values()):.0f} hours. See the <a href="training-data-latest.html">training data review</a> for samples and their voiced targets.</p>')
     a2 = list(ARMS)
     c = lambda a, s, k: str(sm[a][s][k])
@@ -103,6 +103,9 @@ def waiting_lines(sft, target, data, tbl):
         ["Meeting test: answered (of 40)"] + [str(meet[a]["answered"]) for a in a2],
         ["Meeting test: thinker called for non-target speech (of 20)"] + [str(meet[a]["false_consult"]) for a in a2],
     ]
+    pz = {a: next(iter(load(sft / f"run-v16/free-eval-pause-{a}.json")["summary"].values())) for a in a2 if (sft / f"run-v16/free-eval-pause-{a}.json").is_file()}
+    rows += [["Requests with a pause inside: thinker called during the pause (of 40)"] + [str(pz[a]["consult_in_pause"]) if a in pz else "–" for a in a2],
+             ["… thinker called within 2 s of the real end"] + [str(pz[a]["consult_within_2s"]) if a in pz else "–" for a in a2]]
     for tag, name in (("fillers-slow", "slow thinker (×3), streamed"), ("fillers-block", "finished reasoning in one block")):
         rows += [[f"Waits, {name}: a line starts before the answer"] + [f'{fl[tag][a]["line"]} of {fl[tag][a]["n"]}' for a in a2],
                  ["… waits with 4 s or more of silence"] + [f'{fl[tag][a]["sil4"]} of {fl[tag][a]["n"]}' for a in a2]]
@@ -110,13 +113,14 @@ def waiting_lines(sft, target, data, tbl):
             '49 reasoning requests with a thinker three times slower, and 49 where the finished reasoning arrives at once, 4 s before the '
             'answer. The front end holds the answer until a line ends, so a talkative model gets its answer later; the wait rows therefore use the same waits for every version (the thinker needs 4 s or more after its first output) and the earliest answer time across versions.</p>')
     out += tbl([""] + [ARMS[a] for a in a2], rows)
-    out += ('<p>Version 15 is the candidate: the version 13 data, trained with the first token of each waiting line weighted three times. '
-            'It starts a line in every slow-thinker wait and never leaves 4 s of silence there (version 13: 8 of 29 waits), and keeps '
-            'version 13’s thinker calls (30 of 30 reasoning requests; 39 of 40 in the meeting test, no false calls) and quick replies '
-            '(85 of 88 answered, 82 good; untrained: 85 and 83). Version 14 (weight ×5) closes the same gap but misses 2 thinker calls '
-            'and makes 1 false one. The lines follow the reasoning and hedge (“it looks like about thirty-eight months to hit twenty '
-            'thousand with those monthly contributions”). Still wrong in every version: two 5-minute-meeting requests get no thinker call '
-            '(version 15 says “still checking” there), thank-yous get no reply, and 3 meeting answers miss a number or name. Version 15 also replied to 2 of 14 remarks meant for someone else (version 13: 1), one of them “Ava can you help me with the dishes”.</p>')
+    out += ('<p>Version 16 is the candidate. With a pause inside the request, version 15 called the thinker during the pause in 23 of 40 '
+            'held-out requests; version 16 in 2, and 37 calls come within 2 s of the real end. One of the two 5-minute-meeting requests '
+            'that every earlier version missed now gets its call. It keeps the slow-thinker fix (1 of 26 waits with 4 s of silence), '
+            'answers 87 of 88 quick questions with 86 good (untrained: 85 and 83), replies to every thank-you in the test (only “Mute the speakers for a moment.” goes unanswered), and stays silent for all 14 remarks meant for someone else. '
+            'In block mode the stall line now comes after 4 s of silence, so the silence count there stays at 8 of 44. Weaker: one reasoning '
+            'request without a thinker call (30 → 29), and one fewer meeting-test call on time (38 of 40) and answer (36). The other '
+            'long-meeting request is called during a mid-request pause, right after the question itself (“…what the target age group '
+            'is”), which the test does not count.</p>')
     by = {}
     for x in runs:
         if x.get("demo_audio") and x["arm"] in ARMS:
@@ -126,13 +130,13 @@ def waiting_lines(sft, target, data, tbl):
         if sid not in by:
             continue
         x0 = next(iter(by[sid].values()))
-        body = f'<article class="sample" id="demo15-{e(sid)}"><h3>{e(title)}</h3><ul>' + "".join(f'<li>“{e(t["text"] or "")}”</li>' for t in x0["turns"]) + '</ul><div class="arms">'
+        body = f'<article class="sample" id="demo16-{e(sid)}"><h3>{e(title)}</h3><ul>' + "".join(f'<li>“{e(t["text"] or "")}”</li>' for t in x0["turns"]) + '</ul><div class="arms">'
         for arm in ARMS:
             if arm not in by[sid]:
                 continue
             x = by[sid][arm]
-            shutil.copy2(sft / f"run-{arm}/demos7" / x["demo_audio"], target / "demos15" / x["demo_audio"])
-            body += f'<div class="arm"><h4>{e(ARMS[arm])}</h4><audio controls preload="none" src="../{data}/demos15/{e(x["demo_audio"])}" aria-label="{e(ARMS[arm])} demo"></audio>'
+            shutil.copy2(sft / f"run-{arm}/demos7" / x["demo_audio"], target / "demos16" / x["demo_audio"])
+            body += f'<div class="arm"><h4>{e(ARMS[arm])}</h4><audio controls preload="none" src="../{data}/demos16/{e(x["demo_audio"])}" aria-label="{e(ARMS[arm])} demo"></audio>'
             for i, t in enumerate(x["turns"]):
                 what = ("Called the thinker. " if t["consult_unit"] is not None else "") + (f'“{e(t["reply"][:300])}”' if t["reply"] else "Stayed silent.")
                 body += f'<p class="said"><b>Turn {i + 1}:</b> {what}</p>'
@@ -140,14 +144,14 @@ def waiting_lines(sft, target, data, tbl):
         out += body + '</div></article>'
     label = {"thinking": "Thinking, real speed", "thinking-slow": "Thinking, three times slower",
              "block": "Thinking, finished reasoning in one block", "instruct": "Instruct (no reasoning)"}
-    cr = load(sft / "run-v15/eval7-configs.json")["runs"]
-    out += '<h3>Same request, different thinkers (version 15)</h3><p>The thinker’s answer differs between settings; MiniCPM says what it is given.</p>'
+    cr = load(sft / "run-v16/eval7-configs.json")["runs"]
+    out += '<h3>Same request, different thinkers (version 16)</h3><p>The thinker’s answer differs between settings; MiniCPM says what it is given.</p>'
     for rid in dict.fromkeys(x["id"] for x in cr):
         cs = [x for x in cr if x["id"] == rid]
         body = f'<article class="sample"><h3>“{e(cs[0]["request"])}”</h3><div class="arms">'
         for x in cs:
-            shutil.copy2(sft / "run-v15/demos7" / x["demo_audio"], target / "demos15" / x["demo_audio"])
-            body += (f'<div class="arm"><h4>{e(label[x["tag"]])}</h4><audio controls preload="none" src="../{data}/demos15/{e(x["demo_audio"])}" aria-label="{e(label[x["tag"]])}"></audio>'
+            shutil.copy2(sft / "run-v16/demos7" / x["demo_audio"], target / "demos16" / x["demo_audio"])
+            body += (f'<div class="arm"><h4>{e(label[x["tag"]])}</h4><audio controls preload="none" src="../{data}/demos16/{e(x["demo_audio"])}" aria-label="{e(label[x["tag"]])}"></audio>'
                      f'<p class="muted">Thinker done after {x["thinker_seconds"]:.1f} s.</p><p class="said">“{e(x["turn"]["reply"][:400])}”</p></div>')
         out += body + '</div></article>'
     return out + '</section>'
