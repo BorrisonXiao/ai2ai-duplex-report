@@ -100,7 +100,7 @@ def waiting_lines(sft, target, data, tbl):
         ["FD-Bench user segments: good (judge, of 139)"] + [c(a, "FD-Bench turns", "good") for a in a2],
         ["5-minute meetings: thinker within 2 s (of 16 requests)"] + [c(a, "long meetings", "consult_within_2s") for a in a2],
         ["Meeting test: thinker within 2 s (of 40)"] + [str(meet[a]["consult_within_2s"]) for a in a2],
-        ["Meeting test: answered (of 40)"] + [str(meet[a]["answered"]) for a in a2],
+        ["Meeting test: thinker called and had an answer (of 40)"] + [str(meet[a]["answered"]) for a in a2],
         ["Meeting test: thinker called for non-target speech (of 20)"] + [str(meet[a]["false_consult"]) for a in a2],
     ]
     pz = {a: next(iter(load(sft / f"run-v16/free-eval-pause-{a}.json")["summary"].values())) for a in a2 if (sft / f"run-v16/free-eval-pause-{a}.json").is_file()}
