@@ -121,8 +121,10 @@ def waiting_lines(sft, target, data, tbl):
             '4 s of silence; slow thinker: none), answers 86 of 88 quick questions with 84 good (untrained: 85 and 83), and stays silent '
             'for all 14 remarks meant for someone else. Meeting test: 39 of 40 on time and 37 answered, none for non-target speech. '
             'Weaker: the judge marks 11 of 16 long-meeting answers good (version 17: 14); the answers that changed verdict say nearly the '
-            'same thing in both versions. Still wrong: one meeting request gets no thinker call (in every version) and one block-mode wait '
-            'of 13 s gets no stall line.</p>')
+            'same thing in both versions. The one meeting request that no version called the thinker for had lost the assistant’s name in '
+            'its recording (Whisper checks found 17 such clips; 3 more are likely mishearings). With the 17 recorded again, version 19 '
+            'calls the thinker on time for all 40 meeting requests (38 answered) and for 39 of 40 pause-test requests. Still wrong: one '
+            'block-mode wait of 13 s gets no stall line. Retraining on the corrected clips (version 21) gives about the same results.</p>')
     by = {}
     for x in runs:
         if x.get("demo_audio") and x["arm"] in ARMS:
