@@ -1,4 +1,4 @@
-"""Review page for the latest interaction-model training data (version 17): statistics by source, the sources, and one
+"""Review page for the latest interaction-model training data (versions 17 and 19): statistics by source, the sources, and one
 training sample per case with its audio and second-by-second targets. Reads exp/interaction_20261212/sft/review17/
 (written by research/interaction_20261212/sft/export9.py)."""
 import shutil
@@ -66,7 +66,7 @@ def build():
              '<a href="#format">What MiniCPM receives</a><a href="#samples">Samples</a></nav>')
     body += '<section id="glance"><h2>At a glance</h2>'
     body += (f'<p>{num(d["captured"])} training sequences, {sum(st[x]["hours"] for x in src):.1f} hours of audio, used to train '
-             'the candidate version 17 (LoRA on MiniCPM-o 4.5, 600 steps; the first token of each waiting line weighted three times). Validation samples come from held-out meeting series and held-out voices.</p>')
+             'the candidate version 19 (LoRA on MiniCPM-o 4.5, 600 steps; the first token of each waiting line weighted three times and the listening targets through a pause inside the request four times; the data is that of version 17). Validation samples come from held-out meeting series and held-out voices.</p>')
     g = lambda k, f=num: [f(st[x].get(k, 0)) for x in src] + [f(tot(k))]
     rows = [
         ["Samples (training / validation)"] + [f'{st[x]["train"]:,} / {st[x]["validation"]:,}' for x in src] + [f'{tot("train"):,} / {tot("validation"):,}'],
@@ -135,7 +135,7 @@ def build():
              '<a href="https://groups.inf.ed.ac.uk/ami/corpus/">AMI Meeting Corpus</a> and <a href="https://www.openslr.org/12">LibriSpeech</a> '
              '(both CC BY 4.0), with synthesised requests.</p></div>')
     collection(PAGE, "experiments", "Interaction-model training data (latest)",
-               "What version 17 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
+               "What version 19 of the interaction model is trained on: meetings and one-to-one sessions, where each part comes from, "
                "and one example of every case.", body, experiment_subtabs("training-data-latest"), "../")
     p = ROOT / PAGE
     p.write_text(refresh_page(p, p.read_text(), navigation_only=True).replace("</head>", STYLE + "</head>"))
